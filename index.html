@@ -6,122 +6,172 @@
     <title>Huzkizz Skins</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: 'Montserrat', sans-serif; }
         
-        body {
-            background-color: #0d1117; /* Очень темный фон */
-            background-image: radial-gradient(circle at 50% 0%, #1c2533 0%, #0d1117 70%);
-            color: white;
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 0;
+        body { 
+            background-color: #0f1115; 
+            color: white; 
+            padding-bottom: 75px; /* Место для нижнего меню */
+            background-image: radial-gradient(circle at 50% -20%, #232b3d 0%, #0f1115 60%);
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
         }
 
-        /* Верхняя панель (Header) */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 20px;
-            background: rgba(22, 30, 45, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+        /* ВЕРХНЯЯ ПАНЕЛЬ */
+        .header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 15px 20px; background: rgba(15, 17, 21, 0.8); 
+            backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.05);
+            position: sticky; top: 0; z-index: 100;
         }
-
-        .user-info { display: flex; align-items: center; gap: 10px; }
-        .avatar { width: 35px; height: 35px; border-radius: 50%; background: #2ea6ff; display: flex; align-items: center; justify-content: center; font-weight: bold; }
         
-        .balance-pill {
-            background: linear-gradient(135deg, #2ea6ff, #0077ff);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: 800;
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            box-shadow: 0 4px 15px rgba(46, 166, 255, 0.3);
+        .logo { 
+            font-size: 20px; font-weight: 800; color: white; 
+            text-transform: uppercase; letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        .logo span { color: #ffb703; text-shadow: 0 0 10px rgba(255, 183, 3, 0.5); }
+
+        .header-right { display: flex; gap: 10px; align-items: center; }
+        
+        .balance { 
+            background: #1f2633; padding: 8px 14px; border-radius: 10px; 
+            font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .profile-icon { 
+            background: #ffb703; color: #000; width: 32px; height: 32px; 
+            border-radius: 10px; display: flex; justify-content: center; align-items: center; 
+            font-weight: 800; font-size: 14px;
         }
 
-        /* Основной контент */
-        .content { padding: 20px; flex-grow: 1; }
-        
-        .section-title {
-            font-size: 14px; color: #8b949e; text-transform: uppercase;
-            letter-spacing: 1px; margin-bottom: 15px; font-weight: 600;
+        /* ПРОМОКОД */
+        .promo-container { padding: 15px 20px; }
+        .promo-box { 
+            display: flex; background: #1a202c; border: 1px solid #2d3748; 
+            border-radius: 12px; overflow: hidden; 
         }
+        .promo-box input { flex-grow: 1; background: transparent; border: none; padding: 14px; color: white; outline: none; font-size: 14px; }
+        .promo-box button { background: #2d3748; color: #a0aec0; border: none; padding: 0 20px; font-weight: 700; font-size: 13px; transition: 0.2s; }
+        .promo-box button:active { background: #4a5568; }
 
-        /* Сетка кнопок */
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        /* ВКЛАДКИ */
+        .tabs { display: flex; background: #1a202c; margin: 0 20px; border-radius: 10px; padding: 4px; }
+        .tab { flex: 1; text-align: center; padding: 10px; font-weight: 600; font-size: 14px; color: #a0aec0; border-radius: 8px; transition: 0.3s; }
+        .tab.active { background: #2d3748; color: white; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
 
-        .card-btn {
-            background: #161e2d; border: 1px solid rgba(255,255,255,0.05);
-            border-radius: 16px; padding: 20px 15px; text-align: center;
-            color: white; cursor: pointer; transition: all 0.2s ease;
-            display: flex; flex-direction: column; align-items: center; gap: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        /* КОНТЕНТ */
+        .content { padding: 20px; }
+        .section-title { font-size: 16px; font-weight: 800; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .section-title span { font-size: 13px; color: #ffb703; font-weight: 600; }
+
+        /* СЕТКА ЗАДАНИЙ */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        .task-card { 
+            background: #1a202c; border-radius: 16px; padding: 15px; text-align: center; 
+            position: relative; border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex; flex-direction: column; align-items: center;
         }
-
-        .card-btn:active { transform: scale(0.96); background: #1c2533; }
         
-        .card-btn .icon { font-size: 28px; }
-        .card-btn .title { font-weight: 600; font-size: 15px; }
-        .card-btn .subtitle { font-size: 12px; color: #8b949e; }
-
-        /* Акцентные карточки */
-        .card-blue { background: linear-gradient(145deg, #1d2d44, #141f30); border-color: rgba(46, 166, 255, 0.3); }
-        .card-blue .icon { filter: drop-shadow(0 0 10px rgba(46,166,255,0.5)); }
+        .task-img { 
+            width: 60px; height: 60px; border-radius: 12px; background: #2d3748; 
+            margin-bottom: 12px; display: flex; justify-content: center; align-items: center; 
+            font-size: 28px; border: 1px solid rgba(255,255,255,0.1);
+        }
         
-        .card-red { background: linear-gradient(145deg, #441d24, #301419); border-color: rgba(230, 57, 70, 0.3); }
-        .card-red .icon { filter: drop-shadow(0 0 10px rgba(230,57,70,0.5)); }
+        .task-name { font-weight: 600; font-size: 13px; margin-bottom: 8px; line-height: 1.3; }
+        .task-reward { color: #ffb703; font-weight: 800; font-size: 13px; margin-bottom: 12px; }
+        
+        .btn-action { 
+            background: #2d3748; color: white; border: none; width: 100%; 
+            padding: 10px; border-radius: 8px; font-weight: 700; font-size: 12px; 
+            margin-top: auto; transition: 0.2s;
+        }
+        .btn-action:active { transform: scale(0.96); }
+        .btn-action.done { background: transparent; border: 1px solid #2d3748; color: #a0aec0; }
 
-        .full-width { grid-column: span 2; flex-direction: row; justify-content: center; padding: 18px; }
-
+        /* НИЖНЕЕ МЕНЮ */
+        .bottom-nav { 
+            position: fixed; bottom: 0; left: 0; width: 100%; 
+            background: rgba(26, 32, 44, 0.95); backdrop-filter: blur(10px);
+            display: flex; justify-content: space-around; padding: 12px 0 20px; 
+            border-top: 1px solid rgba(255,255,255,0.05); 
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: #718096; font-size: 10px; gap: 6px; font-weight: 600; transition: 0.2s; }
+        .nav-item.active { color: #ffb703; transform: translateY(-2px); }
+        .nav-icon { font-size: 22px; }
     </style>
 </head>
 <body>
     <!-- Верхняя панель -->
     <div class="header">
-        <div class="user-info">
-            <div class="avatar" id="avatar">H</div>
-            <div style="font-weight: 600; font-size: 14px;" id="user-name">Загрузка...</div>
+        <div class="logo">HUZ<span>KIZZ</span></div>
+        <div class="header-right">
+            <div class="balance"><span id="balance">100</span> 🪙</div>
+            <div class="profile-icon" id="avatar">H</div>
         </div>
-        <div class="balance-pill">
-            <span>🪙</span> <span id="balance">0</span>
+    </div>
+
+    <!-- Промокод -->
+    <div class="promo-container">
+        <div class="promo-box">
+            <input type="text" placeholder="Ввести промокод..." id="promoInput">
+            <button onclick="activatePromo()">АКТИВИРОВАТЬ</button>
         </div>
+    </div>
+
+    <!-- Вкладки -->
+    <div class="tabs">
+        <div class="tab active">Задания</div>
+        <div class="tab">Ежедневные</div>
     </div>
 
     <!-- Контент -->
     <div class="content">
-        <div class="section-title">Развлечения</div>
+        <div class="section-title">ЗАДАНИЯ <span>Все ></span></div>
+        
         <div class="grid">
-            <div class="card-btn card-blue" onclick="claimBonus()">
-                <div class="icon">🎁</div>
-                <div class="title">Бонус</div>
-                <div class="subtitle">+10 монет</div>
+            <!-- Карточка 1 -->
+            <div class="task-card">
+                <div class="task-img" style="background: linear-gradient(135deg, #1e3a8a, #3b82f6);">📢</div>
+                <div class="task-name">Подписаться на канал</div>
+                <div class="task-reward">+250 монет</div>
+                <button class="btn-action done">✔ ГОТОВО</button>
             </div>
-            
-            <div class="card-btn card-red" onclick="openCase()">
-                <div class="icon">📦</div>
-                <div class="title">Кейс</div>
-                <div class="subtitle">Открыть за 30</div>
+
+            <!-- Карточка 2 -->
+            <div class="task-card">
+                <div class="task-img" style="background: linear-gradient(135deg, #7f1d1d, #ef4444);">🎁</div>
+                <div class="task-name">Открыть первый кейс</div>
+                <div class="task-reward">+100 монет</div>
+                <button class="btn-action" onclick="tg.showAlert('Задание в разработке!')">ВЫПОЛНИТЬ</button>
             </div>
         </div>
+    </div>
 
-        <div class="section-title">Профиль</div>
-        <div class="grid">
-            <div class="card-btn full-width" onclick="showStats()">
-                <div class="icon">📊</div>
-                <div class="title">Моя статистика</div>
-            </div>
+    <!-- Нижнее меню -->
+    <div class="bottom-nav">
+        <div class="nav-item active">
+            <div class="nav-icon">📋</div>
+            <span>Задания</span>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">🎁</div>
+            <span>Кейсы</span>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">🖱️</div>
+            <span>Кликер</span>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">🎒</div>
+            <span>Инвентарь</span>
         </div>
     </div>
 
@@ -130,56 +180,37 @@
         tg.ready();
         tg.expand();
 
-        // Данные пользователя
-        const user = tg.initDataUnsafe?.user;
-        if (user) {
-            document.getElementById('user-name').innerText = user.first_name;
-            document.getElementById('avatar').innerText = user.first_name.charAt(0).toUpperCase();
-        }
-
-        // Загрузка баланса
         let balance = parseInt(localStorage.getItem('balance')) || 100;
-        let casesOpened = parseInt(localStorage.getItem('casesOpened')) || 0;
+        const userName = tg.initDataUnsafe?.user?.first_name || "Игрок";
+        
+        document.getElementById('avatar').innerText = userName.charAt(0).toUpperCase();
+        document.getElementById('balance').innerText = balance;
 
-        function updateUI() {
+        function updateBalance() {
             document.getElementById('balance').innerText = balance;
             localStorage.setItem('balance', balance);
-            localStorage.setItem('casesOpened', casesOpened);
         }
 
-        function claimBonus() {
-            balance += 10;
-            updateUI();
-            tg.HapticFeedback.notificationOccurred('success'); // Вибрация
-            tg.showAlert("🎁 Бонус получен!");
-        }
-
-        function openCase() {
-            if (balance >= 30) {
-                balance -= 30;
-                casesOpened++;
-                
-                const win = Math.random() < 0.4 ? 100 : 0; // 40% шанс
-                balance += win;
-                updateUI();
-                
-                if (win > 0) {
-                    tg.HapticFeedback.notificationOccurred('success');
-                    tg.showAlert(`🔥 УДАЧА! Ты выбил скин и продал его за ${win} монет!`);
-                } else {
-                    tg.HapticFeedback.notificationOccurred('error');
-                    tg.showAlert("😢 Кейс оказался пустым...");
-                }
+        function activatePromo() {
+            const code = document.getElementById('promoInput').value.toUpperCase().trim();
+            
+            if (code === "HUZ10") {
+                balance += 100;
+                updateBalance();
+                tg.HapticFeedback.notificationOccurred('success');
+                tg.showAlert("✅ Промокод активирован!\nТебе начислено 100 монет.");
+                document.getElementById('promoInput').value = ""; // Очищаем поле
+            } else if (code === "SKINS2024") {
+                balance += 500;
+                updateBalance();
+                tg.HapticFeedback.notificationOccurred('success');
+                tg.showAlert("🔥 VIP-промокод активирован!\nТебе начислено 500 монет.");
+                document.getElementById('promoInput').value = "";
             } else {
-                tg.showAlert("❌ Не хватает монет!");
+                tg.HapticFeedback.notificationOccurred('error');
+                tg.showAlert("❌ Неверный промокод.");
             }
         }
-
-        function showStats() {
-            tg.showAlert(`📊 Твоя статистика:\n\nОткрыто кейсов: ${casesOpened}\nБаланс: ${balance} монет`);
-        }
-
-        updateUI();
     </script>
 </body>
 </html>
