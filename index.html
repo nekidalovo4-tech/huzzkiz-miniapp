@@ -135,7 +135,7 @@
         .ref-icon { font-size: 60px; margin-bottom: 15px; }
         .ref-title { font-size: 20px; font-weight: 800; color: #00e5ff; margin-bottom: 10px; }
         .ref-desc { font-size: 14px; color: #8b949e; margin-bottom: 20px; line-height: 1.4; }
-        .ref-link-box { display: flex; gap: 10px; background: #0f2b3f; border: 1px solid #1a4a6b; border-radius: 10px; padding: 5px; margin-bottom: 20px; }
+        .ref-link-box { display: flex; gap: 10px; align-items: center; background: #0f2b3f; border: 1px solid #1a4a6b; border-radius: 10px; padding: 5px; margin-bottom: 20px; }
         .ref-link-input { flex-grow: 1; background: transparent; border: none; color: #fff; padding: 10px; outline: none; font-size: 12px; }
         .btn-copy { background: #00e5ff; color: black; border: none; padding: 10px 15px; border-radius: 8px; font-weight: 800; cursor: pointer; }
 
@@ -334,31 +334,7 @@
         <div id="inventory-list"></div>
     </div>
 
-    <!-- БОСС -->
-    <div id="screen-boss" class="screen">
-        <div class="section-title" style="color: #00e5ff; text-align: center;">☃️ Новогодний Босс</div>
-        
-        <div style="background: #0a1928; border-radius: 16px; padding: 20px; border: 1px solid rgba(0, 229, 255, 0.2); text-align: center; margin-bottom: 20px;">
-            <div style="font-size: 80px; margin-bottom: 10px;">☃️</div>
-            <div style="font-weight: 800; font-size: 18px; margin-bottom: 5px;">Снеговик-Босс</div>
-            
-            <!-- Полоска здоровья -->
-            <div style="width: 100%; height: 20px; background: #0f2b3f; border-radius: 10px; overflow: hidden; margin-bottom: 10px; border: 1px solid #1a4a6b;">
-                <div id="boss-hp-bar" style="width: 100%; height: 100%; background: linear-gradient(90deg, #ff2a55, #ff8c00); transition: width 0.3s;"></div>
-            </div>
-            <div style="font-size: 14px; font-weight: 700; margin-bottom: 20px;">
-                <span id="boss-hp">75 000</span> / 75 000 HP
-            </div>
 
-            <div style="background: #0f2b3f; padding: 15px; border-radius: 10px; margin-bottom: 15px;">
-                <div style="font-size: 13px; color: #8b949e; margin-bottom: 5px;">Цена 1 удара: <b>50 🪙</b></div>
-                <div style="font-size: 13px; color: #8b949e;">Урон за удар: <b>200 HP</b></div>
-                <div style="font-size: 13px; color: #ffd700; font-weight: 800; margin-top: 10px;">Награда за убийство: 5 000 🪙</div>
-            </div>
-
-            <button class="btn-save" id="btn-attack-boss" style="background: #ff2a55; color: white; font-size: 16px; padding: 15px;" onclick="attackBoss()">УДАРИТЬ (50 🪙)</button>
-        </div>
-    </div>
 
     <!-- АДМИНКА -->
     <div id="screen-admin" class="screen">
@@ -404,9 +380,7 @@
         <div class="nav-item" onclick="switchScreen('cases')" id="nav-cases">
             <div class="nav-icon">🎁</div><span>Кейсы</span>
         </div>
-        <div class="nav-item" onclick="switchScreen('boss')" id="nav-boss">
-            <div class="nav-icon">☃️</div><span>Босс</span>
-        </div>
+
         <div class="nav-item" onclick="switchScreen('clicker')" id="nav-clicker">
             <div class="nav-icon">❄️</div><span>Кликер</span>
         </div>
@@ -425,7 +399,6 @@
 
         const MY_ID = 5288505871;
         const BOT_USERNAME = "HuzkizzSkins_bot";
-        const BOSS_MAX_HP = 75000;
 
         // --- БАЗА ПРЕДМЕТОВ ---
         const itemsDB = {
@@ -473,7 +446,7 @@
         let buySuperCost = parseInt(localStorage.getItem('buySuperCost')) || 5000;
         
         let openedAdventDays = JSON.parse(localStorage.getItem('openedAdventDays')) || [];
-        let bossHp = parseFloat(localStorage.getItem('bossHp')) || BOSS_MAX_HP;
+
         
         const user = tg.initDataUnsafe?.user;
         const userName = user ? user.first_name : "Игрок";
@@ -545,7 +518,7 @@
             grid.innerHTML = "";
             
             // Генерируем 31 ячейку (весь декабрь)
-            for (let i = 1; i <= 31; i++) {
+            for (let i = 11; i <= 31; i++) {
                 const reward = i * 50; 
                 const isOpened = openedAdventDays.includes(i);
                 // Ячейка активна, только если наступил этот день и она еще не открыта
@@ -612,15 +585,6 @@
             document.getElementById('buy-click-btn').innerText = `${buyClickCost} 🪙`;
             document.getElementById('buy-super-btn').innerText = `${buySuperCost} 🪙`;
             
-            // Обновляем Босса
-            document.getElementById('boss-hp').innerText = bossHp.toLocaleString();
-            const hpPercent = (bossHp / BOSS_MAX_HP) * 100;
-            document.getElementById('boss-hp-bar').style.width = `${hpPercent}%`;
-            
-            if (bossHp <= 0) {
-                document.getElementById('btn-attack-boss').innerText = "БОСС ПОВЕРЖЕН!";
-                document.getElementById('btn-attack-boss').disabled = true;
-            }
 
             if (userPhoto) {
                 document.getElementById('header-avatar').innerHTML = `<img src="${userPhoto}" alt="avatar">`;
@@ -641,7 +605,6 @@
             localStorage.setItem('statOpened', statOpened);
             localStorage.setItem('statUpgrades', statUpgrades);
             localStorage.setItem('openedAdventDays', JSON.stringify(openedAdventDays));
-            localStorage.setItem('bossHp', bossHp);
             
             const savedSteam = localStorage.getItem('steam_url');
             if(savedSteam) document.getElementById('steamInput').value = savedSteam;
@@ -660,26 +623,6 @@
             if(screenName === 'main') initRefLink();
         }
 
-        // --- БОСС ---
-        function attackBoss() {
-            if (balance < 50) {
-                tg.showAlert("❌ Не хватает 50 монет для удара!");
-                return;
-            }
-            if (bossHp <= 0) return;
-
-            balance -= 50;
-            bossHp -= 200;
-            if (bossHp < 0) bossHp = 0;
-
-            if (bossHp === 0) {
-                balance += 5000;
-                tg.showAlert("🎉 Ты нанес последний удар и получил 5000 монет!");
-            }
-
-            updateUI();
-            tg.HapticFeedback.impactOccurred('medium');
-        }
 
         // --- АДМИНКА ---
         function adminModBalance(mode) {
