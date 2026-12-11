@@ -29,14 +29,14 @@
 
         .section-title { font-size: 18px; font-weight: 800; margin-bottom: 15px; color: #c77dff; }
         
+        /* ЗАДАНИЯ */
         .task-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px;}
         .task-card { background: #14111d; border-radius: 16px; padding: 15px; display: flex; align-items: center; gap: 15px; border: 1px solid rgba(157, 78, 221, 0.1); }
         .task-icon { width: 50px; height: 50px; background: #1f1b2e; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 24px; }
         .task-info { flex-grow: 1; }
         .task-name { font-weight: 700; font-size: 14px; }
         .task-reward { color: #ffd700; font-size: 13px; font-weight: 700; margin-top: 4px; }
-        .btn-task { background: #9d4edd; color: white; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
-        .btn-task.done { background: transparent; border: 1px solid #2a1f3d; color: #8b949e; cursor: default;}
+        .btn-task { background: #9d4edd; color: white; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; text-decoration: none; display: inline-block;}
 
         /* ОСТАЛЬНОЕ (Профиль, Кликер, Кейсы и т.д.) */
         .profile-card { background: #14111d; border-radius: 20px; padding: 25px; text-align: center; border: 1px solid rgba(157, 78, 221, 0.2); margin-bottom: 20px; }
@@ -105,24 +105,23 @@
         <div class="section-title">ЗАДАНИЯ</div>
         
         <div class="task-grid">
-            <!-- Подписка на КАНАЛ -->
+            <!-- Просто ссылки на канал и чат -->
             <div class="task-card">
                 <div class="task-icon">📢</div>
                 <div class="task-info">
-                    <div class="task-name">Подписка на канал</div>
-                    <div class="task-reward">+100 🪙</div>
+                    <div class="task-name">Наш канал</div>
+                    <div class="task-reward">Подпишись</div>
                 </div>
-                <button class="btn-task" id="btn-task-channel" onclick="checkSub('channel')">ВЫПОЛНИТЬ</button>
+                <a href="https://t.me/HuzzkizSkins" target="_blank" class="btn-task" style="background: #2ea6ff;">ПЕРЕЙТИ</a>
             </div>
 
-            <!-- Подписка на ЧАТ -->
             <div class="task-card">
                 <div class="task-icon">💬</div>
                 <div class="task-info">
-                    <div class="task-name">Вступить в чат</div>
-                    <div class="task-reward">+100 🪙</div>
+                    <div class="task-name">Наш чат</div>
+                    <div class="task-reward">Заходи общаться</div>
                 </div>
-                <button class="btn-task" id="btn-task-chat" onclick="checkSub('chat')">ВЫПОЛНИТЬ</button>
+                <a href="https://t.me/+uxi0cfnl5C4wNDBi" target="_blank" class="btn-task" style="background: #2ea6ff;">ПЕРЕЙТИ</a>
             </div>
         </div>
 
@@ -264,23 +263,22 @@
         };
 
         const casesConfig = [
-            { id: 1, name: "Прайм-статус", price: 1000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo10.png", pool: ["ПП-19 Бизон | Дощатый камуфляж", "MAC-10 | Автозагар", "Five-SeveN | Каракули", "Glock-18 | Литьё", "AK-47 | Слизь"] },
-            { id: 2, name: "Скиновый бум", price: 2500, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo11.png", pool: ["M4A4 | Магний", "USP-S | Закрученный", "AK-47 | Слизь", "AWP | Полевой агент"] },
-            { id: 3, name: "Ножевой бой", price: 5000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo12.png", pool: ["USP-S | Закрученный", "M4A4 | Пустынный шторм", "AWP | Полевой агент"] },
-            { id: 4, name: "Азимов", price: 10000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo13.png", pool: ["AK-47 | Слизь", "M4A4 | Пустынный шторм", "AWP | Полевой агент"] },
-            { id: 5, name: "Глобал Элит", price: 17500, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo14.png", pool: ["M4A4 | Пустынный шторм", "AWP | Полевой агент"] },
-            { id: 6, name: "Драгон Лор", price: 25000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo15.png", pool: ["AWP | Полевой агент", "M4A4 | Пустынный шторм"] },
-            { id: 7, name: "Керамбит", price: 40000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo16.png", pool: ["AK-47 | Слизь", "AWP | Полевой агент"] },
-            { id: 8, name: "Фаталити", price: 60000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo17.png", pool: ["M4A4 | Пустынный шторм"] },
-            { id: 9, name: "Соул Киллер", price: 85000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo18.png", pool: ["AWP | Полевой агент"] },
-            { id: 10, name: "Красное смещение", price: 110000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo19.png", pool: ["AK-47 | Слизь"] },
-            { id: 11, name: "Контрабанда", price: 150000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo20.png", pool: ["M4A4 | Пустынный шторм"] }
+            { id: 1, name: "Прайм-статус", price: 3500, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo10.png", pool: ["ПП-19 Бизон | Дощатый камуфляж", "MAC-10 | Автозагар", "Five-SeveN | Каракули", "Glock-18 | Литьё", "AK-47 | Слизь"] },
+            { id: 2, name: "Скиновый бум", price: 5000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo11.png", pool: ["M4A4 | Магний", "USP-S | Закрученный", "AK-47 | Слизь", "AWP | Полевой агент"] },
+            { id: 3, name: "Ножевой бой", price: 10000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo12.png", pool: ["USP-S | Закрученный", "M4A4 | Пустынный шторм", "AWP | Полевой агент"] },
+            { id: 4, name: "Азимов", price: 25000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo13.png", pool: ["AK-47 | Слизь", "M4A4 | Пустынный шторм", "AWP | Полевой агент"] },
+            { id: 5, name: "Глобал Элит", price: 50000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo14.png", pool: ["M4A4 | Пустынный шторм", "AWP | Полевой агент"] },
+            { id: 6, name: "Драгон Лор", price: 75000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo15.png", pool: ["AWP | Полевой агент", "M4A4 | Пустынный шторм"] },
+            { id: 7, name: "Керамбит", price: 100000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo16.png", pool: ["AK-47 | Слизь", "AWP | Полевой агент"] },
+            { id: 8, name: "Фаталити", price: 150000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo17.png", pool: ["M4A4 | Пустынный шторм"] },
+            { id: 9, name: "Соул Киллер", price: 200000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo18.png", pool: ["AWP | Полевой агент"] },
+            { id: 10, name: "Красное смещение", price: 220000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo19.png", pool: ["AK-47 | Слизь"] },
+            { id: 11, name: "Контрабанда", price: 250000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo20.png", pool: ["M4A4 | Пустынный шторм"] }
         ];
 
         let balance = parseFloat(localStorage.getItem('balance')) || 0.0;
         let inventory = JSON.parse(localStorage.getItem('inventory')) || [];
         
-        // Данные кликера
         let clickPower = parseFloat(localStorage.getItem('clickPower')) || 0.1;
         let buyClickCost = parseInt(localStorage.getItem('buyClickCost')) || 50;
         let buySuperCost = parseInt(localStorage.getItem('buySuperCost')) || 500;
@@ -293,42 +291,9 @@
         let currentMult = 2;
         let selectedSkin = "";
 
-        // Подсчет статистики
         let statWithdraw = parseInt(localStorage.getItem('statWithdraw')) || 0;
         let statOpened = parseInt(localStorage.getItem('statOpened')) || 0;
         let statUpgrades = parseInt(localStorage.getItem('statUpgrades')) || 0;
-
-        // Проверка подписки через бота
-        function checkSub(type) {
-            // Отправляем боту команду проверить подписку
-            // type = 'channel' или 'chat'
-            tg.sendData(JSON.stringify({ action: "check_sub", type: type }));
-        }
-
-        // Эта функция вызывается, когда бот присылает ответ обратно в Mini App
-        tg.onEvent('web_app_data_sent', () => {
-            // Если бот обработал подписку, он пришлет данные
-        });
-
-        // Слушаем сообщения от бота
-        window.addEventListener('message', function(event) {
-            try {
-                const data = JSON.parse(event.data);
-                if (data.action === "sub_success") {
-                    balance += 100;
-                    updateUI();
-                    tg.showAlert("✅ Подписка подтверждена! +100 монет.");
-                    
-                    // Меняем кнопку
-                    const btn = data.type === 'channel' ? document.getElementById('btn-task-channel') : document.getElementById('btn-task-chat');
-                    btn.innerText = "✔ ВЫПОЛНЕНО";
-                    btn.classList.add('done');
-                    btn.onclick = null;
-                } else if (data.action === "sub_fail") {
-                    tg.showAlert("❌ Ты не подписан! Сначала подпишись.");
-                }
-            } catch(e) {}
-        });
 
         function renderCases() {
             const container = document.getElementById('case-grid-container');
