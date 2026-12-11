@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huzkizz Skins</title>
+    <!-- Подключаем официальный скрипт Telegram -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            background-color: #17212b;
+            color: white;
+            font-family: sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 { color: #2ea6ff; }
+        .box {
+            background-color: #232e3c;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Huzkizz Skins</h1>
+    
+    <div class="box">
+        <!-- Сюда скрипт вставит имя и ID -->
+        <p id="user-info">Загрузка данных...</p>
+    </div>
+
+    <script>
+        // 1. Инициализируем Telegram WebApp
+        const tg = window.Telegram.WebApp;
+        
+        // 2. Сообщаем Telegram, что мы готовы (убирает экран загрузки)
+        tg.ready(); 
+        
+        // 3. Разворачиваем на весь экран
+        tg.expand(); 
+
+        // 4. Получаем данные пользователя
+        const user = tg.initDataUnsafe?.user;
+        
+        // 5. Если данные есть — выводим имя и ID
+        if (user) {
+            document.getElementById('user-info').innerHTML = 
+                `Привет, <b>${user.first_name}</b>!<br>Твой ID: <code>${user.id}</code>`;
+        } else {
+            document.getElementById('user-info').innerText = 
+                "Данные не получены. Открой это приложение через Telegram.";
+        }
+    </script>
+</body>
+</html>
