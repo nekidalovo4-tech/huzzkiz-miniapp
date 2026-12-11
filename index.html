@@ -33,7 +33,6 @@
         .screen.active { display: block; animation: fadeIn 0.3s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* ВКЛАДКИ В РАМКАХ */
         .tabs { display: flex; background: rgba(10, 25, 40, 0.8); border-radius: 10px; padding: 4px; margin-bottom: 20px; border: 1px solid rgba(0, 229, 255, 0.2); width: 100%; overflow: hidden; }
         .tab { flex: 1; text-align: center; padding: 8px 2px; font-weight: 600; font-size: 11px; color: #8b949e; border-radius: 8px; cursor: pointer; transition: 0.2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .tab.active { background: #00e5ff; color: #000; box-shadow: 0 0 10px rgba(0, 229, 255, 0.3); }
@@ -262,23 +261,23 @@
     <div id="screen-clicker" class="screen">
         <div class="clicker-area">
             <h2 style="margin-bottom: 5px;">Кликер</h2>
-            <div class="click-info">1 тап = <span id="click-power">0.01</span> монеты</div>
+            <div class="click-info">1 тап = <span id="click-power">0.05</span> монеты</div>
             <button class="click-btn" onclick="doClick()">❄️</button>
         </div>
         <div class="section-title" style="margin-top: 30px;">УЛУЧШЕНИЯ</div>
         <div class="upgrade-card">
             <div>
                 <div class="upgrade-title">📈 Улучшение клика</div>
-                <div class="upgrade-desc">+0.01 к силе клика</div>
+                <div class="upgrade-desc">+0.05 к силе клика</div>
             </div>
-            <button class="btn-buy" id="buy-click-btn" onclick="buyClickUpgrade()">100 🪙</button>
+            <button class="btn-buy" id="buy-click-btn" onclick="buyClickUpgrade()">500 🪙</button>
         </div>
         <div class="upgrade-card">
             <div>
                 <div class="upgrade-title">🔥 Супер-клик</div>
-                <div class="upgrade-desc">+0.05 к силе клика</div>
+                <div class="upgrade-desc">+0.5 к силе клика</div>
             </div>
-            <button class="btn-buy" id="buy-super-btn" onclick="buySuperUpgrade()">1000 🪙</button>
+            <button class="btn-buy" id="buy-super-btn" onclick="buySuperUpgrade()">5000 🪙</button>
         </div>
     </div>
 
@@ -335,6 +334,32 @@
         <div id="inventory-list"></div>
     </div>
 
+    <!-- БОСС -->
+    <div id="screen-boss" class="screen">
+        <div class="section-title" style="color: #00e5ff; text-align: center;">☃️ Новогодний Босс</div>
+        
+        <div style="background: #0a1928; border-radius: 16px; padding: 20px; border: 1px solid rgba(0, 229, 255, 0.2); text-align: center; margin-bottom: 20px;">
+            <div style="font-size: 80px; margin-bottom: 10px;">☃️</div>
+            <div style="font-weight: 800; font-size: 18px; margin-bottom: 5px;">Снеговик-Босс</div>
+            
+            <!-- Полоска здоровья -->
+            <div style="width: 100%; height: 20px; background: #0f2b3f; border-radius: 10px; overflow: hidden; margin-bottom: 10px; border: 1px solid #1a4a6b;">
+                <div id="boss-hp-bar" style="width: 100%; height: 100%; background: linear-gradient(90deg, #ff2a55, #ff8c00); transition: width 0.3s;"></div>
+            </div>
+            <div style="font-size: 14px; font-weight: 700; margin-bottom: 20px;">
+                <span id="boss-hp">75 000</span> / 75 000 HP
+            </div>
+
+            <div style="background: #0f2b3f; padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                <div style="font-size: 13px; color: #8b949e; margin-bottom: 5px;">Цена 1 удара: <b>50 🪙</b></div>
+                <div style="font-size: 13px; color: #8b949e;">Урон за удар: <b>200 HP</b></div>
+                <div style="font-size: 13px; color: #ffd700; font-weight: 800; margin-top: 10px;">Награда за убийство: 5 000 🪙</div>
+            </div>
+
+            <button class="btn-save" id="btn-attack-boss" style="background: #ff2a55; color: white; font-size: 16px; padding: 15px;" onclick="attackBoss()">УДАРИТЬ (50 🪙)</button>
+        </div>
+    </div>
+
     <!-- АДМИНКА -->
     <div id="screen-admin" class="screen">
         <div class="section-title" style="color: #ff2a55;">🚨 АДМИН-ПАНЕЛЬ</div>
@@ -367,7 +392,7 @@
         </div>
 
         <div class="admin-card">
-            <button class="btn-save" style="background: #ff2a55; color: white;" onclick="adminResetAll()">ОБНУЛИТЬ ВСЕ БАЛАНСЫ</button>
+            <button class="btn-save" style="background: #ff2a55; color: white;" onclick="adminResetAll()">ОБНУЛИТЬ ВСЕ БАЛАНСЫ (СБРОС)</button>
         </div>
     </div>
 
@@ -378,6 +403,9 @@
         </div>
         <div class="nav-item" onclick="switchScreen('cases')" id="nav-cases">
             <div class="nav-icon">🎁</div><span>Кейсы</span>
+        </div>
+        <div class="nav-item" onclick="switchScreen('boss')" id="nav-boss">
+            <div class="nav-icon">☃️</div><span>Босс</span>
         </div>
         <div class="nav-item" onclick="switchScreen('clicker')" id="nav-clicker">
             <div class="nav-icon">❄️</div><span>Кликер</span>
@@ -397,35 +425,19 @@
 
         const MY_ID = 5288505871;
         const BOT_USERNAME = "HuzkizzSkins_bot";
+        const BOSS_MAX_HP = 75000;
 
-        // --- БАЗА ПРЕДМЕТОВ С НОВЫМИ ЦЕНАМИ (от 30% до 100% от цены кейса) ---
-        // Кейс 1 (3500): скины от 1000 до 3500
-        // Кейс 2 (5000): скины от 1500 до 5000
-        // Кейс 3 (10000): скины от 3000 до 10000
-        // Кейс 4 (25000): скины от 7500 до 25000
-        // Кейс 5 (50000): скины от 15000 до 50000
-        // Кейс 6 (75000): скины от 22500 до 75000
-        // Кейс 7 (100000): скины от 30000 до 100000
-        // Кейс 8 (150000): скины от 45000 до 150000
-        // Кейс 9 (200000): скины от 60000 до 200000
-        // Кейс 10 (220000): скины от 66000 до 220000
-        // Кейс 11 (250000): скины от 75000 до 250000
-
+        // --- БАЗА ПРЕДМЕТОВ ---
         const itemsDB = {
-            // Для кейса 1 (3500)
             "ПП-19 Бизон | Дощатый камуфляж": { price: 1200, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_bizon_cu_bizon_so_night_light_png.png" },
             "MAC-10 | Автозагар": { price: 1500, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_mac10_cu_mac10_so_night_light_png.png" },
             "Five-SeveN | Каракули": { price: 1800, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_fiveseven_cu_fiveseven_so_night_light_png.png" },
             "Glock-18 | Литьё": { price: 2500, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_glock_cu_glock_deagle_light_png.png" },
             "AK-47 | Слизь": { price: 3500, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_ak47_cu_ak47_sludge_light_png.png" },
-
-            // Для кейса 2 (5000)
             "M4A4 | Магний": { price: 2000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a1_so_night_light_png.png" },
             "USP-S | Закрученный": { price: 3000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_usp_silencer_cu_usp_silencer_so_night_light_png.png" },
             "AWP | Полевой агент": { price: 4000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_awp_cu_awp_safari_mesh_light_png.png" },
             "M4A4 | Пустынный шторм": { price: 5000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a1_desert_storm_light_png.png" },
-
-            // Условные "топовые" для дорогих кейсов (названия можно заменить на реальные)
             "Нож | Керамбит | Градиент": { price: 10000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_knife_karambit_cu_karambit_marble_light_png.png" },
             "AWP | Азимов": { price: 25000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_awp_cu_awp_asiimov_light_png.png" },
             "AK-47 | Огненный змей": { price: 50000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_ak47_cu_ak47_fire_serpent_light_png.png" },
@@ -456,11 +468,12 @@
         let usedPromos = JSON.parse(localStorage.getItem('usedPromos')) || [];
         let customPromos = JSON.parse(localStorage.getItem('customPromos')) || {};
         
-        let clickPower = parseFloat(localStorage.getItem('clickPower')) || 0.01;
-        let buyClickCost = parseInt(localStorage.getItem('buyClickCost')) || 100;
-        let buySuperCost = parseInt(localStorage.getItem('buySuperCost')) || 1000;
+        let clickPower = parseFloat(localStorage.getItem('clickPower')) || 0.05;
+        let buyClickCost = parseInt(localStorage.getItem('buyClickCost')) || 500;
+        let buySuperCost = parseInt(localStorage.getItem('buySuperCost')) || 5000;
         
         let openedAdventDays = JSON.parse(localStorage.getItem('openedAdventDays')) || [];
+        let bossHp = parseFloat(localStorage.getItem('bossHp')) || BOSS_MAX_HP;
         
         const user = tg.initDataUnsafe?.user;
         const userName = user ? user.first_name : "Игрок";
@@ -513,29 +526,29 @@
             tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Заходи в бота, тут дают бесплатные скины!")}`);
         }
 
-        function getDaysUntilNewYear() {
-            const today = new Date();
-            const currentYear = today.getFullYear();
-            const nextYear = new Date(currentYear + 1, 0, 1);
-            const diffTime = nextYear - today;
-            return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-        }
-
+        // --- АДВЕНТ ---
         function renderAdventCalendar() {
             const grid = document.getElementById('advent-grid');
-            const daysLeft = getDaysUntilNewYear();
             
-            if (daysLeft > 31) {
-                grid.innerHTML = '<div style="grid-column: span 4; text-align:center; padding: 20px;">Календарь откроется ближе к Новому Году! 🎄</div>';
+            // Считаем сколько дней в текущем месяце (например, декабрь = 31)
+            // У нас календарь начинается с 1 декабря
+            const today = new Date();
+            const currentMonth = today.getMonth(); // 11 = Декабрь
+            const currentDay = today.getDate(); // Например, 11
+            
+            // Если сейчас не декабрь, показываем заглушку
+            if (currentMonth !== 11) {
+                grid.innerHTML = '<div style="grid-column: span 4; text-align:center; padding: 20px;">Календарь работает только в Декабре! 🎄</div>';
                 return;
             }
-            
-            grid.innerHTML = "";
-            const currentDay = new Date().getDate(); // Текущий день месяца (например, 11)
 
-            for (let i = 1; i <= daysLeft; i++) {
+            grid.innerHTML = "";
+            
+            // Генерируем 31 ячейку (весь декабрь)
+            for (let i = 1; i <= 31; i++) {
                 const reward = i * 50; 
                 const isOpened = openedAdventDays.includes(i);
+                // Ячейка активна, только если наступил этот день и она еще не открыта
                 const isActive = (!isOpened && i === currentDay);
 
                 let cellClass = "advent-cell";
@@ -546,7 +559,7 @@
                 grid.innerHTML += `
                     <div class="${cellClass}" onclick="openAdventDay(${i}, ${reward}, ${isActive})">
                         <div class="advent-day">${i}</div>
-                        ${isOpened ? '<div class="advent-reward-icon">🎁</div><div class="advent-reward">${reward} 🪙</div>' : ''}
+                        ${isOpened ? '<div class="advent-reward-icon">🎁</div><div class="advent-reward">' + reward + ' 🪙</div>' : ''}
                         ${!isOpened && !isActive ? '<div style="color:#4a6b80; font-size:20px;">?</div>' : ''}
                     </div>
                 `;
@@ -599,6 +612,16 @@
             document.getElementById('buy-click-btn').innerText = `${buyClickCost} 🪙`;
             document.getElementById('buy-super-btn').innerText = `${buySuperCost} 🪙`;
             
+            // Обновляем Босса
+            document.getElementById('boss-hp').innerText = bossHp.toLocaleString();
+            const hpPercent = (bossHp / BOSS_MAX_HP) * 100;
+            document.getElementById('boss-hp-bar').style.width = `${hpPercent}%`;
+            
+            if (bossHp <= 0) {
+                document.getElementById('btn-attack-boss').innerText = "БОСС ПОВЕРЖЕН!";
+                document.getElementById('btn-attack-boss').disabled = true;
+            }
+
             if (userPhoto) {
                 document.getElementById('header-avatar').innerHTML = `<img src="${userPhoto}" alt="avatar">`;
                 document.getElementById('prof-avatar').innerHTML = `<img src="${userPhoto}" alt="avatar">`;
@@ -618,6 +641,7 @@
             localStorage.setItem('statOpened', statOpened);
             localStorage.setItem('statUpgrades', statUpgrades);
             localStorage.setItem('openedAdventDays', JSON.stringify(openedAdventDays));
+            localStorage.setItem('bossHp', bossHp);
             
             const savedSteam = localStorage.getItem('steam_url');
             if(savedSteam) document.getElementById('steamInput').value = savedSteam;
@@ -634,6 +658,27 @@
             if(navBtn) navBtn.classList.add('active');
             if(screenName === 'upgrade') updateUpgradeSelect();
             if(screenName === 'main') initRefLink();
+        }
+
+        // --- БОСС ---
+        function attackBoss() {
+            if (balance < 50) {
+                tg.showAlert("❌ Не хватает 50 монет для удара!");
+                return;
+            }
+            if (bossHp <= 0) return;
+
+            balance -= 50;
+            bossHp -= 200;
+            if (bossHp < 0) bossHp = 0;
+
+            if (bossHp === 0) {
+                balance += 5000;
+                tg.showAlert("🎉 Ты нанес последний удар и получил 5000 монет!");
+            }
+
+            updateUI();
+            tg.HapticFeedback.impactOccurred('medium');
         }
 
         // --- АДМИНКА ---
@@ -709,17 +754,29 @@
             } else { tg.showAlert("❌ Неверная ссылка."); }
         }
 
-        function doClick() { balance += clickPower; updateUI(); tg.HapticFeedback.impactOccurred('light'); }
+        function doClick() { 
+            balance += clickPower; 
+            updateUI(); 
+            tg.HapticFeedback.impactOccurred('light'); 
+        }
+
         function buyClickUpgrade() {
             if (balance >= buyClickCost) {
-                balance -= buyClickCost; clickPower += 0.01; buyClickCost = Math.floor(buyClickCost * 1.5);
-                updateUI(); tg.showAlert(`✅ Клик улучшен! Теперь 1 тап = ${clickPower.toFixed(2)}`);
+                balance -= buyClickCost; 
+                clickPower += 0.05; 
+                buyClickCost += 250; // Каждый апгрейд +250 к цене
+                updateUI(); 
+                tg.showAlert(`✅ Клик улучшен! Теперь 1 тап = ${clickPower.toFixed(2)}`);
             } else { tg.showAlert("❌ Не хватает монет!"); }
         }
+        
         function buySuperUpgrade() {
             if (balance >= buySuperCost) {
-                balance -= buySuperCost; clickPower += 0.05; buySuperCost = Math.floor(buySuperCost * 2);
-                updateUI(); tg.showAlert(`🔥 Супер-клик куплен! Теперь 1 тап = ${clickPower.toFixed(2)}`);
+                balance -= buySuperCost; 
+                clickPower += 0.5; 
+                buySuperCost += 2500; // Супер-клик дорожает сильнее
+                updateUI(); 
+                tg.showAlert(`🔥 Супер-клик куплен! Теперь 1 тап = ${clickPower.toFixed(2)}`);
             } else { tg.showAlert("❌ Не хватает монет!"); }
         }
 
@@ -761,7 +818,6 @@
         }
 
         function sellSkin(itemName, price) {
-            // Продажа за 100% стоимости
             const index = inventory.findIndex(i => i.name === itemName);
             if (index > -1) {
                 inventory.splice(index, 1);
