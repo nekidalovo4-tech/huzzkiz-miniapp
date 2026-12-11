@@ -2,73 +2,181 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Huzkizz Skins</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
         body {
-            background-color: #17212b; color: white; font-family: sans-serif;
-            text-align: center; padding: 20px; margin: 0;
+            background-color: #0d1117; /* Очень темный фон */
+            background-image: radial-gradient(circle at 50% 0%, #1c2533 0%, #0d1117 70%);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        h1 { color: #2ea6ff; margin-bottom: 5px; }
-        .balance { font-size: 24px; font-weight: bold; margin: 15px 0; color: #ffd700; }
-        .btn {
-            display: block; width: 100%; padding: 15px; margin: 10px 0;
-            border: none; border-radius: 10px; font-size: 18px;
-            color: white; font-weight: bold; cursor: pointer;
+
+        /* Верхняя панель (Header) */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(22, 30, 45, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
-        .btn-bonus { background-color: #2ea6ff; }
-        .btn-case { background-color: #e63946; }
-        .btn:active { opacity: 0.8; }
+
+        .user-info { display: flex; align-items: center; gap: 10px; }
+        .avatar { width: 35px; height: 35px; border-radius: 50%; background: #2ea6ff; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        
+        .balance-pill {
+            background: linear-gradient(135deg, #2ea6ff, #0077ff);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 4px 15px rgba(46, 166, 255, 0.3);
+        }
+
+        /* Основной контент */
+        .content { padding: 20px; flex-grow: 1; }
+        
+        .section-title {
+            font-size: 14px; color: #8b949e; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 15px; font-weight: 600;
+        }
+
+        /* Сетка кнопок */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+
+        .card-btn {
+            background: #161e2d; border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px; padding: 20px 15px; text-align: center;
+            color: white; cursor: pointer; transition: all 0.2s ease;
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .card-btn:active { transform: scale(0.96); background: #1c2533; }
+        
+        .card-btn .icon { font-size: 28px; }
+        .card-btn .title { font-weight: 600; font-size: 15px; }
+        .card-btn .subtitle { font-size: 12px; color: #8b949e; }
+
+        /* Акцентные карточки */
+        .card-blue { background: linear-gradient(145deg, #1d2d44, #141f30); border-color: rgba(46, 166, 255, 0.3); }
+        .card-blue .icon { filter: drop-shadow(0 0 10px rgba(46,166,255,0.5)); }
+        
+        .card-red { background: linear-gradient(145deg, #441d24, #301419); border-color: rgba(230, 57, 70, 0.3); }
+        .card-red .icon { filter: drop-shadow(0 0 10px rgba(230,57,70,0.5)); }
+
+        .full-width { grid-column: span 2; flex-direction: row; justify-content: center; padding: 18px; }
+
     </style>
 </head>
 <body>
-    <h1>Huzkizz Skins</h1>
-    <div id="user-info" style="font-size: 14px; color: #aaa;">Загрузка...</div>
-    
-    <div class="balance">Баланс: <span id="balance">0</span> 🪙</div>
-    
-    <button class="btn btn-bonus" onclick="claimBonus()">🎁 Забрать бонус (+10)</button>
-    <button class="btn btn-case" onclick="openCase()">📦 Открыть кейс (30)</button>
+    <!-- Верхняя панель -->
+    <div class="header">
+        <div class="user-info">
+            <div class="avatar" id="avatar">H</div>
+            <div style="font-weight: 600; font-size: 14px;" id="user-name">Загрузка...</div>
+        </div>
+        <div class="balance-pill">
+            <span>🪙</span> <span id="balance">0</span>
+        </div>
+    </div>
+
+    <!-- Контент -->
+    <div class="content">
+        <div class="section-title">Развлечения</div>
+        <div class="grid">
+            <div class="card-btn card-blue" onclick="claimBonus()">
+                <div class="icon">🎁</div>
+                <div class="title">Бонус</div>
+                <div class="subtitle">+10 монет</div>
+            </div>
+            
+            <div class="card-btn card-red" onclick="openCase()">
+                <div class="icon">📦</div>
+                <div class="title">Кейс</div>
+                <div class="subtitle">Открыть за 30</div>
+            </div>
+        </div>
+
+        <div class="section-title">Профиль</div>
+        <div class="grid">
+            <div class="card-btn full-width" onclick="showStats()">
+                <div class="icon">📊</div>
+                <div class="title">Моя статистика</div>
+            </div>
+        </div>
+    </div>
 
     <script>
         const tg = window.Telegram.WebApp;
         tg.ready();
         tg.expand();
 
+        // Данные пользователя
         const user = tg.initDataUnsafe?.user;
         if (user) {
-            document.getElementById('user-info').innerText = `Игрок: ${user.first_name}`;
+            document.getElementById('user-name').innerText = user.first_name;
+            document.getElementById('avatar').innerText = user.first_name.charAt(0).toUpperCase();
         }
 
+        // Загрузка баланса
         let balance = parseInt(localStorage.getItem('balance')) || 100;
+        let casesOpened = parseInt(localStorage.getItem('casesOpened')) || 0;
 
         function updateUI() {
             document.getElementById('balance').innerText = balance;
             localStorage.setItem('balance', balance);
+            localStorage.setItem('casesOpened', casesOpened);
         }
 
         function claimBonus() {
             balance += 10;
             updateUI();
-            tg.showAlert("🎁 Ты получил 10 монеток!");
+            tg.HapticFeedback.notificationOccurred('success'); // Вибрация
+            tg.showAlert("🎁 Бонус получен!");
         }
 
         function openCase() {
             if (balance >= 30) {
                 balance -= 30;
-                const win = Math.random() < 0.5 ? 0 : 100;
+                casesOpened++;
+                
+                const win = Math.random() < 0.4 ? 100 : 0; // 40% шанс
                 balance += win;
                 updateUI();
                 
                 if (win > 0) {
-                    tg.showAlert(`🔥 УДАЧА! Ты выбил ${win} монеток!`);
+                    tg.HapticFeedback.notificationOccurred('success');
+                    tg.showAlert(`🔥 УДАЧА! Ты выбил скин и продал его за ${win} монет!`);
                 } else {
+                    tg.HapticFeedback.notificationOccurred('error');
                     tg.showAlert("😢 Кейс оказался пустым...");
                 }
             } else {
-                tg.showAlert("❌ Не хватает монеток!");
+                tg.showAlert("❌ Не хватает монет!");
             }
+        }
+
+        function showStats() {
+            tg.showAlert(`📊 Твоя статистика:\n\nОткрыто кейсов: ${casesOpened}\nБаланс: ${balance} монет`);
         }
 
         updateUI();
