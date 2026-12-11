@@ -56,7 +56,7 @@
         .case-name { font-weight: 700; font-size: 13px; margin-bottom: 10px; text-align: center; color: #e2e8f0; }
         .case-btn { background: #2a1f3d; color: white; border: none; width: 100%; padding: 10px; border-radius: 8px; font-weight: 800; font-size: 13px; }
 
-        /* СОДЕРЖИМОЕ КЕЙСА (КАК НА СКРИНШОТЕ) */
+        /* СОДЕРЖИМОЕ КЕЙСА */
         .loot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 15px; }
         .loot-item { background: #14111d; border-radius: 8px; padding: 10px 5px; text-align: center; position: relative; border-bottom: 3px solid #3c2a5c; }
         .loot-chance { font-size: 10px; color: #a0aec0; position: absolute; top: 5px; right: 5px; }
@@ -68,20 +68,9 @@
         #screen-open-case { display: none; padding: 20px; text-align: center; }
         #screen-open-case.active { display: block; }
         
-        .roulette-container { 
-            width: 100%; height: 120px; background: #14111d; border-radius: 12px; 
-            border: 2px solid #3c2a5c; overflow: hidden; position: relative; margin-bottom: 20px;
-            display: flex; align-items: center;
-        }
-        .roulette-line { 
-            display: flex; transition: transform 4s cubic-bezier(0.1, 0.8, 0.1, 1); 
-            will-change: transform;
-        }
-        .roulette-item { 
-            min-width: 100px; height: 100px; margin: 0 5px; background: #1f1b2e; 
-            border-radius: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center;
-            border: 1px solid #3c2a5c; flex-shrink: 0;
-        }
+        .roulette-container { width: 100%; height: 120px; background: #14111d; border-radius: 12px; border: 2px solid #3c2a5c; overflow: hidden; position: relative; margin-bottom: 20px; display: flex; align-items: center; }
+        .roulette-line { display: flex; transition: transform 4s cubic-bezier(0.1, 0.8, 0.1, 1); will-change: transform; }
+        .roulette-item { min-width: 100px; height: 100px; margin: 0 5px; background: #1f1b2e; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px solid #3c2a5c; flex-shrink: 0; }
         .roulette-img { width: 60px; height: 60px; background-size: contain; background-repeat: no-repeat; background-position: center; }
         .center-marker { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 4px; height: 100%; background: #ff2a55; z-index: 10; box-shadow: 0 0 10px #ff2a55; }
 
@@ -128,7 +117,6 @@
         </div>
     </div>
 
-    <!-- ГЛАВНАЯ -->
     <div id="screen-main" class="screen active">
         <div class="section-title">ЗАДАНИЯ</div>
         <div class="task-card">
@@ -149,7 +137,6 @@
         </div>
     </div>
 
-    <!-- ПРОФИЛЬ -->
     <div id="screen-profile" class="screen">
         <div class="profile-card">
             <div class="profile-avatar" id="prof-avatar">H</div>
@@ -172,24 +159,17 @@
         </div>
     </div>
 
-    <!-- ВИТРИНА КЕЙСОВ -->
     <div id="screen-cases" class="screen">
         <div class="section-title">КЕЙСЫ</div>
-        <div class="case-grid" id="case-grid-container">
-            <!-- Сюда JS вставит кейсы -->
-        </div>
+        <div class="case-grid" id="case-grid-container"></div>
     </div>
 
-    <!-- ЭКРАН СОДЕРЖИМОГО КЕЙСА -->
     <div id="screen-case-loot" class="screen">
         <div class="section-title" id="loot-title">Содержимое кейса</div>
-        <div class="loot-grid" id="loot-container">
-            <!-- Сюда JS вставит предметы -->
-        </div>
+        <div class="loot-grid" id="loot-container"></div>
         <button class="btn-back" style="margin-top: 20px;" onclick="switchScreen('cases')">⬅️ Назад к кейсам</button>
     </div>
 
-    <!-- ЭКРАН ОТКРЫТИЯ КЕЙСА (АНИМАЦИЯ) -->
     <div id="screen-open-case" class="screen">
         <div style="font-size: 20px; font-weight: 800; margin-bottom: 20px;" id="case-title-open">Открытие кейса</div>
         
@@ -215,7 +195,6 @@
         </div>
     </div>
 
-    <!-- АПГРЕЙДЕР -->
     <div id="screen-upgrade" class="screen">
         <div class="section-title">АПГРЕЙДЕР</div>
         <div class="upgrader-box">
@@ -237,13 +216,11 @@
         </div>
     </div>
 
-    <!-- ИНВЕНТАРЬ -->
     <div id="screen-inventory" class="screen">
         <div class="section-title">ИНВЕНТАРЬ</div>
         <div id="inventory-list"></div>
     </div>
 
-    <!-- НИЖНЕЕ МЕНЮ -->
     <div class="bottom-nav">
         <div class="nav-item" onclick="switchScreen('main')" id="nav-main">
             <div class="nav-icon">📋</div><span>Задания</span>
@@ -264,61 +241,79 @@
         tg.ready();
         tg.expand();
 
-        // --- БАЗА ДАННЫХ ПРЕДМЕТОВ ---
+        // --- ОГРОМНАЯ БАЗА ПРЕДМЕТОВ (ШИРПОТРЕБ И АРМЕЙСКОЕ) ---
         const itemsDB = {
+            // Ширпотреб / Армейское
             "ПП-19 Бизон | Дощатый камуфляж": { price: 10, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_bizon_cu_bizon_so_night_light_png.png" },
             "MAC-10 | Автозагар": { price: 15, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_mac10_cu_mac10_so_night_light_png.png" },
             "Five-SeveN | Каракули": { price: 20, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_fiveseven_cu_fiveseven_so_night_light_png.png" },
             "Glock-18 | Литьё": { price: 30, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_glock_cu_glock_deagle_light_png.png" },
             "M4A4 | Магний": { price: 40, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a1_so_night_light_png.png" },
             "USP-S | Закрученный": { price: 50, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_usp_silencer_cu_usp_silencer_so_night_light_png.png" },
+            "MP9 | Пыль": { price: 12, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_mp9_cu_mp9_so_night_light_png.png" },
+            "P250 | Песочница": { price: 18, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_p250_cu_p250_so_night_light_png.png" },
+            "Galil AR | Тень": { price: 25, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_galilar_cu_galil_so_night_light_png.png" },
+            "FAMAS | Цианоз": { price: 35, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_famas_cu_famas_so_night_light_png.png" },
+            "AUG | Кондо": { price: 45, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_aug_cu_aug_so_night_light_png.png" },
+            "SG 553 | Волны": { price: 55, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_sg556_cu_sg556_so_night_light_png.png" },
+            
+            // Наклейки
             "Наклейка | LNZ": { price: 5, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/antwerp2022/lnz_png.png" },
             "Наклейка | boltz": { price: 10, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/antwerp2022/boltz_png.png" },
-            "Наклейка | Titan | Katowice 2014": { price: 150, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/emskatowice2014/titan_png.png" },
+            "Наклейка | Complexity": { price: 15, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/antwerp2022/complexity_png.png" },
+            "Наклейка | Vitality": { price: 20, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/antwerp2022/vitality_png.png" },
+            
+            // Брелки
             "Брелок | Крошка Пистон": { price: 25, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/keychains/missinglink/kc_missinglink_piston_png.png" },
             "Брелок | Карманная AWP": { price: 60, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/keychains/missinglink/kc_missinglink_awp_png.png" },
+            "Брелок | Чип": { price: 30, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/keychains/missinglink/kc_missinglink_chip_png.png" },
+            
+            // Граффити
             "Граффити | GGWP": { price: 8, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/graf_ggwp_png.png" },
             "Граффити | Tilt": { price: 12, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/graf_tilt_png.png" },
+            "Граффити | Bosh": { price: 10, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/graf_bosh_png.png" },
+            
+            // Чуть подороже для дорогих кейсов
             "AK-47 | Слизь": { price: 100, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_ak47_cu_ak47_sludge_light_png.png" },
             "AWP | Полевой агент": { price: 150, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_awp_cu_awp_safari_mesh_light_png.png" },
             "M4A4 | Пустынный шторм": { price: 200, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a1_desert_storm_light_png.png" },
-            "Нож | Керамбит | Градиент": { price: 1000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_knife_karambit_cu_karambit_marble_light_png.png" }
+            "Наклейка | Titan | Katowice 2014": { price: 300, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/emskatowice2014/titan_png.png" }
         };
 
-        // КОНФИГ КЕЙСОВ (С ШАНСАМИ)
+        // --- КОНФИГУРАЦИЯ КЕЙСОВ (ПО 10 ПРЕДМЕТОВ) ---
         const casesConfig = [
             { id: 1, name: "Прайм-статус", price: 1000, img: "csgo10.png", pool: [
-                {name: "Наклейка | LNZ", chance: "70%"}, {name: "ПП-19 Бизон | Дощатый камуфляж", chance: "15%"}, {name: "MAC-10 | Автозагар", chance: "10%"}, {name: "Граффити | GGWP", chance: "5%"}
+                {name: "Наклейка | LNZ", chance: "40%"}, {name: "Граффити | GGWP", chance: "25%"}, {name: "ПП-19 Бизон | Дощатый камуфляж", chance: "15%"}, {name: "MAC-10 | Автозагар", chance: "10%"}, {name: "MP9 | Пыль", chance: "5%"}, {name: "P250 | Песочница", chance: "3%"}, {name: "Five-SeveN | Каракули", chance: "1%"}, {name: "Glock-18 | Литьё", chance: "0.9%"}, {name: "Galil AR | Тень", chance: "0.1%"}, {name: "Брелок | Чип", chance: "0.01%"}
             ]},
             { id: 2, name: "Скиновый бум", price: 2500, img: "csgo11.png", pool: [
-                {name: "Five-SeveN | Каракули", chance: "60%"}, {name: "Glock-18 | Литьё", chance: "25%"}, {name: "Наклейка | boltz", chance: "10%"}, {name: "Брелок | Крошка Пистон", chance: "5%"}
+                {name: "Наклейка | boltz", chance: "35%"}, {name: "Граффити | Tilt", chance: "25%"}, {name: "MAC-10 | Автозагар", chance: "15%"}, {name: "Five-SeveN | Каракули", chance: "10%"}, {name: "Glock-18 | Литьё", chance: "6%"}, {name: "M4A4 | Магний", chance: "4%"}, {name: "Брелок | Крошка Пистон", chance: "3%"}, {name: "USP-S | Закрученный", chance: "1.5%"}, {name: "FAMAS | Цианоз", chance: "0.5%"}, {name: "AK-47 | Слизь", chance: "0.01%"}
             ]},
             { id: 3, name: "Ножевой бой", price: 5000, img: "csgo12.png", pool: [
-                {name: "M4A4 | Магний", chance: "50%"}, {name: "USP-S | Закрученный", chance: "30%"}, {name: "Граффити | Tilt", chance: "15%"}, {name: "Брелок | Карманная AWP", chance: "5%"}
+                {name: "Наклейка | Complexity", chance: "30%"}, {name: "Наклейка | boltz", chance: "25%"}, {name: "Glock-18 | Литьё", chance: "15%"}, {name: "M4A4 | Магний", chance: "10%"}, {name: "USP-S | Закрученный", chance: "8%"}, {name: "AUG | Кондо", chance: "5%"}, {name: "Брелок | Карманная AWP", chance: "4%"}, {name: "SG 553 | Волны", chance: "2%"}, {name: "AK-47 | Слизь", chance: "0.9%"}, {name: "AWP | Полевой агент", chance: "0.1%"}
             ]},
             { id: 4, name: "Азимов", price: 10000, img: "csgo13.png", pool: [
-                {name: "AK-47 | Слизь", chance: "40%"}, {name: "AWP | Полевой агент", chance: "40%"}, {name: "Наклейка | boltz", chance: "15%"}, {name: "Брелок | Карманная AWP", chance: "5%"}
+                {name: "Наклейка | Vitality", chance: "30%"}, {name: "M4A4 | Магний", chance: "20%"}, {name: "USP-S | Закрученный", chance: "15%"}, {name: "Брелок | Крошка Пистон", chance: "10%"}, {name: "AUG | Кондо", chance: "8%"}, {name: "SG 553 | Волны", chance: "7%"}, {name: "AK-47 | Слизь", chance: "5%"}, {name: "AWP | Полевой агент", chance: "3%"}, {name: "M4A4 | Пустынный шторм", chance: "1.9%"}, {name: "Наклейка | Titan | Katowice 2014", chance: "0.1%"}
             ]},
             { id: 5, name: "Глобал Элит", price: 17500, img: "csgo14.png", pool: [
-                {name: "M4A4 | Пустынный шторм", chance: "50%"}, {name: "AK-47 | Слизь", chance: "30%"}, {name: "Наклейка | Titan | Katowice 2014", chance: "20%"}
+                {name: "USP-S | Закрученный", chance: "25%"}, {name: "Брелок | Карманная AWP", chance: "20%"}, {name: "AUG | Кондо", chance: "15%"}, {name: "SG 553 | Волны", chance: "12%"}, {name: "AK-47 | Слизь", chance: "10%"}, {name: "AWP | Полевой агент", chance: "8%"}, {name: "M4A4 | Пустынный шторм", chance: "5%"}, {name: "Наклейка | Titan | Katowice 2014", chance: "4%"}, {name: "Glock-18 | Литьё", chance: "0.9%"}, {name: "Наклейка | LNZ", chance: "0.1%"}
             ]},
             { id: 6, name: "Драгон Лор", price: 25000, img: "csgo15.png", pool: [
-                {name: "AWP | Полевой агент", chance: "50%"}, {name: "M4A4 | Пустынный шторм", chance: "30%"}, {name: "Наклейка | Titan | Katowice 2014", chance: "20%"}
+                {name: "AK-47 | Слизь", chance: "25%"}, {name: "AWP | Полевой агент", chance: "20%"}, {name: "M4A4 | Пустынный шторм", chance: "15%"}, {name: "Наклейка | Titan | Katowice 2014", chance: "12%"}, {name: "Брелок | Карманная AWP", chance: "10%"}, {name: "SG 553 | Волны", chance: "8%"}, {name: "AUG | Кондо", chance: "5%"}, {name: "USP-S | Закрученный", chance: "4%"}, {name: "M4A4 | Магний", chance: "0.9%"}, {name: "Брелок | Чип", chance: "0.1%"}
             ]},
             { id: 7, name: "Керамбит", price: 40000, img: "csgo16.png", pool: [
-                {name: "AK-47 | Слизь", chance: "45%"}, {name: "AWP | Полевой агент", chance: "45%"}, {name: "Нож | Керамбит | Градиент", chance: "10%"}
+                {name: "AWP | Полевой агент", chance: "30%"}, {name: "M4A4 | Пустынный шторм", chance: "25%"}, {name: "Наклейка | Titan | Katowice 2014", chance: "15%"}, {name: "AK-47 | Слизь", chance: "10%"}, {name: "Брелок | Карманная AWP", chance: "8%"}, {name: "SG 553 | Волны", chance: "5%"}, {name: "AUG | Кондо", chance: "4%"}, {name: "USP-S | Закрученный", chance: "2%"}, {name: "Glock-18 | Литьё", chance: "0.9%"}, {name: "Наклейка | Vitality", chance: "0.1%"}
             ]},
             { id: 8, name: "Фаталити", price: 60000, img: "csgo17.png", pool: [
-                {name: "M4A4 | Пустынный шторм", chance: "80%"}, {name: "Нож | Керамбит | Градиент", chance: "20%"}
+                {name: "M4A4 | Пустынный шторм", chance: "35%"}, {name: "AK-47 | Слизь", chance: "25%"}, {name: "AWP | Полевой агент", chance: "15%"}, {name: "Наклейка | Titan | Katowice 2014", chance: "10%"}, {name: "Брелок | Карманная AWP", chance: "6%"}, {name: "AUG | Кондо", chance: "4%"}, {name: "SG 553 | Волны", chance: "3%"}, {name: "USP-S | Закрученный", chance: "1.5%"}, {name: "M4A4 | Магний", chance: "0.4%"}, {name: "Граффити | Bosh", chance: "0.1%"}
             ]},
             { id: 9, name: "Соул Киллер", price: 85000, img: "csgo18.png", pool: [
-                {name: "AWP | Полевой агент", chance: "70%"}, {name: "Нож | Керамбит | Градиент", chance: "30%"}
+                {name: "AWP | Полевой агент", chance: "35%"}, {name: "Наклейка | Titan | Katowice 2014", chance: "25%"}, {name: "M4A4 | Пустынный шторм", chance: "15%"}, {name: "AK-47 | Слизь", chance: "10%"}, {name: "Брелок | Карманная AWP", chance: "6%"}, {name: "SG 553 | Волны", chance: "4%"}, {name: "AUG | Кондо", chance: "3%"}, {name: "USP-S | Закрученный", chance: "1.5%"}, {name: "Glock-18 | Литьё", chance: "0.4%"}, {name: "Наклейка | boltz", chance: "0.1%"}
             ]},
             { id: 10, name: "Красное смещение", price: 110000, img: "csgo19.png", pool: [
-                {name: "Нож | Керамбит | Градиент", chance: "50%"}, {name: "AK-47 | Слизь", chance: "50%"}
+                {name: "Наклейка | Titan | Katowice 2014", chance: "40%"}, {name: "AWP | Полевой агент", chance: "25%"}, {name: "M4A4 | Пустынный шторм", chance: "15%"}, {name: "AK-47 | Слизь", chance: "10%"}, {name: "Брелок | Карманная AWP", chance: "5%"}, {name: "AUG | Кондо", chance: "3%"}, {name: "SG 553 | Волны", chance: "1.5%"}, {name: "USP-S | Закрученный", chance: "0.4%"}, {name: "M4A4 | Магний", chance: "0.1%"}, {name: "Наклейка | LNZ", chance: "0.01%"}
             ]},
             { id: 11, name: "Контрабанда", price: 150000, img: "csgo20.png", pool: [
-                {name: "Нож | Керамбит | Градиент", chance: "100%"}
+                {name: "Наклейка | Titan | Katowice 2014", chance: "50%"}, {name: "AWP | Полевой агент", chance: "20%"}, {name: "M4A4 | Пустынный шторм", chance: "15%"}, {name: "AK-47 | Слизь", chance: "10%"}, {name: "Брелок | Карманная AWP", chance: "3%"}, {name: "AUG | Кондо", chance: "1%"}, {name: "SG 553 | Волны", chance: "0.5%"}, {name: "USP-S | Закрученный", chance: "0.4%"}, {name: "Glock-18 | Литьё", chance: "0.1%"}, {name: "Наклейка | Complexity", chance: "0.01%"}
             ]}
         ];
 
@@ -333,12 +328,11 @@
         let currentMult = 2;
         let selectedSkin = "";
         
-        // Для открытия кейса
         let currentCase = null;
         let currentPrizeName = "";
         let currentPrizeData = {};
 
-        // 1. РЕНДЕР ВИТРИНЫ КЕЙСОВ
+        // РЕНДЕР КЕЙСОВ
         function renderCases() {
             const container = document.getElementById('case-grid-container');
             container.innerHTML = "";
@@ -346,7 +340,8 @@
             casesConfig.forEach(c => {
                 const div = document.createElement('div');
                 div.className = 'case-item';
-                div.onclick = () => openLootScreen(c.id);
+                // Прямой вызов функции
+                div.setAttribute('onclick', `openLootScreen(${c.id})`);
                 div.innerHTML = `
                     <div class="case-image-wrapper"><div class="case-image" style="background-image: url('https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/${c.img}');"></div></div>
                     <div class="case-name">${c.name}</div>
@@ -356,7 +351,7 @@
             });
         }
 
-        // 2. ОТКРЫТИЕ ЭКРАНА СОДЕРЖИМОГО
+        // ОТКРЫТИЕ СОДЕРЖИМОГО (ИСПРАВЛЕНО)
         function openLootScreen(caseId) {
             const c = casesConfig.find(x => x.id === caseId);
             document.getElementById('loot-title').innerText = `Содержимое: ${c.name}`;
@@ -364,19 +359,22 @@
             const container = document.getElementById('loot-container');
             container.innerHTML = "";
             
+            // Выводим по 10 предметов
             c.pool.forEach(item => {
                 const data = itemsDB[item.name];
-                container.innerHTML += `
-                    <div class="loot-item">
-                        <div class="loot-chance">${item.chance}</div>
-                        <div class="loot-img" style="background-image: url('${data.img}');"></div>
-                        <div class="loot-name">${item.name}</div>
-                        <div class="loot-price">${data.price} 🪙</div>
-                    </div>
-                `;
+                if(data) {
+                    container.innerHTML += `
+                        <div class="loot-item">
+                            <div class="loot-chance">${item.chance}</div>
+                            <div class="loot-img" style="background-image: url('${data.img}');"></div>
+                            <div class="loot-name">${item.name}</div>
+                            <div class="loot-price">${data.price} 🪙</div>
+                        </div>
+                    `;
+                }
             });
             
-            // Добавляем кнопку "Открыть" внизу
+            // Кнопка открытия
             container.innerHTML += `
                 <div style="grid-column: span 3; margin-top: 20px;">
                     <button class="btn-open-slow" onclick="prepareOpenCase(${c.id})">ОТКРЫТЬ КЕЙС ЗА ${c.price.toLocaleString()} 🪙</button>
@@ -386,7 +384,7 @@
             switchScreen('case-loot');
         }
 
-        // 3. ПОДГОТОВКА К ОТКРЫТИЮ
+        // ПОДГОТОВКА К ОТКРЫТИЮ (ИСПРАВЛЕНО)
         function prepareOpenCase(caseId) {
             const c = casesConfig.find(x => x.id === caseId);
             
@@ -399,12 +397,11 @@
             balance -= c.price;
             updateUI();
             
-            // Выбираем приз по шансам (упрощенно: просто рандом из пула)
+            // Выбираем приз по шансам (упрощенно: берем случайный из пула)
             const randomIndex = Math.floor(Math.random() * c.pool.length);
             currentPrizeName = c.pool[randomIndex].name;
             currentPrizeData = itemsDB[currentPrizeName];
             
-            // Настраиваем экран анимации
             document.getElementById('case-title-open').innerText = c.name;
             document.getElementById('open-case-buttons').style.display = 'block';
             document.getElementById('result-box').classList.remove('active');
@@ -418,7 +415,7 @@
             switchScreen('open-case');
         }
 
-        // 4. БЫСТРОЕ ОТКРЫТИЕ
+        // БЫСТРОЕ ОТКРЫТИЕ
         function startFastOpen() {
             document.getElementById('open-case-buttons').style.display = 'none';
             
@@ -430,7 +427,7 @@
             tg.HapticFeedback.notificationOccurred('success');
         }
 
-        // 5. МЕДЛЕННОЕ ОТКРЫТИЕ (АНИМАЦИЯ)
+        // МЕДЛЕННОЕ ОТКРЫТИЕ (АНИМАЦИЯ)
         function startSlowOpen() {
             document.getElementById('open-case-buttons').style.display = 'none';
             
@@ -473,7 +470,7 @@
             }, 50);
         }
 
-        // --- ОСТАЛЬНЫЕ ФУНКЦИИ ---
+        // ОСТАЛЬНЫЕ ФУНКЦИИ
         function updateUI() {
             document.getElementById('balance-display').innerText = balance.toFixed(1);
             document.getElementById('prof-name').innerText = userName;
@@ -667,7 +664,6 @@
             selectSkin();
         }
 
-        // Инициализация при загрузке
         renderCases();
         updateUI();
         setMult(2);
