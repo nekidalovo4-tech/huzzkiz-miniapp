@@ -33,7 +33,7 @@
         .screen.active { display: block; animation: fadeIn 0.3s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* ИСПРАВЛЕННЫЕ ВКЛАДКИ */
+        /* ВКЛАДКИ В РАМКАХ */
         .tabs { 
             display: flex; 
             background: rgba(10, 25, 40, 0.8); 
@@ -42,21 +42,21 @@
             margin-bottom: 20px; 
             border: 1px solid rgba(0, 229, 255, 0.2);
             width: 100%;
-            overflow: hidden; /* Чтобы ничего не вылезало */
+            overflow: hidden;
         }
         .tab { 
             flex: 1; 
             text-align: center; 
-            padding: 8px 2px; /* Уменьшили отступы */
+            padding: 8px 2px;
             font-weight: 600; 
-            font-size: 11px; /* Уменьшили шрифт, чтобы влезло */
+            font-size: 11px;
             color: #8b949e; 
             border-radius: 8px; 
             cursor: pointer; 
             transition: 0.2s;
-            white-space: nowrap; /* Текст в одну строку */
+            white-space: nowrap;
             overflow: hidden;
-            text-overflow: ellipsis; /* Если не влезет — поставит ... */
+            text-overflow: ellipsis;
         }
         .tab.active { background: #00e5ff; color: #000; box-shadow: 0 0 10px rgba(0, 229, 255, 0.3); }
 
@@ -166,9 +166,6 @@
     </style>
 </head>
 <body>
-    <!-- ТУТ ВЕСЬ HTML ИЗ ПРЕДЫДУЩЕГО КОДА -->
-    <!-- Я меняю только стили, HTML остается тем же -->
-    
     <div id="snow-container"></div>
 
     <div class="header">
@@ -183,13 +180,11 @@
     <div id="screen-main" class="screen active">
         <div class="tabs">
             <div class="tab active" onclick="switchMainTab('tasks', this)">Задания</div>
-            <div class="tab" onclick="switchMainTab('daily', this)">Бонус</div>
-            <div class="tab" onclick="switchMainTab('advent', this)">🎄 Ивент</div>
+            <div class="tab" onclick="switchMainTab('daily', this)">Ежедневно</div>
+            <div class="tab" onclick="switchMainTab('advent', this)">🎄 Адвент</div>
             <div class="tab" onclick="switchMainTab('ref', this)">👥 Друзья</div>
         </div>
-        
-        <!-- Дальше весь HTML-код вкладок, кнопок, кейсов, апгрейдера и т.д. ОСТАЕТСЯ БЕЗ ИЗМЕНЕНИЙ -->
-        
+
         <!-- ВКЛАДКА ЗАДАНИЯ -->
         <div id="main-tasks">
             <div class="section-title">Наши ресурсы</div>
@@ -249,7 +244,7 @@
         </div>
     </div>
 
-    <!-- ОСТАЛЬНОЙ HTML (Профиль, Кликер, Кейсы, Апгрейдер, Инвентарь, Админка, Меню) -->
+    <!-- ОСТАЛЬНОЙ HTML -->
     <div id="screen-profile" class="screen">
         <div class="profile-card">
             <div class="profile-avatar" id="prof-avatar">H</div>
@@ -305,6 +300,7 @@
         <div class="case-grid" id="case-grid-container"></div>
     </div>
 
+    <!-- НОВЫЙ АПГРЕЙДЕР -->
     <div id="screen-upgrade" class="screen">
         <div class="section-title">АПГРЕЙДЕР</div>
         <div class="upgrader-box">
@@ -355,563 +351,3 @@
         
         <div class="admin-card">
             <label class="admin-label">Выдать / Забрать баланс</label>
-            <div style="display:flex; gap:5px; margin-top:5px;">
-                <input type="number" class="profile-input" id="admin-target-id" placeholder="ID игрока" style="width: 40%;">
-                <input type="number" class="profile-input" id="admin-balance-amount" placeholder="Сумма" style="width: 40%;">
-                <button class="btn-save" style="background: #00ff88; color: black; width: 20%; padding: 0;" onclick="adminModBalance(1)">+</button>
-                <button class="btn-save" style="background: #ff2a55; color: white; width: 20%; padding: 0;" onclick="adminModBalance(-1)">-</button>
-            </div>
-        </div>
-
-        <div class="admin-card">
-            <label class="admin-label">Создать промокод</label>
-            <div style="display:flex; gap:10px; margin-top:5px;">
-                <input type="text" class="profile-input" id="admin-promo-code" placeholder="Код">
-                <input type="number" class="profile-input" id="admin-promo-reward" placeholder="Монет">
-                <button class="btn-save" style="background: #ff2a55; width: 80px;" onclick="adminCreatePromo()">СОЗДАТЬ</button>
-            </div>
-        </div>
-
-        <div class="admin-card">
-            <label class="admin-label">Выдать скин (название)</label>
-            <div style="display:flex; gap:10px; margin-top:5px;">
-                <input type="text" class="profile-input" id="admin-skin-input" placeholder="Скин | Название">
-                <button class="btn-save" style="background: #ff2a55; width: 100px;" onclick="adminGiveSkin()">ВЫДАТЬ</button>
-            </div>
-        </div>
-
-        <div class="admin-card">
-            <button class="btn-save" style="background: #ff2a55; color: white;" onclick="adminResetAll()">ОБНУЛИТЬ ВСЕ БАЛАНСЫ</button>
-        </div>
-    </div>
-
-    <div class="bottom-nav" id="main-bottom-nav">
-        <div class="nav-item active" onclick="switchScreen('main')" id="nav-main">
-            <div class="nav-icon">📋</div><span>Задания</span>
-        </div>
-        <div class="nav-item" onclick="switchScreen('cases')" id="nav-cases">
-            <div class="nav-icon">🎁</div><span>Кейсы</span>
-        </div>
-        <div class="nav-item" onclick="switchScreen('clicker')" id="nav-clicker">
-            <div class="nav-icon">❄️</div><span>Кликер</span>
-        </div>
-        <div class="nav-item" onclick="switchScreen('upgrade')" id="nav-upgrade">
-            <div class="nav-icon">⚡</div><span>Апгрейд</span>
-        </div>
-        <div class="nav-item" onclick="switchScreen('inventory')" id="nav-inventory">
-            <div class="nav-icon">🎒</div><span>Инвентарь</span>
-        </div>
-    </div>
-
-    <script>
-        // ТУТ ВЕСЬ JAVASCRIPT ИЗ ПРЕДЫДУЩЕГО КОДА БЕЗ ИЗМЕНЕНИЙ
-        const tg = window.Telegram.WebApp;
-        tg.ready();
-        tg.expand();
-
-        const MY_ID = 5288505871;
-        const BOT_USERNAME = "HuzkizzSkins_bot";
-
-        const itemsDB = {
-            "ПП-19 Бизон | Дощатый камуфляж": { price: 10, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_bizon_cu_bizon_so_night_light_png.png" },
-            "MAC-10 | Автозагар": { price: 15, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_mac10_cu_mac10_so_night_light_png.png" },
-            "Five-SeveN | Каракули": { price: 20, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_fiveseven_cu_fiveseven_so_night_light_png.png" },
-            "Glock-18 | Литьё": { price: 30, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_glock_cu_glock_deagle_light_png.png" },
-            "M4A4 | Магний": { price: 40, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a1_so_night_light_png.png" },
-            "USP-S | Закрученный": { price: 50, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_usp_silencer_cu_usp_silencer_so_night_light_png.png" },
-            "AK-47 | Слизь": { price: 100, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_ak47_cu_ak47_sludge_light_png.png" },
-            "AWP | Полевой агент": { price: 150, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_awp_cu_awp_safari_mesh_light_png.png" },
-            "M4A4 | Пустынный шторм": { price: 200, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a1_desert_storm_light_png.png" }
-        };
-
-        const casesConfig = [
-            { id: 1, name: "Прайм-статус", price: 3500, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo10.png", pool: ["ПП-19 Бизон | Дощатый камуфляж", "MAC-10 | Автозагар", "Five-SeveN | Каракули", "Glock-18 | Литьё", "AK-47 | Слизь"] },
-            { id: 2, name: "Скиновый бум", price: 5000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo11.png", pool: ["M4A4 | Магний", "USP-S | Закрученный", "AK-47 | Слизь", "AWP | Полевой агент"] },
-            { id: 3, name: "Ножевой бой", price: 10000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo12.png", pool: ["USP-S | Закрученный", "M4A4 | Пустынный шторм", "AWP | Полевой агент"] },
-            { id: 4, name: "Азимов", price: 25000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo13.png", pool: ["AK-47 | Слизь", "M4A4 | Пустынный шторм", "AWP | Полевой агент"] },
-            { id: 5, name: "Глобал Элит", price: 50000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo14.png", pool: ["M4A4 | Пустынный шторм", "AWP | Полевой агент"] },
-            { id: 6, name: "Драгон Лор", price: 75000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo15.png", pool: ["AWP | Полевой агент", "M4A4 | Пустынный шторм"] },
-            { id: 7, name: "Керамбит", price: 100000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo16.png", pool: ["AK-47 | Слизь", "AWP | Полевой агент"] },
-            { id: 8, name: "Фаталити", price: 150000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo17.png", pool: ["M4A4 | Пустынный шторм"] },
-            { id: 9, name: "Соул Киллер", price: 200000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo18.png", pool: ["AWP | Полевой агент"] },
-            { id: 10, name: "Красное смещение", price: 220000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo19.png", pool: ["AK-47 | Слизь"] },
-            { id: 11, name: "Контрабанда", price: 250000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo20.png", pool: ["M4A4 | Пустынный шторм"] }
-        ];
-
-        let balance = parseFloat(localStorage.getItem('balance')) || 0.0;
-        let inventory = JSON.parse(localStorage.getItem('inventory')) || [];
-        let usedPromos = JSON.parse(localStorage.getItem('usedPromos')) || [];
-        let customPromos = JSON.parse(localStorage.getItem('customPromos')) || {};
-        
-        let clickPower = parseFloat(localStorage.getItem('clickPower')) || 0.01;
-        let buyClickCost = parseInt(localStorage.getItem('buyClickCost')) || 100;
-        let buySuperCost = parseInt(localStorage.getItem('buySuperCost')) || 1000;
-        
-        let openedAdventDays = JSON.parse(localStorage.getItem('openedAdventDays')) || [];
-        
-        const user = tg.initDataUnsafe?.user;
-        const userName = user ? user.first_name : "Игрок";
-        const userId = user ? user.id : "000000";
-        const userPhoto = user ? user.photo_url : null;
-
-        let currentMult = 2;
-        let selectedSkin = "";
-        let targetSkin = "";
-        let isUpgrading = false;
-
-        let statWithdraw = parseInt(localStorage.getItem('statWithdraw')) || 0;
-        let statOpened = parseInt(localStorage.getItem('statOpened')) || 0;
-        let statUpgrades = parseInt(localStorage.getItem('statUpgrades')) || 0;
-
-        if (String(userId) === String(MY_ID)) {
-            const nav = document.getElementById('main-bottom-nav');
-            nav.innerHTML += `<div class="nav-item" onclick="switchScreen('admin')" id="nav-admin"><div class="nav-icon">🚨</div><span>Админ</span></div>`;
-        }
-
-        function createSnow() {
-            const container = document.getElementById('snow-container');
-            const snowflake = document.createElement('div');
-            snowflake.classList.add('snowflake');
-            snowflake.innerHTML = '❄';
-            snowflake.style.left = Math.random() * 100 + 'vw';
-            snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
-            snowflake.style.opacity = Math.random();
-            snowflake.style.fontSize = Math.random() * 10 + 10 + 'px';
-            container.appendChild(snowflake);
-            setTimeout(() => snowflake.remove(), 5000);
-        }
-        setInterval(createSnow, 200);
-
-        function initRefLink() {
-            const link = `https://t.me/${BOT_USERNAME}?start=${userId}`;
-            document.getElementById('ref-link').value = link;
-        }
-
-        function copyRefLink() {
-            const input = document.getElementById('ref-link');
-            input.select();
-            input.setSelectionRange(0, 99999);
-            navigator.clipboard.writeText(input.value);
-            tg.showAlert("✅ Ссылка скопирована!");
-        }
-
-        function shareRefLink() {
-            const link = document.getElementById('ref-link').value;
-            tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Заходи в бота, тут дают бесплатные скины!")}`);
-        }
-
-        function getDaysUntilNewYear() {
-            const today = new Date();
-            const currentYear = today.getFullYear();
-            const nextYear = new Date(currentYear + 1, 0, 1);
-            const diffTime = nextYear - today;
-            return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-        }
-
-        function renderAdventCalendar() {
-            const grid = document.getElementById('advent-grid');
-            const daysLeft = getDaysUntilNewYear();
-            
-            if (daysLeft > 31) {
-                grid.innerHTML = '<div style="grid-column: span 4; text-align:center; padding: 20px;">Календарь откроется ближе к Новому Году! 🎄</div>';
-                return;
-            }
-            grid.innerHTML = "";
-            for (let i = 1; i <= daysLeft; i++) {
-                const reward = i * 50; 
-                const isOpened = openedAdventDays.includes(i);
-                const isActive = (!isOpened && (openedAdventDays.length === 0 || (openedAdventDays.length > 0 && Math.max(...openedAdventDays) + 1 === i)));
-
-                let cellClass = "advent-cell";
-                if (isOpened) cellClass += " opened";
-                else if (isActive) cellClass += " active";
-                else cellClass += " locked";
-
-                grid.innerHTML += `
-                    <div class="${cellClass}" onclick="openAdventDay(${i}, ${reward}, ${isActive})">
-                        <div class="advent-day">${i}</div>
-                        ${isOpened ? '<div class="advent-reward-icon">🎁</div>' : ''}
-                        <div class="advent-reward">${reward} 🪙</div>
-                    </div>
-                `;
-            }
-        }
-
-        function openAdventDay(day, reward, isActive) {
-            if (!isActive) return;
-            balance += reward;
-            openedAdventDays.push(day);
-            updateUI();
-            tg.HapticFeedback.notificationOccurred('success');
-            tg.showAlert(`🎄 Ячейка открыта!\nТебе начислено ${reward} монет.`);
-            renderAdventCalendar();
-        }
-
-        function switchMainTab(tab, el) {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            el.classList.add('active');
-            document.getElementById('main-tasks').style.display = tab === 'tasks' ? 'block' : 'none';
-            document.getElementById('main-daily').style.display = tab === 'daily' ? 'block' : 'none';
-            document.getElementById('main-advent').style.display = tab === 'advent' ? 'block' : 'none';
-            document.getElementById('main-ref').style.display = tab === 'ref' ? 'block' : 'none';
-            if (tab === 'advent') renderAdventCalendar();
-        }
-
-        function renderCases() {
-            const container = document.getElementById('case-grid-container');
-            container.innerHTML = "";
-            casesConfig.forEach(c => {
-                container.innerHTML += `
-                    <div class="case-item" onclick="buyCase(${c.price}, ${c.id})">
-                        <div class="case-image-wrapper"><div class="case-image" style="background-image: url('${c.img}');"></div></div>
-                        <div class="case-name">${c.name}</div>
-                        <button class="case-btn">${c.price.toLocaleString()} 🪙</button>
-                    </div>
-                `;
-            });
-        }
-
-        function updateUI() {
-            document.getElementById('balance-display').innerText = balance.toFixed(2);
-            document.getElementById('prof-name').innerText = userName;
-            document.getElementById('prof-id').innerText = `ID: ${userId}`;
-            document.getElementById('stat-withdraw').innerText = statWithdraw;
-            document.getElementById('stat-opened').innerText = statOpened;
-            document.getElementById('stat-upgrades').innerText = statUpgrades;
-            
-            document.getElementById('click-power').innerText = clickPower.toFixed(2);
-            document.getElementById('buy-click-btn').innerText = `${buyClickCost} 🪙`;
-            document.getElementById('buy-super-btn').innerText = `${buySuperCost} 🪙`;
-            
-            if (userPhoto) {
-                document.getElementById('header-avatar').innerHTML = `<img src="${userPhoto}" alt="avatar">`;
-                document.getElementById('prof-avatar').innerHTML = `<img src="${userPhoto}" alt="avatar">`;
-            } else {
-                document.getElementById('header-avatar').innerText = userName.charAt(0).toUpperCase();
-                document.getElementById('prof-avatar').innerText = userName.charAt(0).toUpperCase();
-            }
-            
-            localStorage.setItem('balance', balance);
-            localStorage.setItem('inventory', JSON.stringify(inventory));
-            localStorage.setItem('usedPromos', JSON.stringify(usedPromos));
-            localStorage.setItem('customPromos', JSON.stringify(customPromos));
-            localStorage.setItem('clickPower', clickPower);
-            localStorage.setItem('buyClickCost', buyClickCost);
-            localStorage.setItem('buySuperCost', buySuperCost);
-            localStorage.setItem('statWithdraw', statWithdraw);
-            localStorage.setItem('statOpened', statOpened);
-            localStorage.setItem('statUpgrades', statUpgrades);
-            localStorage.setItem('openedAdventDays', JSON.stringify(openedAdventDays));
-            
-            const savedSteam = localStorage.getItem('steam_url');
-            if(savedSteam) document.getElementById('steamInput').value = savedSteam;
-            
-            renderInventory();
-            updateUpgradeSelect();
-        }
-
-        function switchScreen(screenName) {
-            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            document.getElementById(`screen-${screenName}`).classList.add('active');
-            const navBtn = document.getElementById(`nav-${screenName}`);
-            if(navBtn) navBtn.classList.add('active');
-            if(screenName === 'upgrade') updateUpgradeSelect();
-            if(screenName === 'main') initRefLink();
-        }
-
-        function adminModBalance(mode) {
-            const targetId = document.getElementById('admin-target-id').value;
-            const amount = parseFloat(document.getElementById('admin-balance-amount').value);
-            
-            if (!targetId || isNaN(amount)) {
-                tg.showAlert("❌ Введи ID и сумму!");
-                return;
-            }
-            
-            tg.showAlert(`✅ Игроку ${targetId} ${mode === 1 ? 'выдано' : 'списано'} ${amount} монет! (Демо-режим)`);
-            
-            if (String(targetId) === String(userId)) {
-                balance += (mode === 1 ? amount : -amount);
-                updateUI();
-            }
-            
-            document.getElementById('admin-target-id').value = "";
-            document.getElementById('admin-balance-amount').value = "";
-        }
-
-        function adminResetAll() {
-            if (confirm("Ты уверен, что хочешь обнулить баланс всем? (В демо-режиме обнулит только твой)")) {
-                balance = 0;
-                updateUI();
-                tg.showAlert("✅ Все балансы обнулены!");
-            }
-        }
-
-        function adminCreatePromo() {
-            const code = document.getElementById('admin-promo-code').value.toUpperCase().trim();
-            const reward = parseInt(document.getElementById('admin-promo-reward').value);
-            if (code && !isNaN(reward)) {
-                customPromos[code] = reward; updateUI();
-                document.getElementById('admin-promo-code').value = ""; document.getElementById('admin-promo-reward').value = "";
-                tg.showAlert(`✅ Промокод ${code} на ${reward} монет создан!`);
-            }
-        }
-
-        function adminGiveSkin() {
-            const skinName = document.getElementById('admin-skin-input').value;
-            if (skinName && itemsDB[skinName]) {
-                inventory.push({ name: skinName, price: itemsDB[skinName].price, img: itemsDB[skinName].img });
-                updateUI(); document.getElementById('admin-skin-input').value = "";
-                tg.showAlert(`✅ Скин "${skinName}" добавлен в инвентарь!`);
-            } else { tg.showAlert("❌ Ошибка: проверь название скина"); }
-        }
-
-        function claimDaily() {
-            const lastClaim = localStorage.getItem('lastDailyClaim');
-            const today = new Date().toDateString();
-            if (lastClaim === today) { tg.showAlert("❌ Ты уже забирал бонус сегодня!"); return; }
-            balance += 100; localStorage.setItem('lastDailyClaim', today);
-            const btn = document.getElementById('daily-btn');
-            btn.innerText = "✔ ПОЛУЧЕНО"; btn.style.background = "#0f2b3f"; btn.style.color = "#8b949e"; btn.onclick = null;
-            updateUI(); tg.showAlert(`🎁 Ежедневный бонус получен! +100 монет.`);
-        }
-
-        function activatePromo() {
-            const code = document.getElementById('promoInput').value.toUpperCase().trim();
-            const promoDB = { "HUZ50": 50, "NEWYEAR": 2025, "SKINS2024": 500, "HAPPY": 100, ...customPromos };
-            if (!code) return;
-            if (usedPromos.includes(code)) { tg.showAlert("❌ Ты уже активировал этот промокод!"); return; }
-            if (promoDB[code]) {
-                balance += promoDB[code]; usedPromos.push(code); updateUI();
-                tg.HapticFeedback.notificationOccurred('success');
-                tg.showAlert(`✅ Промокод активирован! +${promoDB[code]} монет.`);
-                document.getElementById('promoInput').value = "";
-            } else { tg.showAlert("❌ Неверный промокод."); }
-        }
-
-        function saveSteam() {
-            const link = document.getElementById('steamInput').value;
-            if (link.includes("steamcommunity.com/tradeoffer")) {
-                localStorage.setItem('steam_url', link); tg.showAlert("✅ Ссылка сохранена!");
-            } else { tg.showAlert("❌ Неверная ссылка."); }
-        }
-
-        function doClick() { balance += clickPower; updateUI(); tg.HapticFeedback.impactOccurred('light'); }
-        function buyClickUpgrade() {
-            if (balance >= buyClickCost) {
-                balance -= buyClickCost; clickPower += 0.01; buyClickCost = Math.floor(buyClickCost * 1.5);
-                updateUI(); tg.showAlert(`✅ Клик улучшен! Теперь 1 тап = ${clickPower.toFixed(2)}`);
-            } else { tg.showAlert("❌ Не хватает монет!"); }
-        }
-        function buySuperUpgrade() {
-            if (balance >= buySuperCost) {
-                balance -= buySuperCost; clickPower += 0.05; buySuperCost = Math.floor(buySuperCost * 2);
-                updateUI(); tg.showAlert(`🔥 Супер-клик куплен! Теперь 1 тап = ${clickPower.toFixed(2)}`);
-            } else { tg.showAlert("❌ Не хватает монет!"); }
-        }
-
-        function buyCase(price, caseId) {
-            if (balance >= price) {
-                balance -= price; statOpened++;
-                const c = casesConfig.find(x => x.id === caseId);
-                const randomItemName = c.pool[Math.floor(Math.random() * c.pool.length)];
-                const itemData = itemsDB[randomItemName];
-                if (itemData) {
-                    inventory.push({ name: randomItemName, price: itemData.price, img: itemData.img });
-                    setTimeout(() => { tg.showAlert(`🔥 ВЫПАЛО:\n${randomItemName}\n💰 ${itemData.price} монет`); }, 500);
-                }
-                updateUI();
-            } else { tg.showAlert("❌ Не хватает монет!"); }
-        }
-
-        function renderInventory() {
-            const list = document.getElementById('inventory-list');
-            if (inventory.length === 0) { list.innerHTML = '<p style="color:#8b949e; text-align:center;">Твой инвентарь пуст.</p>'; return; }
-            list.innerHTML = "";
-            const grouped = {};
-            inventory.forEach(item => { if (!grouped[item.name]) { grouped[item.name] = { count: 0, price: item.price, img: item.img }; } grouped[item.name].count++; });
-            for (const [name, data] of Object.entries(grouped)) {
-                list.innerHTML += `
-                    <div class="inv-card">
-                        <div class="inv-img" style="background-image: url('${data.img}');"></div>
-                        <div class="inv-info">
-                            <div class="inv-name">${name}</div>
-                            <div class="inv-price">${data.price} 🪙 (x${data.count})</div>
-                        </div>
-                        <button class="btn-withdraw" onclick="withdrawSkin('${name}')">ВЫВЕСТИ</button>
-                    </div>
-                `;
-            }
-        }
-
-        function withdrawSkin(itemName) {
-            const steamUrl = localStorage.getItem('steam_url');
-            if (!steamUrl) { tg.showAlert("❌ Сначала привяжи Steam ссылку в профиле!"); switchScreen('profile'); return; }
-            const index = inventory.findIndex(i => i.name === itemName);
-            if (index > -1) {
-                inventory.splice(index, 1); statWithdraw++; updateUI();
-                tg.showAlert(`✅ Заявка на вывод "${itemName}" создана!`);
-            }
-        }
-
-        function updateUpgradeSelect() {
-            const select = document.getElementById('skin-select');
-            select.innerHTML = '<option value="">-- Выбери свой скин из инвентаря --</option>';
-            const uniqueNames = [...new Set(inventory.map(i => i.name))];
-            uniqueNames.forEach(name => {
-                const count = inventory.filter(i => i.name === name).length;
-                const option = document.createElement('option');
-                option.value = name;
-                option.text = `${name} (x${count})`;
-                select.appendChild(option);
-            });
-
-            const targetSelect = document.getElementById('target-select');
-            targetSelect.innerHTML = '<option value="">-- Выбери цель --</option>';
-            Object.keys(itemsDB).forEach(name => {
-                const option = document.createElement('option');
-                option.value = name;
-                option.text = `${name} (${itemsDB[name].price} 🪙)`;
-                targetSelect.appendChild(option);
-            });
-        }
-
-        function selectSkin() {
-            const select = document.getElementById('skin-select');
-            selectedSkin = select.value;
-            const display = document.getElementById('your-skin-display');
-            
-            if (selectedSkin) {
-                const itemData = itemsDB[selectedSkin];
-                display.innerHTML = `<img src="${itemData.img}"><div class="name">${selectedSkin}</div>`;
-                display.style.color = "#fff";
-            } else {
-                display.innerHTML = `<div style="color: #8b949e;">Твой скин</div>`;
-            }
-            checkUpgradeButton();
-        }
-
-        function selectTarget() {
-            const select = document.getElementById('target-select');
-            targetSkin = select.value;
-            const display = document.getElementById('target-skin-display');
-            
-            if (targetSkin) {
-                const itemData = itemsDB[targetSkin];
-                display.innerHTML = `<img src="${itemData.img}"><div class="name">${targetSkin}</div>`;
-                display.style.color = "#fff";
-            } else {
-                display.innerHTML = `<div style="color: #8b949e;">Цель</div>`;
-            }
-            checkUpgradeButton();
-        }
-
-        function checkUpgradeButton() {
-            const btn = document.getElementById('btn-start-upgrade');
-            if (selectedSkin && targetSkin) {
-                btn.disabled = false;
-                btn.innerText = "АПГРЕЙДНУТЬ";
-            } else {
-                btn.disabled = true;
-                btn.innerText = "ВЫБЕРИ СКИН И ЦЕЛЬ";
-            }
-        }
-
-        function setMult(mult) {
-            currentMult = mult;
-            document.querySelectorAll('.btn-mult').forEach(b => b.classList.remove('active'));
-            document.getElementById(`btn-mult-${mult}`).classList.add('active');
-            const circle = document.getElementById('mult-circle');
-            circle.innerText = `x${mult}`;
-        }
-
-        function startUpgradeAnimation() {
-            if (!selectedSkin || !targetSkin || isUpgrading) return;
-            isUpgrading = true;
-            
-            const btn = document.getElementById('btn-start-upgrade');
-            btn.disabled = true; btn.innerText = "КРУТИМ...";
-            
-            const visual = document.getElementById('upgrade-visual-main');
-            const roulette = document.getElementById('upgrade-roulette-container');
-            const line = document.getElementById('upgrade-roulette-line');
-            
-            visual.style.display = 'none';
-            roulette.style.display = 'flex';
-            line.innerHTML = "";
-            
-            let winChance = 1 / currentMult;
-            let isWin = Math.random() < winChance;
-            
-            const winIndex = 25;
-            for (let i = 0; i < 35; i++) {
-                let randomName = Object.keys(itemsDB)[Math.floor(Math.random() * Object.keys(itemsDB).length)];
-                let data = itemsDB[randomName];
-                
-                if (i === winIndex) {
-                    if (isWin) {
-                        randomName = targetSkin;
-                        data = itemsDB[targetSkin];
-                    } else {
-                        randomName = "Пусто";
-                        data = { img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_bizon_cu_bizon_so_night_light_png.png" };
-                    }
-                }
-                
-                line.innerHTML += `
-                    <div class="roulette-item">
-                        <img src="${data.img}">
-                        <div class="name">${randomName.substring(0, 10)}...</div>
-                    </div>
-                `;
-            }
-            
-            setTimeout(() => {
-                const containerWidth = roulette.offsetWidth;
-                const itemWidth = 80;
-                const offset = (winIndex * itemWidth) - (containerWidth / 2) + 40; 
-                line.style.transform = `translateX(-${offset}px)`;
-                
-                setTimeout(() => {
-                    isUpgrading = false;
-                    visual.style.display = 'flex';
-                    roulette.style.display = 'none';
-                    
-                    const index = inventory.findIndex(i => i.name === selectedSkin);
-                    inventory.splice(index, 1);
-                    statUpgrades++;
-                    
-                    if (isWin) {
-                        inventory.push({ name: targetSkin, price: itemsDB[targetSkin].price, img: itemsDB[targetSkin].img });
-                        tg.showAlert(`🔥 УСПЕХ! Ты получил: ${targetSkin}`);
-                    } else {
-                        tg.showAlert(`😢 Неудача! Скин ${selectedSkin} сгорел.`);
-                    }
-                    
-                    selectedSkin = "";
-                    targetSkin = "";
-                    document.getElementById('skin-select').value = "";
-                    document.getElementById('target-select').value = "";
-                    updateUI();
-                    selectSkin();
-                    selectTarget();
-                    btn.disabled = true; 
-                    btn.innerText = "ВЫБЕРИ СКИН И ЦЕЛЬ";
-                }, 3000);
-            }, 100);
-        }
-
-        function openDonate() {
-            tg.sendData(JSON.stringify({ action: "donate" }));
-            tg.showAlert("Перенаправляем в бота для оплаты...");
-        }
-
-        renderCases();
-        updateUI();
-        setMult(2);
-        renderAdventCalendar();
-        initRefLink();
-    </script>
-</body>
-</html>
