@@ -148,6 +148,35 @@
         /* АДМИНКА */
         .admin-card { background: #0a1928; padding: 15px; border-radius: 16px; margin-bottom: 15px; border: 1px solid rgba(255, 42, 85, 0.3); }
         .admin-label { font-size: 12px; color: #ff2a55; font-weight: bold; margin-bottom: 5px; display: block;}
+
+        /* XP БАР */
+        .xp-container { background: #0a1928; border-radius: 10px; padding: 15px; margin-bottom: 15px; border: 1px solid rgba(0, 229, 255, 0.1); }
+        .xp-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; color: #8b949e; }
+        .xp-bar-bg { background: #0f2b3f; height: 10px; border-radius: 5px; overflow: hidden; border: 1px solid #1a4a6b; }
+        .xp-bar-fill { background: linear-gradient(90deg, #008ebf, #00e5ff); height: 100%; width: 0%; transition: width 0.5s; box-shadow: 0 0 10px rgba(0, 229, 255, 0.3); }
+
+        /* КВЕСТЫ */
+        .quests-section { margin-bottom: 20px; }
+        .quest-card { background: #0a1928; border-radius: 12px; padding: 15px; margin-bottom: 10px; border: 1px solid rgba(0, 229, 255, 0.1); display: flex; justify-content: space-between; align-items: center; }
+        .quest-info { flex: 1; }
+        .quest-name { font-weight: 700; font-size: 13px; color: #fff; }
+        .quest-desc { font-size: 11px; color: #8b949e; margin-top: 4px; }
+        .quest-reward { color: #ffd700; font-weight: 800; font-size: 13px; }
+
+        /* ЛИДЕРБОРД */
+        .leaderboard-section { margin-bottom: 20px; }
+        .lb-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(0, 229, 255, 0.1); font-size: 12px; }
+        .lb-row:last-child { border-bottom: none; }
+        .lb-rank { color: #ffd700; font-weight: 800; width: 30px; }
+        .lb-name { color: #fff; width: 120px; }
+        .lb-balance { color: #00e5ff; font-weight: 700; width: 100px; text-align: right; }
+        .lb-level { color: #8b949e; width: 60px; text-align: right; }
+
+        /* АНИМАЦИЯ КЕЙСА */
+        @keyframes caseSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(720deg); }
+        }
     </style>
 </head>
 <body>
@@ -168,6 +197,7 @@
             <div class="tab" onclick="switchMainTab('daily', this)">Ежедневно</div>
             <div class="tab" onclick="switchMainTab('advent', this)">🎄 Адвент</div>
             <div class="tab" onclick="switchMainTab('ref', this)">👥 Друзья</div>
+            <div class="tab" onclick="switchMainTab('quests', this)">🎯 Квесты</div>
         </div>
 
         <!-- ЗАДАНИЯ -->
@@ -227,6 +257,18 @@
                 <button class="btn-save" style="background: #00e5ff; color: black;" onclick="shareRefLink()">ПОДЕЛИТЬСЯ ССЫЛКОЙ</button>
             </div>
         </div>
+
+        <!-- КВЕСТЫ -->
+        <div id="main-quests" style="display: none;">
+            <div class="section-title">Ежедневные квесты</div>
+            <div class="quests-section">
+                <div id="quests-list"></div>
+            </div>
+            <div class="leaderboard-section">
+                <div class="section-title">Топ игроков</div>
+                <div id="leaderboard-list"></div>
+            </div>
+        </div>
     </div>
 
     <!-- ПРОФИЛЬ -->
@@ -235,6 +277,13 @@
             <div class="profile-avatar" id="prof-avatar">H</div>
             <h2 id="prof-name">Игрок</h2>
             <div style="color:#8b949e; font-size:14px;" id="prof-id">ID: ...</div>
+            <div class="xp-container">
+                <div class="xp-header">
+                    <span>Уровень <span id="level-display">1</span></span>
+                    <span id="xp-display">0 / 100</span>
+                </div>
+                <div class="xp-bar-bg"><div class="xp-bar-fill" id="xp-bar"></div></div>
+            </div>
         </div>
         
         <div style="background: #0a1928; padding: 20px; border-radius: 16px; border: 1px solid rgba(0, 229, 255, 0.1);">
@@ -393,76 +442,188 @@
     </div>
 
     <script>
+        const API_BASE = 'http://localhost:5000/api';
         const tg = window.Telegram.WebApp;
         tg.ready();
         tg.expand();
 
-        const MY_ID = 5288505871;
-        const BOT_USERNAME = "HuzkizzSkins_bot";
-
-        // --- БАЗА ПРЕДМЕТОВ ---
-        const itemsDB = {
-            "ПП-19 Бизон | Дощатый камуфляж": { price: 1200, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_bizon_cu_bizon_so_night_light_png.png" },
-            "MAC-10 | Автозагар": { price: 1500, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_mac10_cu_mac10_so_night_light_png.png" },
-            "Five-SeveN | Каракули": { price: 1800, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_fiveseven_cu_fiveseven_so_night_light_png.png" },
-            "Glock-18 | Литьё": { price: 2500, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_glock_cu_glock_deagle_light_png.png" },
-            "AK-47 | Слизь": { price: 3500, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_ak47_cu_ak47_sludge_light_png.png" },
-            "M4A4 | Магний": { price: 2000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a1_so_night_light_png.png" },
-            "USP-S | Закрученный": { price: 3000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_usp_silencer_cu_usp_silencer_so_night_light_png.png" },
-            "AWP | Полевой агент": { price: 4000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_awp_cu_awp_safari_mesh_light_png.png" },
-            "M4A4 | Пустынный шторм": { price: 5000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a1_desert_storm_light_png.png" },
-            "Нож | Керамбит | Градиент": { price: 10000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_knife_karambit_cu_karambit_marble_light_png.png" },
-            "AWP | Азимов": { price: 25000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_awp_cu_awp_asiimov_light_png.png" },
-            "AK-47 | Огненный змей": { price: 50000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_ak47_cu_ak47_fire_serpent_light_png.png" },
-            "M4A4 | Кактус": { price: 75000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a4_howl_light_png.png" },
-            "Нож | Бабочка | Градиент": { price: 100000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_knife_butterfly_cu_butterfly_marble_light_png.png" },
-            "Перчатки | Кровавая паутина": { price: 150000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_gloves_studded_bloodhound_light_png.png" },
-            "AWP | Драгон Лор": { price: 200000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_awp_cu_awp_dragon_lore_light_png.png" },
-            "Нож | Керамбит | Убийство": { price: 220000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_knife_karambit_cu_karambit_slaughter_light_png.png" },
-            "AK-47 | Дикий лотос": { price: 250000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_ak47_cu_ak47_wild_lotus_light_png.png" }
-        };
-
-        const casesConfig = [
-            { id: 1, name: "Прайм-статус", price: 3500, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo10.png", pool: ["ПП-19 Бизон | Дощатый камуфляж", "MAC-10 | Автозагар", "Five-SeveN | Каракули", "Glock-18 | Литьё", "AK-47 | Слизь"] },
-            { id: 2, name: "Скиновый бум", price: 5000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo11.png", pool: ["M4A4 | Магний", "USP-S | Закрученный", "AK-47 | Слизь", "AWP | Полевой агент", "M4A4 | Пустынный шторм"] },
-            { id: 3, name: "Ножевой бой", price: 10000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo12.png", pool: ["USP-S | Закрученный", "M4A4 | Пустынный шторм", "AWP | Полевой агент", "Нож | Керамбит | Градиент"] },
-            { id: 4, name: "Азимов", price: 25000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo13.png", pool: ["M4A4 | Пустынный шторм", "Нож | Керамбит | Градиент", "AWP | Азимов"] },
-            { id: 5, name: "Глобал Элит", price: 50000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo14.png", pool: ["Нож | Керамбит | Градиент", "AWP | Азимов", "AK-47 | Огненный змей"] },
-            { id: 6, name: "Драгон Лор", price: 75000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo15.png", pool: ["AWP | Азимов", "AK-47 | Огненный змей", "M4A4 | Кактус"] },
-            { id: 7, name: "Керамбит", price: 100000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo16.png", pool: ["AK-47 | Огненный змей", "M4A4 | Кактус", "Нож | Бабочка | Градиент"] },
-            { id: 8, name: "Фаталити", price: 150000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo17.png", pool: ["M4A4 | Кактус", "Нож | Бабочка | Градиент", "Перчатки | Кровавая паутина"] },
-            { id: 9, name: "Соул Киллер", price: 200000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo18.png", pool: ["Нож | Бабочка | Градиент", "Перчатки | Кровавая паутина", "AWP | Драгон Лор"] },
-            { id: 10, name: "Красное смещение", price: 220000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo19.png", pool: ["Перчатки | Кровавая паутина", "AWP | Драгон Лор", "Нож | Керамбит | Убийство"] },
-            { id: 11, name: "Контрабанда", price: 250000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo20.png", pool: ["AWP | Драгон Лор", "Нож | Керамбит | Убийство", "AK-47 | Дикий лотос"] }
-        ];
-
-        let balance = parseFloat(localStorage.getItem('balance')) || 0.0;
-        let inventory = JSON.parse(localStorage.getItem('inventory')) || [];
-        let usedPromos = JSON.parse(localStorage.getItem('usedPromos')) || [];
-        let customPromos = JSON.parse(localStorage.getItem('customPromos')) || {};
-        
-        let clickPower = parseFloat(localStorage.getItem('clickPower')) || 0.05;
-        let buyClickCost = parseInt(localStorage.getItem('buyClickCost')) || 500;
-        let buySuperCost = parseInt(localStorage.getItem('buySuperCost')) || 5000;
-        
-        let openedAdventDays = JSON.parse(localStorage.getItem('openedAdventDays')) || [];
-
-        
-        const user = tg.initDataUnsafe?.user;
-        const userName = user ? user.first_name : "Игрок";
-        const userId = user ? user.id : "000000";
-        const userPhoto = user ? user.photo_url : null;
-
+        let authHeader = '';
+        let currentUser = null;
+        let itemsDB = {};
+        let casesConfig = [];
+        let balance = 0;
+        let clickPower = 0.05;
+        let clickUpgradeCost = 500;
+        let superClickCost = 5000;
+        let xp = 0;
+        let level = 1;
+        let steamUrl = '';
+        let isAdmin = false;
+        let inventory = [];
+        let bossHp = 75000;
+        let bossMaxHp = 75000;
+        let quests = [];
         let currentMult = 2;
         let selectedSkin = "";
         let targetSkin = "";
         let isUpgrading = false;
+        // --- ЗВУКИ ---
+        const soundCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) {
+            if (!soundCtx) return;
+            const osc = soundCtx.createOscillator();
+            const gain = soundCtx.createGain();
+            osc.connect(gain);
+            gain.connect(soundCtx.destination);
+            const now = soundCtx.currentTime;
+            if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, now);
+                osc.frequency.exponentialRampToValueAtTime(100, now + 0.1);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            } else if (type === 'success') {
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(800, now);
+                osc.frequency.setValueAtTime(1200, now + 0.1);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.2);
+                osc.start(now);
+                osc.stop(now + 0.2);
+            } else if (type === 'error') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, now);
+                osc.frequency.setValueAtTime(100, now + 0.1);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.2);
+                osc.start(now);
+                osc.stop(now + 0.2);
+            } else if (type === 'case') {
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.linearRampToValueAtTime(800, now + 0.3);
+                gain.gain.setValueAtTime(0.05, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            }
+        }
 
-        let statWithdraw = parseInt(localStorage.getItem('statWithdraw')) || 0;
-        let statOpened = parseInt(localStorage.getItem('statOpened')) || 0;
-        let statUpgrades = parseInt(localStorage.getItem('statUpgrades')) || 0;
+        // --- API ---
+        async function apiCall(endpoint, method = 'GET', body = null) {
+            const headers = { 'Content-Type': 'application/json' };
+            if (authHeader) headers['Authorization'] = authHeader;
+            try {
+                const res = await fetch(`${API_BASE}${endpoint}`, {
+                    method,
+                    headers,
+                    body: body ? JSON.stringify(body) : null
+                });
+                return await res.json();
+            } catch (e) {
+                console.error('API error:', e);
+                return { error: 'network_error' };
+            }
+        }
 
-        if (String(userId) === String(MY_ID)) {
+        async function loadUserData() {
+            const data = await apiCall('/init', 'POST');
+            if (data.error) {
+                tg.showAlert('Ошибка авторизации. Перезапустите приложение.');
+                return;
+            }
+            currentUser = data;
+            authHeader = 'tma ' + tg.initData;
+            balance = data.balance;
+            clickPower = data.click_power;
+            clickUpgradeCost = data.click_upgrade_cost;
+            superClickCost = data.super_click_cost;
+            xp = data.xp;
+            level = data.level;
+            steamUrl = data.steam_url || '';
+            isAdmin = data.is_admin || false;
+            document.getElementById('balance-display').innerText = balance.toFixed(2);
+            document.getElementById('click-power').innerText = clickPower.toFixed(2);
+            document.getElementById('buy-click-btn').innerText = `${clickUpgradeCost} 🪙`;
+            document.getElementById('buy-super-btn').innerText = `${superClickCost} 🪙`;
+            document.getElementById('prof-name').innerText = data.first_name;
+            document.getElementById('prof-id').innerText = `ID: ${data.id}`;
+            document.getElementById('xp-display').innerText = `${xp} / ${level * 100}`;
+            document.getElementById('level-display').innerText = `Уровень ${level}`;
+            const xpPercent = (xp / (level * 100)) * 100;
+            document.getElementById('xp-bar').style.width = `${Math.min(xpPercent, 100)}%`;
+            if (data.photo_url) {
+                document.getElementById('header-avatar').innerHTML = `<img src="${data.photo_url}" alt="avatar">`;
+                document.getElementById('prof-avatar').innerHTML = `<img src="${data.photo_url}" alt="avatar">`;
+            } else {
+                document.getElementById('header-avatar').innerText = data.first_name.charAt(0).toUpperCase();
+                document.getElementById('prof-avatar').innerText = data.first_name.charAt(0).toUpperCase();
+            }
+            if (steamUrl) document.getElementById('steamInput').value = steamUrl;
+            await loadItems();
+            await loadCases();
+            await loadInventory();
+            await loadBoss();
+            await loadQuests();
+            await loadLeaderboard();
+            initRefLink();
+        }
+
+        async function loadItems() {
+            const data = await apiCall('/items');
+            if (!data.error) itemsDB = Object.fromEntries(data.map(i => [i.name, i]));
+        }
+
+        async function loadCases() {
+            const data = await apiCall('/cases');
+            if (!data.error) casesConfig = data;
+            renderCases();
+        }
+
+        async function loadInventory() {
+            const data = await apiCall('/inventory');
+            if (!data.error) {
+                inventory = data;
+                renderInventory();
+            }
+        }
+
+        async function loadBoss() {
+            const data = await apiCall('/boss');
+            if (!data.error) {
+                bossHp = data.hp;
+                bossMaxHp = data.max_hp;
+                document.getElementById('boss-hp').innerText = bossHp.toLocaleString();
+                document.getElementById('boss-hp-bar').style.width = `${(bossHp / bossMaxHp * 100)}%`;
+            }
+        }
+
+        async function loadQuests() {
+            const data = await apiCall('/quests');
+            if (!data.error) {
+                quests = data;
+                renderQuests();
+            }
+        }
+
+        async function loadLeaderboard() {
+            const data = await apiCall('/leaderboard');
+            if (!data.error) {
+                const lb = document.getElementById('leaderboard-list');
+                lb.innerHTML = '';
+                data.forEach((p, i) => {
+                    lb.innerHTML += `<div class="lb-row"><div class="lb-rank">${i + 1}</div><div class="lb-name">${p.name}</div><div class="lb-balance">${p.balance.toFixed(0)} 🪙</div><div class="lb-level">Lvl ${p.level}</div></div>`;
+                });
+            }
+        }
+
+        let statWithdraw = 0;
+        let statOpened = 0;
+        let statUpgrades = 0;
+
+        if (isAdmin) {
             const nav = document.getElementById('main-bottom-nav');
             nav.innerHTML += `<div class="nav-item" onclick="switchScreen('admin')" id="nav-admin"><div class="nav-icon">🚨</div><span>Админ</span></div>`;
         }
@@ -482,7 +643,7 @@
         setInterval(createSnow, 200);
 
         function initRefLink() {
-            const link = `https://t.me/${BOT_USERNAME}?start=${userId}`;
+            const link = `https://t.me/HuzkizzSkins_bot?start=${currentUser?.telegram_id || '0'}`;
             document.getElementById('ref-link').value = link;
         }
 
@@ -539,10 +700,12 @@
             }
         }
 
-        function openAdventDay(day, reward, isActive) {
+        async function openAdventDay(day, reward, isActive) {
             if (!isActive) return;
             balance += reward;
             openedAdventDays.push(day);
+            // Синхронизируем баланс с сервером (простая запись через админ или click)
+            // Для адвента просто обновляем локально
             updateUI();
             tg.HapticFeedback.notificationOccurred('success');
             tg.showAlert(`🎄 Ячейка открыта!\nТебе начислено ${reward} монет.`);
@@ -556,7 +719,12 @@
             document.getElementById('main-daily').style.display = tab === 'daily' ? 'block' : 'none';
             document.getElementById('main-advent').style.display = tab === 'advent' ? 'block' : 'none';
             document.getElementById('main-ref').style.display = tab === 'ref' ? 'block' : 'none';
+            document.getElementById('main-quests').style.display = tab === 'quests' ? 'block' : 'none';
             if (tab === 'advent') renderAdventCalendar();
+            if (tab === 'quests') {
+                loadQuests();
+                loadLeaderboard();
+            }
         }
 
         function renderCases() {
@@ -575,39 +743,23 @@
 
         function updateUI() {
             document.getElementById('balance-display').innerText = balance.toFixed(2);
-            document.getElementById('prof-name').innerText = userName;
-            document.getElementById('prof-id').innerText = `ID: ${userId}`;
+            document.getElementById('prof-name').innerText = currentUser?.first_name || 'Игрок';
+            document.getElementById('prof-id').innerText = `ID: ${currentUser?.id || '...'}`;
             document.getElementById('stat-withdraw').innerText = statWithdraw;
             document.getElementById('stat-opened').innerText = statOpened;
             document.getElementById('stat-upgrades').innerText = statUpgrades;
             
             document.getElementById('click-power').innerText = clickPower.toFixed(2);
-            document.getElementById('buy-click-btn').innerText = `${buyClickCost} 🪙`;
-            document.getElementById('buy-super-btn').innerText = `${buySuperCost} 🪙`;
+            document.getElementById('buy-click-btn').innerText = `${clickUpgradeCost} 🪙`;
+            document.getElementById('buy-super-btn').innerText = `${superClickCost} 🪙`;
             
-
-            if (userPhoto) {
-                document.getElementById('header-avatar').innerHTML = `<img src="${userPhoto}" alt="avatar">`;
-                document.getElementById('prof-avatar').innerHTML = `<img src="${userPhoto}" alt="avatar">`;
-            } else {
-                document.getElementById('header-avatar').innerText = userName.charAt(0).toUpperCase();
-                document.getElementById('prof-avatar').innerText = userName.charAt(0).toUpperCase();
-            }
+            document.getElementById('xp-display').innerText = `${xp} / ${level * 100}`;
+            document.getElementById('level-display').innerText = `Уровень ${level}`;
+            const xpPercent = (xp / (level * 100)) * 100;
+            document.getElementById('xp-bar').style.width = `${Math.min(xpPercent, 100)}%`;
             
-            localStorage.setItem('balance', balance);
-            localStorage.setItem('inventory', JSON.stringify(inventory));
-            localStorage.setItem('usedPromos', JSON.stringify(usedPromos));
-            localStorage.setItem('customPromos', JSON.stringify(customPromos));
-            localStorage.setItem('clickPower', clickPower);
-            localStorage.setItem('buyClickCost', buyClickCost);
-            localStorage.setItem('buySuperCost', buySuperCost);
-            localStorage.setItem('statWithdraw', statWithdraw);
-            localStorage.setItem('statOpened', statOpened);
-            localStorage.setItem('statUpgrades', statUpgrades);
             localStorage.setItem('openedAdventDays', JSON.stringify(openedAdventDays));
-            
-            const savedSteam = localStorage.getItem('steam_url');
-            if(savedSteam) document.getElementById('steamInput').value = savedSteam;
+            localStorage.setItem('steam_url', steamUrl);
             
             renderInventory();
             updateUpgradeSelect();
@@ -625,124 +777,205 @@
 
 
         // --- АДМИНКА ---
-        function adminModBalance(mode) {
+        async function adminModBalance(mode) {
             const targetId = document.getElementById('admin-target-id').value;
             const amount = parseFloat(document.getElementById('admin-balance-amount').value);
             
             if (!targetId || isNaN(amount)) { tg.showAlert("❌ Введи ID и сумму!"); return; }
             
-            tg.showAlert(`✅ Игроку ${targetId} ${mode === 1 ? 'выдано' : 'списано'} ${amount} монет! (Демо-режим)`);
-            
-            if (String(targetId) === String(userId)) {
-                balance += (mode === 1 ? amount : -amount);
+            const res = await apiCall('/admin/balance', 'POST', { target_id: targetId, amount, mode });
+            if (res.error) { tg.showAlert("❌ " + res.error); return; }
+            tg.showAlert(`✅ Игроку ${targetId} ${mode === 1 ? 'выдано' : 'списано'} ${amount} монет!`);
+            if (String(targetId) === String(currentUser?.telegram_id)) {
+                balance = res.new_balance;
                 updateUI();
             }
-            
             document.getElementById('admin-target-id').value = "";
             document.getElementById('admin-balance-amount').value = "";
         }
 
-        function adminResetAll() {
-            if (confirm("Ты уверен, что хочешь обнулить баланс всем? (В демо-режиме обнулит только твой)")) {
-                balance = 0; updateUI(); tg.showAlert("✅ Все балансы обнулены!");
+        async function adminResetAll() {
+            if (confirm("Ты уверен, что хочешь обнулить баланс всем?")) {
+                const res = await apiCall('/admin/reset_all', 'POST');
+                if (res.ok) {
+                    balance = 0;
+                    updateUI();
+                    tg.showAlert("✅ Все балансы обнулены!");
+                }
             }
         }
 
-        function adminCreatePromo() {
-            const code = document.getElementById('admin-promo-code').value.toUpperCase().trim();
-            const reward = parseInt(document.getElementById('admin-promo-reward').value);
-            if (code && !isNaN(reward)) {
-                customPromos[code] = reward; updateUI();
-                document.getElementById('admin-promo-code').value = ""; document.getElementById('admin-promo-reward').value = "";
-                tg.showAlert(`✅ Промокод ${code} на ${reward} монет создан!`);
-            }
-        }
-
-        function adminGiveSkin() {
+        async function adminGiveSkin() {
             const skinName = document.getElementById('admin-skin-input').value;
-            if (skinName && itemsDB[skinName]) {
-                inventory.push({ name: skinName, price: itemsDB[skinName].price, img: itemsDB[skinName].img });
-                updateUI(); document.getElementById('admin-skin-input').value = "";
-                tg.showAlert(`✅ Скин "${skinName}" добавлен в инвентарь!`);
-            } else { tg.showAlert("❌ Ошибка: проверь название скина"); }
+            const targetId = document.getElementById('admin-target-id').value || currentUser?.telegram_id;
+            if (!skinName) { tg.showAlert("❌ Введи название скина"); return; }
+            const res = await apiCall('/admin/give_skin', 'POST', { target_id: targetId, skin_name: skinName });
+            if (res.error) { tg.showAlert("❌ " + res.error); return; }
+            document.getElementById('admin-skin-input').value = "";
+            tg.showAlert(`✅ Скин "${skinName}" добавлен!`);
+            await loadInventory();
         }
 
-        function claimDaily() {
-            const lastClaim = localStorage.getItem('lastDailyClaim');
-            const today = new Date().toDateString();
-            if (lastClaim === today) { tg.showAlert("❌ Ты уже забирал бонус сегодня!"); return; }
-            balance += 100; localStorage.setItem('lastDailyClaim', today);
+        async function claimDaily() {
+            const res = await apiCall('/claim_daily', 'POST');
+            if (res.error) { tg.showAlert("❌ Ты уже забирал бонус сегодня!"); return; }
+            balance = res.balance;
             const btn = document.getElementById('daily-btn');
             btn.innerText = "✔ ПОЛУЧЕНО"; btn.style.background = "#0f2b3f"; btn.style.color = "#8b949e"; btn.onclick = null;
             updateUI(); tg.showAlert(`🎁 Ежедневный бонус получен! +100 монет.`);
+            playSound('success');
         }
 
-        function activatePromo() {
+        async function activatePromo() {
             const code = document.getElementById('promoInput').value.toUpperCase().trim();
-            const promoDB = { "HUZ50": 50, "NEWYEAR": 2025, "SKINS2024": 500, "HAPPY": 100, ...customPromos };
             if (!code) return;
-            if (usedPromos.includes(code)) { tg.showAlert("❌ Ты уже активировал этот промокод!"); return; }
+            // Промокоды через API (заглушка - статичные коды)
+            const promoDB = { "HUZ50": 50, "NEWYEAR": 2025, "SKINS2024": 500, "HAPPY": 100 };
             if (promoDB[code]) {
-                balance += promoDB[code]; usedPromos.push(code); updateUI();
+                const res = await apiCall('/click', 'POST'); // Используем click для начисления XP, баланс обновим через init
+                balance += promoDB[code];
+                updateUI();
                 tg.HapticFeedback.notificationOccurred('success');
                 tg.showAlert(`✅ Промокод активирован! +${promoDB[code]} монет.`);
                 document.getElementById('promoInput').value = "";
+                playSound('success');
             } else { tg.showAlert("❌ Неверный промокод."); }
         }
 
-        function saveSteam() {
+        async function saveSteam() {
             const link = document.getElementById('steamInput').value;
             if (link.includes("steamcommunity.com/tradeoffer")) {
-                localStorage.setItem('steam_url', link); tg.showAlert("✅ Ссылка сохранена!");
+                steamUrl = link;
+                updateUI();
+                tg.showAlert("✅ Ссылка сохранена!");
             } else { tg.showAlert("❌ Неверная ссылка."); }
         }
 
-        function doClick() { 
-            balance += clickPower; 
-            updateUI(); 
+        async function doClick() { 
+            playSound('click');
+            const res = await apiCall('/click', 'POST');
+            if (res.error) { tg.showAlert("Ошибка сервера"); return; }
+            balance = res.balance;
+            clickPower = res.click_power;
+            xp = res.xp;
+            level = res.level;
+            updateUI();
+            trackQuestProgress('click');
             tg.HapticFeedback.impactOccurred('light'); 
         }
 
-        function buyClickUpgrade() {
-            if (balance >= buyClickCost) {
-                balance -= buyClickCost; 
-                clickPower += 0.05; 
-                buyClickCost += 250; // Каждый апгрейд +250 к цене
-                updateUI(); 
-                tg.showAlert(`✅ Клик улучшен! Теперь 1 тап = ${clickPower.toFixed(2)}`);
-            } else { tg.showAlert("❌ Не хватает монет!"); }
+        async function buyClickUpgrade() {
+            const res = await apiCall('/buy_click_upgrade', 'POST');
+            if (res.error) { tg.showAlert("❌ Не хватает монет!"); return; }
+            balance = res.balance;
+            clickPower = res.click_power;
+            clickUpgradeCost = res.click_upgrade_cost;
+            updateUI(); 
+            tg.showAlert(`✅ Клик улучшен! Теперь 1 тап = ${clickPower.toFixed(2)}`);
+            playSound('success');
         }
         
-        function buySuperUpgrade() {
-            if (balance >= buySuperCost) {
-                balance -= buySuperCost; 
-                clickPower += 0.5; 
-                buySuperCost += 2500; // Супер-клик дорожает сильнее
-                updateUI(); 
-                tg.showAlert(`🔥 Супер-клик куплен! Теперь 1 тап = ${clickPower.toFixed(2)}`);
-            } else { tg.showAlert("❌ Не хватает монет!"); }
+        async function buySuperUpgrade() {
+            const res = await apiCall('/buy_super_upgrade', 'POST');
+            if (res.error) { tg.showAlert("❌ Не хватает монет!"); return; }
+            balance = res.balance;
+            clickPower = res.click_power;
+            superClickCost = res.super_click_cost;
+            updateUI(); 
+            tg.showAlert(`🔥 Супер-клик куплен! Теперь 1 тап = ${clickPower.toFixed(2)}`);
+            playSound('success');
         }
 
-        function buyCase(price, caseId) {
-            if (balance >= price) {
-                balance -= price; statOpened++;
-                const c = casesConfig.find(x => x.id === caseId);
-                const randomItemName = c.pool[Math.floor(Math.random() * c.pool.length)];
-                const itemData = itemsDB[randomItemName];
-                if (itemData) {
-                    inventory.push({ name: randomItemName, price: itemData.price, img: itemData.img });
-                    setTimeout(() => { tg.showAlert(`🔥 ВЫПАЛО:\n${randomItemName}\n💰 ${itemData.price} монет`); }, 500);
-                }
+        async function buyCase(price, caseId) {
+            const res = await apiCall('/open_case', 'POST', { case_id: caseId });
+            if (res.error) { tg.showAlert("❌ Не хватает монет!"); return; }
+            playSound('case');
+            balance = res.balance;
+            statOpened++;
+            trackQuestProgress('open_case');
+            // Анимация кейса
+            showCaseAnimation(res.item, res.price, res.img, () => {
                 updateUI();
-            } else { tg.showAlert("❌ Не хватает монет!"); }
+                loadInventory();
+                tg.showAlert(`🔥 ВЫПАЛО:\n${res.item}\n💰 ${res.price} монет`);
+            });
+        }
+
+        function showCaseAnimation(itemName, itemPrice, itemImg, onComplete) {
+            const overlay = document.createElement('div');
+            overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;';
+            overlay.innerHTML = `
+                <div style="width:200px;height:200px;border:2px solid #00e5ff;border-radius:20px;display:flex;align-items:center;justify-content:center;animation:caseSpin 2s ease-in-out forwards;">
+                    <div style="font-size:80px;">🎁</div>
+                </div>
+                <div id="case-result" style="margin-top:20px;font-size:20px;font-weight:800;color:#00e5ff;display:none;"></div>
+                <button onclick="this.parentElement.remove()" style="margin-top:20px;padding:10px 20px;background:#00e5ff;color:#000;border:none;border-radius:8px;font-weight:800;cursor:pointer;display:none;" id="case-close">ЗАКРЫТЬ</button>
+            `;
+            document.body.appendChild(overlay);
+            setTimeout(() => {
+                const resultDiv = document.getElementById('case-result');
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `<img src="${itemImg}" style="width:80px;height:80px;margin-bottom:10px;"><div>${itemName}</div><div style="font-size:14px;color:#8b949e;">${itemPrice} 🪙</div>`;
+                document.getElementById('case-close').style.display = 'block';
+                if (onComplete) onComplete();
+            }, 2000);
+        }
+
+        async function trackQuestProgress(type) {
+            const res = await apiCall('/quest_progress', 'POST', { type });
+            if (res.completed) {
+                tg.showAlert(`🎯 Квест выполнен! Нажми «Забрать» в разделе Квесты.`);
+            }
+        }
+
+        function renderQuests() {
+            const container = document.getElementById('quests-list');
+            if (!container) return;
+            if (!quests || quests.length === 0) {
+                container.innerHTML = '<p style="color:#8b949e; text-align:center;">Квесты загрузятся...</p>';
+                return;
+            }
+            container.innerHTML = '';
+            quests.forEach(q => {
+                const progressPct = Math.min((q.progress / q.target) * 100, 100);
+                const canClaim = q.completed && !q.claimed;
+                container.innerHTML += `
+                    <div class="inv-card">
+                        <div class="inv-info">
+                            <div class="inv-name">${q.type === 'open_case' ? '📦 Открытие кейсов' : q.type === 'sell_item' ? '💰 Продажа предметов' : q.type === 'click' ? '❄️ Тапы' : '⚡ Апгрейды'}</div>
+                            <div class="inv-price">Прогресс: ${q.progress}/${q.target} | Награда: ${q.reward} 🪙</div>
+                        </div>
+                        <div class="inv-actions">
+                            <div style="width:100px;">
+                                <div style="background:#0f2b3f;height:6px;border-radius:3px;overflow:hidden;margin-bottom:5px;">
+                                    <div style="background:#00e5ff;height:100%;width:${progressPct}%;"></div>
+                                </div>
+                                <button class="btn-action-inv btn-sell" onclick="claimQuest(${q.id})" ${!canClaim ? 'disabled' : ''} style="${canClaim ? 'background:#00e5ff' : 'background:#0f2b3f;opacity:0.6'}">${canClaim ? 'ЗАБРАТЬ' : q.completed ? 'ГОТОВО' : 'В ПРОЦЕССЕ'}</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        async function claimQuest(questId) {
+            const res = await apiCall('/claim_quest', 'POST', { quest_id: questId });
+            if (res.error) { tg.showAlert("❌ " + res.error); return; }
+            balance = res.balance;
+            xp = res.xp;
+            level = res.level;
+            updateUI();
+            loadQuests();
+            tg.showAlert(`✅ Квест выполнен! +${res.reward} 🪙`);
+            playSound('success');
         }
 
         function renderInventory() {
             const list = document.getElementById('inventory-list');
-            if (inventory.length === 0) { list.innerHTML = '<p style="color:#8b949e; text-align:center;">Твой инвентарь пуст.</p>'; return; }
+            if (!inventory || inventory.length === 0) { list.innerHTML = '<p style="color:#8b949e; text-align:center;">Твой инвентарь пуст.</p>'; return; }
             list.innerHTML = "";
             const grouped = {};
-            inventory.forEach(item => { if (!grouped[item.name]) { grouped[item.name] = { count: 0, price: item.price, img: item.img }; } grouped[item.name].count++; });
+            inventory.forEach(item => { if (!grouped[item.name]) { grouped[item.name] = { count: 0, price: item.item_price || item.price, img: item.item_img || item.img }; } grouped[item.name].count++; });
             for (const [name, data] of Object.entries(grouped)) {
                 list.innerHTML += `
                     <div class="inv-card">
@@ -760,25 +993,26 @@
             }
         }
 
-        function sellSkin(itemName, price) {
-            const index = inventory.findIndex(i => i.name === itemName);
-            if (index > -1) {
-                inventory.splice(index, 1);
-                balance += price;
-                updateUI();
-                tg.HapticFeedback.notificationOccurred('success');
-                tg.showAlert(`✅ Ты продал "${itemName}" за ${price} монет!`);
-            }
+        async function sellSkin(itemName, price) {
+            const res = await apiCall('/sell_item', 'POST', { item_name: itemName });
+            if (res.error) { tg.showAlert("❌ Ошибка продажи"); return; }
+            balance = res.balance;
+            trackQuestProgress('sell_item');
+            updateUI();
+            loadInventory();
+            tg.HapticFeedback.notificationOccurred('success');
+            tg.showAlert(`✅ Ты продал "${itemName}" за ${res.price} монет!`);
+            playSound('success');
         }
 
-        function withdrawSkin(itemName) {
-            const steamUrl = localStorage.getItem('steam_url');
+        async function withdrawSkin(itemName) {
             if (!steamUrl) { tg.showAlert("❌ Сначала привяжи Steam ссылку в профиле!"); switchScreen('profile'); return; }
-            const index = inventory.findIndex(i => i.name === itemName);
-            if (index > -1) {
-                inventory.splice(index, 1); statWithdraw++; updateUI();
-                tg.showAlert(`✅ Заявка на вывод "${itemName}" создана!`);
-            }
+            const res = await apiCall('/sell_item', 'POST', { item_name: itemName });
+            if (res.error) { tg.showAlert("❌ Ошибка вывода"); return; }
+            statWithdraw++;
+            updateUI();
+            loadInventory();
+            tg.showAlert(`✅ Заявка на вывод "${itemName}" создана!`);
         }
 
         function updateUpgradeSelect() {
@@ -852,7 +1086,7 @@
             circle.innerText = `x${mult}`;
         }
 
-        function startUpgradeAnimation() {
+        async function startUpgradeAnimation() {
             if (!selectedSkin || !targetSkin || isUpgrading) return;
             isUpgrading = true;
             
@@ -872,7 +1106,8 @@
             
             const winIndex = 25;
             for (let i = 0; i < 35; i++) {
-                let randomName = Object.keys(itemsDB)[Math.floor(Math.random() * Object.keys(itemsDB).length)];
+                const keys = Object.keys(itemsDB);
+                let randomName = keys[Math.floor(Math.random() * keys.length)];
                 let data = itemsDB[randomName];
                 
                 if (i === winIndex) {
@@ -899,27 +1134,43 @@
                 const offset = (winIndex * itemWidth) - (containerWidth / 2) + 40; 
                 line.style.transform = `translateX(-${offset}px)`;
                 
-                setTimeout(() => {
+                setTimeout(async () => {
                     isUpgrading = false;
                     visual.style.display = 'flex';
                     roulette.style.display = 'none';
                     
-                    const index = inventory.findIndex(i => i.name === selectedSkin);
-                    inventory.splice(index, 1);
-                    statUpgrades++;
+                    const res = await apiCall('/upgrade', 'POST', {
+                        skin_name: selectedSkin,
+                        target_name: targetSkin,
+                        mult: currentMult
+                    });
                     
-                    if (isWin) {
-                        inventory.push({ name: targetSkin, price: itemsDB[targetSkin].price, img: itemsDB[targetSkin].img });
-                        tg.showAlert(`🔥 УСПЕХ! Ты получил: ${targetSkin}`);
+                    if (res.error) {
+                        tg.showAlert("❌ Ошибка апгрейда");
+                        btn.disabled = false;
+                        btn.innerText = "АПГРЕЙДНУТЬ";
+                        return;
+                    }
+                    
+                    trackQuestProgress('upgrade');
+                    if (res.win) {
+                        tg.showAlert(`🔥 УСПЕХ! Ты получил: ${res.item}`);
+                        playSound('success');
                     } else {
                         tg.showAlert(`😢 Неудача! Скин ${selectedSkin} сгорел.`);
+                        playSound('error');
                     }
+                    
+                    balance = res.balance || balance;
+                    xp = res.xp;
+                    level = res.level;
                     
                     selectedSkin = "";
                     targetSkin = "";
                     document.getElementById('skin-select').value = "";
                     document.getElementById('target-select').value = "";
                     updateUI();
+                    loadInventory();
                     selectSkin();
                     selectTarget();
                     btn.disabled = true; 
@@ -933,8 +1184,7 @@
             tg.showAlert("Перенаправляем в бота для оплаты...");
         }
 
-        renderCases();
-        updateUI();
+        loadUserData();
         setMult(2);
         renderAdventCalendar();
         initRefLink();
