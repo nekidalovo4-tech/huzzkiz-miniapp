@@ -38,7 +38,7 @@
         .task-reward { color: #ffd700; font-size: 13px; font-weight: 700; margin-top: 4px; }
         .btn-task { background: #9d4edd; color: white; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; text-decoration: none; display: inline-block;}
 
-        /* ОСТАЛЬНОЕ (Профиль, Кликер, Кейсы и т.д.) */
+        /* ПРОФИЛЬ */
         .profile-card { background: #14111d; border-radius: 20px; padding: 25px; text-align: center; border: 1px solid rgba(157, 78, 221, 0.2); margin-bottom: 20px; }
         .profile-avatar { width: 80px; height: 80px; border-radius: 50%; overflow: hidden; margin: 0 auto 15px; background: #9d4edd; color: black; display: flex; justify-content: center; align-items: center; font-size: 32px; font-weight: 800; border: 3px solid #9d4edd; }
         .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -47,6 +47,7 @@
         .profile-input { width: 100%; background: #1f1b2e; border: 1px solid #3c2a5c; padding: 12px; border-radius: 10px; color: white; outline: none; margin-bottom: 10px; }
         .btn-save { background: #9d4edd; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: 800; width: 100%; }
 
+        /* КЛИКЕР */
         .clicker-area { text-align: center; padding-top: 20px; }
         .click-btn { font-size: 150px; background: none; border: none; transition: 0.1s; filter: drop-shadow(0 0 30px rgba(157, 78, 221, 0.6)); margin-bottom: 20px; cursor: pointer; }
         .click-btn:active { transform: scale(0.9); }
@@ -57,6 +58,7 @@
         .btn-buy { background: #2a1f3d; color: white; border: 1px solid #3c2a5c; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
         .btn-buy:active { background: #9d4edd; border-color: #9d4edd; }
 
+        /* КЕЙСЫ */
         .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .case-item { background: #14111d; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; align-items: center; border: 1px solid rgba(157, 78, 221, 0.1); cursor: pointer; }
         .case-image-wrapper { width: 100%; height: 100px; display: flex; justify-content: center; align-items: center; margin-bottom: 10px; }
@@ -64,6 +66,7 @@
         .case-name { font-weight: 700; font-size: 13px; margin-bottom: 10px; text-align: center; color: #e2e8f0; }
         .case-btn { background: #2a1f3d; color: white; border: none; width: 100%; padding: 10px; border-radius: 8px; font-weight: 800; font-size: 13px; pointer-events: none; }
 
+        /* АПГРЕЙДЕР */
         .upgrader-box { background: #14111d; border-radius: 16px; padding: 20px; border: 1px solid rgba(157, 78, 221, 0.1); text-align: center; margin-bottom: 20px; }
         .upgrader-visual { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
         .skin-slot { width: 90px; height: 90px; background: #1f1b2e; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 12px; text-align: center; padding: 5px; border: 2px dashed #3c2a5c; }
@@ -74,6 +77,7 @@
         .btn-upgrade { background: linear-gradient(90deg, #7b2cbf, #9d4edd); color: white; border: none; width: 100%; padding: 15px; border-radius: 10px; font-weight: 800; font-size: 16px; margin-top: 10px; box-shadow: 0 4px 15px rgba(157, 78, 221, 0.3); cursor: pointer;}
         .btn-upgrade:disabled { background: #2a1f3d; color: #718096; box-shadow: none; cursor: default; }
 
+        /* ИНВЕНТАРЬ */
         .inv-stat-box { background: #14111d; border-radius: 12px; padding: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; text-align: center; }
         .stat-item { flex: 1; }
         .stat-val { font-size: 20px; font-weight: 800; }
@@ -85,6 +89,7 @@
         .inv-price { color: #9d4edd; font-size: 12px; font-weight: 600; }
         .btn-withdraw { background: #1f1b2e; color: #9d4edd; border: 1px solid #9d4edd; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;}
 
+        /* НИЖНЕЕ МЕНЮ */
         .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(20, 17, 29, 0.95); backdrop-filter: blur(10px); display: flex; justify-content: space-around; padding: 12px 0 20px; border-top: 1px solid rgba(157, 78, 221, 0.2); z-index: 100; }
         .nav-item { display: flex; flex-direction: column; align-items: center; color: #718096; font-size: 10px; gap: 6px; font-weight: 600; cursor: pointer; }
         .nav-item.active { color: #9d4edd; transform: translateY(-2px); }
@@ -105,14 +110,13 @@
         <div class="section-title">ЗАДАНИЯ</div>
         
         <div class="task-grid">
-            <!-- Просто ссылки на канал и чат -->
             <div class="task-card">
                 <div class="task-icon">📢</div>
                 <div class="task-info">
                     <div class="task-name">Наш канал</div>
                     <div class="task-reward">Подпишись</div>
                 </div>
-                <a href="https://t.me/HuzzkizSkins" target="_blank" class="btn-task" style="background: #2ea6ff;">ПЕРЕЙТИ</a>
+                <a href="https://t.me/HuzkizzSkins" target="_blank" class="btn-task" style="background: #2ea6ff;">ПЕРЕЙТИ</a>
             </div>
 
             <div class="task-card">
@@ -151,10 +155,16 @@
                 </div>
             </div>
 
-            <div class="profile-input-group" style="margin-bottom: 0;">
+            <div class="profile-input-group">
                 <label>🔗 Ссылка Steam</label>
                 <input type="text" class="profile-input" id="steamInput" placeholder="https://steamcommunity.com/...">
                 <button class="btn-save" onclick="saveSteam()">СОХРАНИТЬ</button>
+            </div>
+            
+            <!-- Кнопка Доната -->
+            <div class="profile-input-group" style="margin-bottom: 0;">
+                <label>💎 Пополнить баланс</label>
+                <button class="btn-save" style="background: linear-gradient(90deg, #ffb703, #ff8c00); color: black;" onclick="openDonate()">КУПИТЬ МОНЕТЫ</button>
             </div>
         </div>
     </div>
@@ -573,6 +583,13 @@
             document.getElementById('skin-select').value = "";
             updateUI();
             selectSkin();
+        }
+
+        // ДОНАТ
+        function openDonate() {
+            // Отправляем команду боту, чтобы он выставил счет
+            tg.sendData(JSON.stringify({ action: "donate" }));
+            tg.showAlert("Перенаправляем в бота для оплаты...");
         }
 
         renderCases();
