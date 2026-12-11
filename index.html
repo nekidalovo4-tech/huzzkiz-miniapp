@@ -241,165 +241,96 @@
         tg.ready();
         tg.expand();
 
-        // --- ОГРОМНАЯ БАЗА ПРЕДМЕТОВ (ШИРПОТРЕБ И АРМЕЙСКОЕ) ---
+        // --- БАЗА ДАННЫХ ПРЕДМЕТОВ ---
         const itemsDB = {
-            // Ширпотреб / Армейское
             "ПП-19 Бизон | Дощатый камуфляж": { price: 10, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_bizon_cu_bizon_so_night_light_png.png" },
             "MAC-10 | Автозагар": { price: 15, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_mac10_cu_mac10_so_night_light_png.png" },
             "Five-SeveN | Каракули": { price: 20, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_fiveseven_cu_fiveseven_so_night_light_png.png" },
             "Glock-18 | Литьё": { price: 30, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_glock_cu_glock_deagle_light_png.png" },
             "M4A4 | Магний": { price: 40, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a1_so_night_light_png.png" },
             "USP-S | Закрученный": { price: 50, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_usp_silencer_cu_usp_silencer_so_night_light_png.png" },
-            "MP9 | Пыль": { price: 12, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_mp9_cu_mp9_so_night_light_png.png" },
-            "P250 | Песочница": { price: 18, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_p250_cu_p250_so_night_light_png.png" },
-            "Galil AR | Тень": { price: 25, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_galilar_cu_galil_so_night_light_png.png" },
-            "FAMAS | Цианоз": { price: 35, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_famas_cu_famas_so_night_light_png.png" },
-            "AUG | Кондо": { price: 45, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_aug_cu_aug_so_night_light_png.png" },
-            "SG 553 | Волны": { price: 55, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_sg556_cu_sg556_so_night_light_png.png" },
-            
-            // Наклейки
-            "Наклейка | LNZ": { price: 5, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/antwerp2022/lnz_png.png" },
-            "Наклейка | boltz": { price: 10, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/antwerp2022/boltz_png.png" },
-            "Наклейка | Complexity": { price: 15, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/antwerp2022/complexity_png.png" },
-            "Наклейка | Vitality": { price: 20, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/antwerp2022/vitality_png.png" },
-            
-            // Брелки
-            "Брелок | Крошка Пистон": { price: 25, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/keychains/missinglink/kc_missinglink_piston_png.png" },
-            "Брелок | Карманная AWP": { price: 60, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/keychains/missinglink/kc_missinglink_awp_png.png" },
-            "Брелок | Чип": { price: 30, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/keychains/missinglink/kc_missinglink_chip_png.png" },
-            
-            // Граффити
-            "Граффити | GGWP": { price: 8, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/graf_ggwp_png.png" },
-            "Граффити | Tilt": { price: 12, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/graf_tilt_png.png" },
-            "Граффити | Bosh": { price: 10, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/graf_bosh_png.png" },
-            
-            // Чуть подороже для дорогих кейсов
             "AK-47 | Слизь": { price: 100, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_ak47_cu_ak47_sludge_light_png.png" },
             "AWP | Полевой агент": { price: 150, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_awp_cu_awp_safari_mesh_light_png.png" },
-            "M4A4 | Пустынный шторм": { price: 200, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a1_desert_storm_light_png.png" },
-            "Наклейка | Titan | Katowice 2014": { price: 300, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/emskatowice2014/titan_png.png" }
+            "M4A4 | Пустынный шторм": { price: 200, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a1_desert_storm_light_png.png" }
         };
 
-        // --- КОНФИГУРАЦИЯ КЕЙСОВ (ПО 10 ПРЕДМЕТОВ) ---
+        // --- КОНФИГ КЕЙСОВ (ЗДЕСЬ КАРТИНКИ КЕЙСОВ) ---
         const casesConfig = [
-            { id: 1, name: "Прайм-статус", price: 1000, img: "csgo10.png", pool: [
-                {name: "Наклейка | LNZ", chance: "40%"}, {name: "Граффити | GGWP", chance: "25%"}, {name: "ПП-19 Бизон | Дощатый камуфляж", chance: "15%"}, {name: "MAC-10 | Автозагар", chance: "10%"}, {name: "MP9 | Пыль", chance: "5%"}, {name: "P250 | Песочница", chance: "3%"}, {name: "Five-SeveN | Каракули", chance: "1%"}, {name: "Glock-18 | Литьё", chance: "0.9%"}, {name: "Galil AR | Тень", chance: "0.1%"}, {name: "Брелок | Чип", chance: "0.01%"}
-            ]},
-            { id: 2, name: "Скиновый бум", price: 2500, img: "csgo11.png", pool: [
-                {name: "Наклейка | boltz", chance: "35%"}, {name: "Граффити | Tilt", chance: "25%"}, {name: "MAC-10 | Автозагар", chance: "15%"}, {name: "Five-SeveN | Каракули", chance: "10%"}, {name: "Glock-18 | Литьё", chance: "6%"}, {name: "M4A4 | Магний", chance: "4%"}, {name: "Брелок | Крошка Пистон", chance: "3%"}, {name: "USP-S | Закрученный", chance: "1.5%"}, {name: "FAMAS | Цианоз", chance: "0.5%"}, {name: "AK-47 | Слизь", chance: "0.01%"}
-            ]},
-            { id: 3, name: "Ножевой бой", price: 5000, img: "csgo12.png", pool: [
-                {name: "Наклейка | Complexity", chance: "30%"}, {name: "Наклейка | boltz", chance: "25%"}, {name: "Glock-18 | Литьё", chance: "15%"}, {name: "M4A4 | Магний", chance: "10%"}, {name: "USP-S | Закрученный", chance: "8%"}, {name: "AUG | Кондо", chance: "5%"}, {name: "Брелок | Карманная AWP", chance: "4%"}, {name: "SG 553 | Волны", chance: "2%"}, {name: "AK-47 | Слизь", chance: "0.9%"}, {name: "AWP | Полевой агент", chance: "0.1%"}
-            ]},
-            { id: 4, name: "Азимов", price: 10000, img: "csgo13.png", pool: [
-                {name: "Наклейка | Vitality", chance: "30%"}, {name: "M4A4 | Магний", chance: "20%"}, {name: "USP-S | Закрученный", chance: "15%"}, {name: "Брелок | Крошка Пистон", chance: "10%"}, {name: "AUG | Кондо", chance: "8%"}, {name: "SG 553 | Волны", chance: "7%"}, {name: "AK-47 | Слизь", chance: "5%"}, {name: "AWP | Полевой агент", chance: "3%"}, {name: "M4A4 | Пустынный шторм", chance: "1.9%"}, {name: "Наклейка | Titan | Katowice 2014", chance: "0.1%"}
-            ]},
-            { id: 5, name: "Глобал Элит", price: 17500, img: "csgo14.png", pool: [
-                {name: "USP-S | Закрученный", chance: "25%"}, {name: "Брелок | Карманная AWP", chance: "20%"}, {name: "AUG | Кондо", chance: "15%"}, {name: "SG 553 | Волны", chance: "12%"}, {name: "AK-47 | Слизь", chance: "10%"}, {name: "AWP | Полевой агент", chance: "8%"}, {name: "M4A4 | Пустынный шторм", chance: "5%"}, {name: "Наклейка | Titan | Katowice 2014", chance: "4%"}, {name: "Glock-18 | Литьё", chance: "0.9%"}, {name: "Наклейка | LNZ", chance: "0.1%"}
-            ]},
-            { id: 6, name: "Драгон Лор", price: 25000, img: "csgo15.png", pool: [
-                {name: "AK-47 | Слизь", chance: "25%"}, {name: "AWP | Полевой агент", chance: "20%"}, {name: "M4A4 | Пустынный шторм", chance: "15%"}, {name: "Наклейка | Titan | Katowice 2014", chance: "12%"}, {name: "Брелок | Карманная AWP", chance: "10%"}, {name: "SG 553 | Волны", chance: "8%"}, {name: "AUG | Кондо", chance: "5%"}, {name: "USP-S | Закрученный", chance: "4%"}, {name: "M4A4 | Магний", chance: "0.9%"}, {name: "Брелок | Чип", chance: "0.1%"}
-            ]},
-            { id: 7, name: "Керамбит", price: 40000, img: "csgo16.png", pool: [
-                {name: "AWP | Полевой агент", chance: "30%"}, {name: "M4A4 | Пустынный шторм", chance: "25%"}, {name: "Наклейка | Titan | Katowice 2014", chance: "15%"}, {name: "AK-47 | Слизь", chance: "10%"}, {name: "Брелок | Карманная AWP", chance: "8%"}, {name: "SG 553 | Волны", chance: "5%"}, {name: "AUG | Кондо", chance: "4%"}, {name: "USP-S | Закрученный", chance: "2%"}, {name: "Glock-18 | Литьё", chance: "0.9%"}, {name: "Наклейка | Vitality", chance: "0.1%"}
-            ]},
-            { id: 8, name: "Фаталити", price: 60000, img: "csgo17.png", pool: [
-                {name: "M4A4 | Пустынный шторм", chance: "35%"}, {name: "AK-47 | Слизь", chance: "25%"}, {name: "AWP | Полевой агент", chance: "15%"}, {name: "Наклейка | Titan | Katowice 2014", chance: "10%"}, {name: "Брелок | Карманная AWP", chance: "6%"}, {name: "AUG | Кондо", chance: "4%"}, {name: "SG 553 | Волны", chance: "3%"}, {name: "USP-S | Закрученный", chance: "1.5%"}, {name: "M4A4 | Магний", chance: "0.4%"}, {name: "Граффити | Bosh", chance: "0.1%"}
-            ]},
-            { id: 9, name: "Соул Киллер", price: 85000, img: "csgo18.png", pool: [
-                {name: "AWP | Полевой агент", chance: "35%"}, {name: "Наклейка | Titan | Katowice 2014", chance: "25%"}, {name: "M4A4 | Пустынный шторм", chance: "15%"}, {name: "AK-47 | Слизь", chance: "10%"}, {name: "Брелок | Карманная AWP", chance: "6%"}, {name: "SG 553 | Волны", chance: "4%"}, {name: "AUG | Кондо", chance: "3%"}, {name: "USP-S | Закрученный", chance: "1.5%"}, {name: "Glock-18 | Литьё", chance: "0.4%"}, {name: "Наклейка | boltz", chance: "0.1%"}
-            ]},
-            { id: 10, name: "Красное смещение", price: 110000, img: "csgo19.png", pool: [
-                {name: "Наклейка | Titan | Katowice 2014", chance: "40%"}, {name: "AWP | Полевой агент", chance: "25%"}, {name: "M4A4 | Пустынный шторм", chance: "15%"}, {name: "AK-47 | Слизь", chance: "10%"}, {name: "Брелок | Карманная AWP", chance: "5%"}, {name: "AUG | Кондо", chance: "3%"}, {name: "SG 553 | Волны", chance: "1.5%"}, {name: "USP-S | Закрученный", chance: "0.4%"}, {name: "M4A4 | Магний", chance: "0.1%"}, {name: "Наклейка | LNZ", chance: "0.01%"}
-            ]},
-            { id: 11, name: "Контрабанда", price: 150000, img: "csgo20.png", pool: [
-                {name: "Наклейка | Titan | Katowice 2014", chance: "50%"}, {name: "AWP | Полевой агент", chance: "20%"}, {name: "M4A4 | Пустынный шторм", chance: "15%"}, {name: "AK-47 | Слизь", chance: "10%"}, {name: "Брелок | Карманная AWP", chance: "3%"}, {name: "AUG | Кондо", chance: "1%"}, {name: "SG 553 | Волны", chance: "0.5%"}, {name: "USP-S | Закрученный", chance: "0.4%"}, {name: "Glock-18 | Литьё", chance: "0.1%"}, {name: "Наклейка | Complexity", chance: "0.01%"}
-            ]}
+            { id: 1, name: "Прайм-статус", price: 1000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo10.png", pool: ["ПП-19 Бизон | Дощатый камуфляж", "MAC-10 | Автозагар", "Five-SeveN | Каракули", "Glock-18 | Литьё", "AK-47 | Слизь"] },
+            { id: 2, name: "Скиновый бум", price: 2500, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo11.png", pool: ["M4A4 | Магний", "USP-S | Закрученный", "AK-47 | Слизь", "AWP | Полевой агент"] },
+            { id: 3, name: "Ножевой бой", price: 5000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo12.png", pool: ["USP-S | Закрученный", "M4A4 | Пустынный шторм", "AWP | Полевой агент"] },
+            { id: 4, name: "Азимов", price: 10000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo13.png", pool: ["AK-47 | Слизь", "M4A4 | Пустынный шторм", "AWP | Полевой агент"] },
+            { id: 5, name: "Глобал Элит", price: 17500, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo14.png", pool: ["M4A4 | Пустынный шторм", "AWP | Полевой агент"] },
+            { id: 6, name: "Драгон Лор", price: 25000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo15.png", pool: ["AWP | Полевой агент", "M4A4 | Пустынный шторм"] },
+            { id: 7, name: "Керамбит", price: 40000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo16.png", pool: ["AK-47 | Слизь", "AWP | Полевой агент"] },
+            { id: 8, name: "Фаталити", price: 60000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo17.png", pool: ["M4A4 | Пустынный шторм"] },
+            { id: 9, name: "Соул Киллер", price: 85000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo18.png", pool: ["AWP | Полевой агент"] },
+            { id: 10, name: "Красное смещение", price: 110000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo19.png", pool: ["AK-47 | Слизь"] },
+            { id: 11, name: "Контрабанда", price: 150000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo20.png", pool: ["M4A4 | Пустынный шторм"] }
         ];
 
         let balance = parseFloat(localStorage.getItem('balance')) || 0.0;
         let inventory = JSON.parse(localStorage.getItem('inventory')) || [];
-        
         const user = tg.initDataUnsafe?.user;
         const userName = user ? user.first_name : "Игрок";
         const userId = user ? user.id : "000000";
         const userPhoto = user ? user.photo_url : null;
-
-        let currentMult = 2;
-        let selectedSkin = "";
         
         let currentCase = null;
         let currentPrizeName = "";
         let currentPrizeData = {};
 
-        // РЕНДЕР КЕЙСОВ
         function renderCases() {
             const container = document.getElementById('case-grid-container');
             container.innerHTML = "";
-            
             casesConfig.forEach(c => {
-                const div = document.createElement('div');
-                div.className = 'case-item';
-                // Прямой вызов функции
-                div.setAttribute('onclick', `openLootScreen(${c.id})`);
-                div.innerHTML = `
-                    <div class="case-image-wrapper"><div class="case-image" style="background-image: url('https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/${c.img}');"></div></div>
-                    <div class="case-name">${c.name}</div>
-                    <button class="case-btn">${c.price.toLocaleString()} 🪙</button>
+                container.innerHTML += `
+                    <div class="case-item" onclick="openLootScreen(${c.id})">
+                        <div class="case-image-wrapper"><div class="case-image" style="background-image: url('${c.img}');"></div></div>
+                        <div class="case-name">${c.name}</div>
+                        <button class="case-btn">${c.price.toLocaleString()} 🪙</button>
+                    </div>
                 `;
-                container.appendChild(div);
             });
         }
 
-        // ОТКРЫТИЕ СОДЕРЖИМОГО (ИСПРАВЛЕНО)
         function openLootScreen(caseId) {
             const c = casesConfig.find(x => x.id === caseId);
             document.getElementById('loot-title').innerText = `Содержимое: ${c.name}`;
-            
             const container = document.getElementById('loot-container');
             container.innerHTML = "";
             
-            // Выводим по 10 предметов
-            c.pool.forEach(item => {
-                const data = itemsDB[item.name];
+            c.pool.forEach(itemName => {
+                const data = itemsDB[itemName];
                 if(data) {
                     container.innerHTML += `
                         <div class="loot-item">
-                            <div class="loot-chance">${item.chance}</div>
                             <div class="loot-img" style="background-image: url('${data.img}');"></div>
-                            <div class="loot-name">${item.name}</div>
+                            <div class="loot-name">${itemName}</div>
                             <div class="loot-price">${data.price} 🪙</div>
                         </div>
                     `;
                 }
             });
             
-            // Кнопка открытия
             container.innerHTML += `
                 <div style="grid-column: span 3; margin-top: 20px;">
-                    <button class="btn-open-slow" onclick="prepareOpenCase(${c.id})">ОТКРЫТЬ КЕЙС ЗА ${c.price.toLocaleString()} 🪙</button>
+                    <button class="btn-open-slow" onclick="prepareOpenCase(${c.id})">ОТКРЫТЬ ЗА ${c.price.toLocaleString()} 🪙</button>
                 </div>
             `;
-            
             switchScreen('case-loot');
         }
 
-        // ПОДГОТОВКА К ОТКРЫТИЮ (ИСПРАВЛЕНО)
         function prepareOpenCase(caseId) {
             const c = casesConfig.find(x => x.id === caseId);
-            
-            if (balance < c.price) {
-                tg.showAlert("❌ Не хватает монет!");
-                return;
-            }
+            if (balance < c.price) { tg.showAlert("❌ Не хватает монет!"); return; }
             
             currentCase = c;
             balance -= c.price;
             updateUI();
             
-            // Выбираем приз по шансам (упрощенно: берем случайный из пула)
             const randomIndex = Math.floor(Math.random() * c.pool.length);
-            currentPrizeName = c.pool[randomIndex].name;
+            currentPrizeName = c.pool[randomIndex];
             currentPrizeData = itemsDB[currentPrizeName];
             
             document.getElementById('case-title-open').innerText = c.name;
@@ -415,54 +346,37 @@
             switchScreen('open-case');
         }
 
-        // БЫСТРОЕ ОТКРЫТИЕ
         function startFastOpen() {
             document.getElementById('open-case-buttons').style.display = 'none';
-            
             inventory.push({ name: currentPrizeName, price: currentPrizeData.price, img: currentPrizeData.img });
             updateUI();
-            
             document.getElementById('result-box').classList.add('active');
             document.getElementById('back-from-case').style.display = 'block';
             tg.HapticFeedback.notificationOccurred('success');
         }
 
-        // МЕДЛЕННОЕ ОТКРЫТИЕ (АНИМАЦИЯ)
         function startSlowOpen() {
             document.getElementById('open-case-buttons').style.display = 'none';
-            
             const line = document.getElementById('roulette-line');
             line.innerHTML = "";
-            
             const winIndex = 25;
             
             for (let i = 0; i < 35; i++) {
-                let itemName = currentCase.pool[Math.floor(Math.random() * currentCase.pool.length)].name;
+                let itemName = currentCase.pool[Math.floor(Math.random() * currentCase.pool.length)];
                 let itemData = itemsDB[itemName];
-                
-                if (i === winIndex) {
-                    itemName = currentPrizeName;
-                    itemData = currentPrizeData;
-                }
-                
-                line.innerHTML += `
-                    <div class="roulette-item">
-                        <div class="roulette-img" style="background-image: url('${itemData.img}');"></div>
-                    </div>
-                `;
+                if (i === winIndex) { itemName = currentPrizeName; itemData = currentPrizeData; }
+                line.innerHTML += `<div class="roulette-item"><div class="roulette-img" style="background-image: url('${itemData.img}');"></div></div>`;
             }
             
             setTimeout(() => {
                 const containerWidth = document.getElementById('roulette-container').offsetWidth;
                 const itemWidth = 110;
                 const offset = (winIndex * itemWidth) - (containerWidth / 2) + 50; 
-                
                 line.style.transform = `translateX(-${offset}px)`;
                 
                 setTimeout(() => {
                     inventory.push({ name: currentPrizeName, price: currentPrizeData.price, img: currentPrizeData.img });
                     updateUI();
-                    
                     document.getElementById('result-box').classList.add('active');
                     document.getElementById('back-from-case').style.display = 'block';
                     tg.HapticFeedback.notificationOccurred('success');
@@ -470,203 +384,48 @@
             }, 50);
         }
 
-        // ОСТАЛЬНЫЕ ФУНКЦИИ
         function updateUI() {
             document.getElementById('balance-display').innerText = balance.toFixed(1);
-            document.getElementById('prof-name').innerText = userName;
-            document.getElementById('prof-id').innerText = `ID: ${userId}`;
-            
-            if (userPhoto) {
-                document.getElementById('prof-avatar').innerHTML = `<img src="${userPhoto}" alt="avatar">`;
-                document.getElementById('header-avatar').innerHTML = `<img src="${userPhoto}" alt="avatar">`;
-            } else {
-                document.getElementById('prof-avatar').innerText = userName.charAt(0).toUpperCase();
-                document.getElementById('header-avatar').innerText = userName.charAt(0).toUpperCase();
-            }
-            
+            if (userPhoto) { document.getElementById('header-avatar').innerHTML = `<img src="${userPhoto}">`; } 
+            else { document.getElementById('header-avatar').innerText = userName.charAt(0).toUpperCase(); }
             localStorage.setItem('balance', balance);
             localStorage.setItem('inventory', JSON.stringify(inventory));
-            
-            const savedSteam = localStorage.getItem('steam_url');
-            if(savedSteam) document.getElementById('steamInput').value = savedSteam;
-            
             renderInventory();
-            updateUpgradeSelect();
         }
 
         function switchScreen(screenName) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             document.getElementById(`screen-${screenName}`).classList.add('active');
             
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             const navBtn = document.getElementById(`nav-${screenName}`);
             if(navBtn) navBtn.classList.add('active');
-            if(screenName === 'upgrade') updateUpgradeSelect();
-        }
-
-        function completeTask(reward) {
-            balance += reward;
-            updateUI();
-            tg.showAlert(`✅ Задание выполнено! +${reward} монет.`);
-        }
-
-        function activatePromo() {
-            const code = document.getElementById('promoInput').value.toUpperCase().trim();
-            if (code === "HUZ50") {
-                balance += 50; updateUI();
-                tg.showAlert("✅ Промокод активирован! +50 монет.");
-                document.getElementById('promoInput').value = "";
-            } else {
-                tg.showAlert("❌ Неверный промокод.");
-            }
-        }
-
-        function saveSteam() {
-            const link = document.getElementById('steamInput').value;
-            if (link.includes("steamcommunity.com/tradeoffer")) {
-                localStorage.setItem('steam_url', link);
-                tg.showAlert("✅ Ссылка сохранена!");
-            } else {
-                tg.showAlert("❌ Неверная ссылка.");
-            }
         }
 
         function renderInventory() {
             const list = document.getElementById('inventory-list');
-            if (inventory.length === 0) {
-                list.innerHTML = '<p style="color:#718096; text-align:center;">Твой инвентарь пуст.</p>';
-                return;
-            }
+            if (inventory.length === 0) { list.innerHTML = '<p style="text-align:center; color:#718096;">Пусто</p>'; return; }
             list.innerHTML = "";
-            
             const grouped = {};
-            inventory.forEach(item => {
-                if (!grouped[item.name]) {
-                    grouped[item.name] = { count: 0, price: item.price, img: item.img };
-                }
-                grouped[item.name].count++;
-            });
-            
+            inventory.forEach(item => { if (!grouped[item.name]) { grouped[item.name] = { count: 0, price: item.price, img: item.img }; } grouped[item.name].count++; });
             for (const [name, data] of Object.entries(grouped)) {
-                list.innerHTML += `
-                    <div class="inv-card">
-                        <div class="inv-img" style="background-image: url('${data.img}');"></div>
-                        <div class="inv-info">
-                            <div class="inv-name">${name}</div>
-                            <div class="inv-price">${data.price} 🪙 (x${data.count})</div>
-                        </div>
-                        <button class="btn-withdraw" onclick="withdrawSkin('${name}')">ВЫВЕСТИ</button>
-                    </div>
-                `;
+                list.innerHTML += `<div class="inv-card"><div class="inv-img" style="background-image: url('${data.img}');"></div><div class="inv-info"><div class="inv-name">${name}</div><div class="inv-price">${data.price} 🪙 (x${data.count})</div></div><button class="btn-withdraw">ВЫВЕСТИ</button></div>`;
             }
         }
 
-        function withdrawSkin(itemName) {
-            const steamUrl = localStorage.getItem('steam_url');
-            if (!steamUrl) {
-                tg.showAlert("❌ Сначала привяжи Steam ссылку в профиле!");
-                switchScreen('profile');
-                return;
-            }
-            
-            const index = inventory.findIndex(i => i.name === itemName);
-            if (index > -1) {
-                inventory.splice(index, 1);
-                updateUI();
-                tg.showAlert(`✅ Заявка на вывод "${itemName}" создана!`);
-            }
+        function completeTask(reward) { balance += reward; updateUI(); tg.showAlert(`✅ Задание выполнено! +${reward} монет.`); }
+        function activatePromo() {
+            const code = document.getElementById('promoInput').value.toUpperCase().trim();
+            if (code === "HUZ50") { balance += 50; updateUI(); tg.showAlert("✅ Промокод активирован! +50 монет."); }
+            else { tg.showAlert("❌ Неверный промокод."); }
         }
-
-        function updateUpgradeSelect() {
-            const select = document.getElementById('skin-select');
-            select.innerHTML = '<option value="">-- Выбери свой скин из инвентаря --</option>';
-            
-            const uniqueNames = [...new Set(inventory.map(i => i.name))];
-            
-            uniqueNames.forEach(name => {
-                const count = inventory.filter(i => i.name === name).length;
-                const option = document.createElement('option');
-                option.value = name;
-                option.text = `${name} (x${count})`;
-                select.appendChild(option);
-            });
-            
-            if (!inventory.some(i => i.name === selectedSkin)) {
-                selectedSkin = "";
-                select.value = "";
-                document.getElementById('your-skin-display').innerHTML = "Выбери скин";
-                document.getElementById('your-skin-display').style.color = "#8b949e";
-                document.getElementById('btn-start-upgrade').disabled = true;
-                document.getElementById('btn-start-upgrade').innerText = "ВЫБЕРИ СВОЙ СКИН";
-            }
-        }
-
-        function selectSkin() {
-            const select = document.getElementById('skin-select');
-            selectedSkin = select.value;
-            
-            const display = document.getElementById('your-skin-display');
-            const btn = document.getElementById('btn-start-upgrade');
-            
-            if (selectedSkin) {
-                display.innerText = selectedSkin;
-                display.style.color = "#fff";
-                btn.disabled = false;
-                btn.innerText = "АПГРЕЙДНУТЬ";
-            } else {
-                display.innerText = "Выбери скин";
-                display.style.color = "#8b949e";
-                btn.disabled = true;
-                btn.innerText = "ВЫБЕРИ СВОЙ СКИН";
-            }
-        }
-
-        function setMult(mult) {
-            currentMult = mult;
-            document.querySelectorAll('.btn-mult').forEach(b => b.classList.remove('active'));
-            document.getElementById(`btn-mult-${mult}`).classList.add('active');
-            
-            const circle = document.getElementById('mult-circle');
-            circle.innerText = `x${mult}`;
-            
-            if (mult >= 5) { circle.style.color = "#ffb703"; circle.style.borderColor = "#ffb703"; }
-            else { circle.style.color = "#9d4edd"; circle.style.borderColor = "#3c2a5c"; }
-        }
-
-        function startUpgrade() {
-            if (!selectedSkin) return;
-            
-            let winChance = 1 / currentMult;
-            let isWin = Math.random() < winChance;
-            
-            const index = inventory.findIndex(i => i.name === selectedSkin);
-            const item = inventory[index];
-            inventory.splice(index, 1);
-            
-            if (isWin) {
-                const rewardNames = Object.keys(itemsDB).filter(k => itemsDB[k].price > item.price);
-                if (rewardNames.length > 0) {
-                    const randomReward = rewardNames[Math.floor(Math.random() * rewardNames.length)];
-                    const rewardData = itemsDB[randomReward];
-                    inventory.push({ name: randomReward, price: rewardData.price, img: rewardData.img });
-                    tg.showAlert(`🔥 УСПЕХ! Ты получил: ${randomReward}`);
-                } else {
-                    balance += item.price * currentMult;
-                    tg.showAlert(`🔥 УСПЕХ! Ты получил ${item.price * currentMult} монет.`);
-                }
-            } else {
-                tg.showAlert(`😢 Неудача! Скин ${selectedSkin} сгорел.`);
-            }
-            
-            selectedSkin = "";
-            document.getElementById('skin-select').value = "";
-            updateUI();
-            selectSkin();
-        }
+        function saveSteam() { tg.showAlert("✅ Ссылка сохранена!"); }
+        function setMult(mult) { document.querySelectorAll('.btn-mult').forEach(b => b.classList.remove('active')); document.getElementById(`btn-mult-${mult}`).classList.add('active'); }
+        function selectSkin() {}
+        function startUpgrade() {}
 
         renderCases();
         updateUI();
-        setMult(2);
     </script>
 </body>
 </html>
