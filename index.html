@@ -4,54 +4,74 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Huzkizz Skins</title>
-    <!-- Подключаем официальный скрипт Telegram -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         body {
-            background-color: #17212b;
-            color: white;
-            font-family: sans-serif;
-            text-align: center;
-            padding: 20px;
+            background-color: #17212b; color: white; font-family: sans-serif;
+            text-align: center; padding: 20px; margin: 0;
         }
-        h1 { color: #2ea6ff; }
-        .box {
-            background-color: #232e3c;
-            padding: 20px;
-            border-radius: 10px;
-            margin-top: 20px;
+        h1 { color: #2ea6ff; margin-bottom: 5px; }
+        .balance { font-size: 24px; font-weight: bold; margin: 15px 0; color: #ffd700; }
+        .btn {
+            display: block; width: 100%; padding: 15px; margin: 10px 0;
+            border: none; border-radius: 10px; font-size: 18px;
+            color: white; font-weight: bold; cursor: pointer;
         }
+        .btn-bonus { background-color: #2ea6ff; }
+        .btn-case { background-color: #e63946; }
+        .btn:active { opacity: 0.8; }
     </style>
 </head>
 <body>
     <h1>Huzkizz Skins</h1>
+    <div id="user-info" style="font-size: 14px; color: #aaa;">Загрузка...</div>
     
-    <div class="box">
-        <!-- Сюда скрипт вставит имя и ID -->
-        <p id="user-info">Загрузка данных...</p>
-    </div>
+    <div class="balance">Баланс: <span id="balance">0</span> 🪙</div>
+    
+    <button class="btn btn-bonus" onclick="claimBonus()">🎁 Забрать бонус (+10)</button>
+    <button class="btn btn-case" onclick="openCase()">📦 Открыть кейс (30)</button>
 
     <script>
-        // 1. Инициализируем Telegram WebApp
         const tg = window.Telegram.WebApp;
-        
-        // 2. Сообщаем Telegram, что мы готовы (убирает экран загрузки)
-        tg.ready(); 
-        
-        // 3. Разворачиваем на весь экран
-        tg.expand(); 
+        tg.ready();
+        tg.expand();
 
-        // 4. Получаем данные пользователя
         const user = tg.initDataUnsafe?.user;
-        
-        // 5. Если данные есть — выводим имя и ID
         if (user) {
-            document.getElementById('user-info').innerHTML = 
-                `Привет, <b>${user.first_name}</b>!<br>Твой ID: <code>${user.id}</code>`;
-        } else {
-            document.getElementById('user-info').innerText = 
-                "Данные не получены. Открой это приложение через Telegram.";
+            document.getElementById('user-info').innerText = `Игрок: ${user.first_name}`;
         }
+
+        let balance = parseInt(localStorage.getItem('balance')) || 100;
+
+        function updateUI() {
+            document.getElementById('balance').innerText = balance;
+            localStorage.setItem('balance', balance);
+        }
+
+        function claimBonus() {
+            balance += 10;
+            updateUI();
+            tg.showAlert("🎁 Ты получил 10 монеток!");
+        }
+
+        function openCase() {
+            if (balance >= 30) {
+                balance -= 30;
+                const win = Math.random() < 0.5 ? 0 : 100;
+                balance += win;
+                updateUI();
+                
+                if (win > 0) {
+                    tg.showAlert(`🔥 УДАЧА! Ты выбил ${win} монеток!`);
+                } else {
+                    tg.showAlert("😢 Кейс оказался пустым...");
+                }
+            } else {
+                tg.showAlert("❌ Не хватает монеток!");
+            }
+        }
+
+        updateUI();
     </script>
 </body>
 </html>
