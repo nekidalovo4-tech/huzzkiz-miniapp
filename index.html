@@ -21,30 +21,36 @@
 
         .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: rgba(10, 25, 40, 0.7); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(0, 229, 255, 0.2); position: sticky; top: 0; z-index: 100; }
         
-        /* ГРАДИЕНТНЫЙ ЛОГОТИП */
         .logo { font-size: 20px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; font-style: italic; background: linear-gradient(90deg, #ffffff, #00e5ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         
         .header-right { display: flex; gap: 8px; align-items: center; }
         
-        /* СВЕЧЕНИЕ БАЛАНСА */
         .balance-pill { background: linear-gradient(135deg, #ffd700, #ff8c00); color: #000; padding: 8px 14px; border-radius: 12px; font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 6px; box-shadow: 0 0 15px rgba(255, 215, 0, 0.4); border: 1px solid #ffe55c; }
         .balance-pill::before { content: '🪙'; font-size: 16px; }
-        .profile-icon { width: 32px; height: 32px; border-radius: 10px; overflow: hidden; display: flex; justify-content: center; align-items: center; font-weight: 800; cursor: pointer; background: #00e5ff; color: black; border: 2px solid #fff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.5); }
+        
+        /* ИКОНКА ПРОФИЛЯ В ШАПКЕ (С РАМКОЙ) */
+        .header-avatar-wrapper { 
+            width: 38px; height: 38px; border-radius: 50%; 
+            display: flex; justify-content: center; align-items: center; 
+            padding: 2px; cursor: pointer; transition: transform 0.1s;
+        }
+        .header-avatar-wrapper:active { transform: scale(0.9); }
+        .profile-icon { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: flex; justify-content: center; align-items: center; font-weight: 800; background: #00e5ff; color: black; border: 2px solid #0d0b14; }
         .profile-icon img { width: 100%; height: 100%; object-fit: cover; }
 
         .screen { display: none; padding: 15px; position: relative; z-index: 10; }
-        .screen.active { display: block; animation: fadeIn 0.3s ease; }
+        .screen.active { display: block; }
+        
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes popInProfile { 0% { transform: scale(0.8) translateY(20px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+        .profile-anim { animation: popInProfile 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
 
-        /* СТЕКЛЯННЫЕ ВКЛАДКИ */
         .tabs { display: flex; background: rgba(10, 25, 40, 0.4); backdrop-filter: blur(10px); border-radius: 12px; padding: 4px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.05); width: 100%; overflow: hidden; }
         .tab { flex: 1; text-align: center; padding: 8px 2px; font-weight: 600; font-size: 11px; color: #8b949e; border-radius: 8px; cursor: pointer; transition: all 0.3s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .tab.active { background: #00e5ff; color: #000; box-shadow: 0 0 15px rgba(0, 229, 255, 0.4); }
 
-        /* ГРАДИЕНТНЫЕ ЗАГОЛОВКИ */
         .section-title { font-size: 18px; font-weight: 800; margin-bottom: 15px; background: linear-gradient(90deg, #ffffff, #00e5ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
         
-        /* СТЕКЛЯННЫЕ КАРТОЧКИ ЗАДАНИЙ */
         .task-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px;}
         .task-card { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 15px; display: flex; align-items: center; gap: 15px; border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.3s; }
         .task-card:active { border-color: #00e5ff; box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); }
@@ -55,10 +61,23 @@
         .btn-task { background: #00e5ff; color: black; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; text-decoration: none; display: inline-block; box-shadow: 0 0 10px rgba(0, 229, 255, 0.2); transition: 0.2s; flex-shrink: 0;}
         .btn-task:active { box-shadow: 0 0 20px rgba(0, 229, 255, 0.8); transform: scale(0.95); }
 
-        /* СТЕКЛЯННЫЙ ПРОФИЛЬ */
-        .profile-card { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 20px; padding: 25px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 20px; }
-        .profile-avatar { width: 80px; height: 80px; border-radius: 50%; overflow: hidden; margin: 0 auto 15px; background: #00e5ff; color: black; display: flex; justify-content: center; align-items: center; font-size: 32px; font-weight: 800; border: 3px solid #fff; box-shadow: 0 0 15px rgba(0, 229, 255, 0.4); }
+        .profile-card { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 20px; padding: 25px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 20px; position: relative;}
+        
+        /* РАМКА ДЛЯ АВАТАРКИ В ПРОФИЛЕ */
+        .profile-avatar-wrapper { 
+            width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 15px; 
+            display: flex; justify-content: center; align-items: center; padding: 3px;
+            transition: 0.3s;
+        }
+        .profile-avatar { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #00e5ff; color: black; display: flex; justify-content: center; align-items: center; font-size: 32px; font-weight: 800; border: 3px solid #0d0b14; }
         .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        
+        /* ТИТУЛ В ПРОФИЛЕ */
+        .profile-title { 
+            font-size: 14px; font-weight: 800; margin-bottom: 5px; display: inline-block;
+            padding: 4px 12px; border-radius: 20px; background: rgba(0,0,0,0.4);
+        }
+
         .profile-input-group { margin-top: 20px; text-align: left; }
         .profile-input-group label { font-size: 12px; color: #00e5ff; margin-bottom: 5px; display: block; }
         .profile-input { width: 100%; background: rgba(15, 43, 63, 0.8); border: 1px solid #1a4a6b; padding: 12px; border-radius: 10px; color: white; outline: none; margin-bottom: 10px; transition: 0.3s; }
@@ -66,24 +85,20 @@
         .btn-save { background: #00e5ff; color: #000; border: none; padding: 12px; border-radius: 10px; font-weight: 800; width: 100%; transition: 0.2s; box-shadow: 0 0 10px rgba(0, 229, 255, 0.2); }
         .btn-save:active { box-shadow: 0 0 20px rgba(0, 229, 255, 0.8); transform: scale(0.98); }
 
-        /* КЛИКЕР */
         .clicker-area { text-align: center; padding-top: 20px; }
         .click-btn { font-size: 150px; background: none; border: none; transition: 0.1s; filter: drop-shadow(0 0 30px rgba(0, 229, 255, 0.8)); margin-bottom: 20px; cursor: pointer; user-select: none; animation: float 3s ease-in-out infinite; }
         .click-btn:active { transform: scale(0.9); filter: drop-shadow(0 0 50px rgba(0, 229, 255, 1)); }
         
-        /* АНИМАЦИЯ ЛЕВИТАЦИИ */
         @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
 
         .click-info { color: #8b949e; font-size: 14px; margin-bottom: 20px; }
         
-        /* СТЕКЛЯННЫЕ УЛУЧШЕНИЯ */
         .upgrade-card { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255, 255, 255, 0.08); }
         .upgrade-title { font-weight: 700; font-size: 14px; }
         .upgrade-desc { color: #8b949e; font-size: 12px; margin-top: 4px; }
         .btn-buy { background: rgba(15, 43, 63, 0.8); color: white; border: 1px solid #1a4a6b; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; transition: 0.2s; }
         .btn-buy:active { background: #00e5ff; color: black; border-color: #00e5ff; box-shadow: 0 0 15px rgba(0, 229, 255, 0.5); }
 
-        /* КЕЙСЫ (СТЕКЛО + ЛЕВИТАЦИЯ) */
         .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .case-item { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; align-items: center; border: 1px solid rgba(255, 255, 255, 0.08); cursor: pointer; transition: 0.2s;}
         .case-item:active { transform: scale(0.95); border-color: #00e5ff; box-shadow: 0 0 20px rgba(0, 229, 255, 0.3); }
@@ -94,7 +109,6 @@
         .case-name { font-weight: 700; font-size: 13px; margin-bottom: 10px; text-align: center; color: #e2e8f0; }
         .case-btn { background: rgba(15, 43, 63, 0.8); color: white; border: 1px solid rgba(0, 229, 255, 0.3); width: 100%; padding: 10px; border-radius: 8px; font-weight: 800; font-size: 13px; pointer-events: none; }
 
-        /* АПГРЕЙДЕР */
         .upgrader-box { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 20px; border: 1px solid rgba(255, 255, 255, 0.08); text-align: center; margin-bottom: 20px; position: relative; overflow: hidden;}
         .upgrader-visual { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px; }
         .skin-slot { flex: 1; height: 100px; background: rgba(15, 43, 63, 0.8); border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 10px; text-align: center; padding: 5px; border: 2px dashed #1a4a6b; position: relative; overflow: hidden; transition: 0.3s;}
@@ -109,7 +123,6 @@
         .btn-upgrade:active { transform: scale(0.98); box-shadow: 0 0 30px rgba(0, 229, 255, 0.8); }
         .btn-upgrade:disabled { background: rgba(15, 43, 63, 0.8); color: #718096; box-shadow: none; cursor: default; }
         
-        /* Анимация прокрутки */
         .roulette-container { width: 100%; height: 80px; background: rgba(5, 11, 20, 0.8); border-radius: 10px; border: 2px solid #1a4a6b; overflow: hidden; position: relative; margin-bottom: 15px; display: flex; align-items: center; }
         .roulette-line { display: flex; transition: transform 3s cubic-bezier(0.1, 0.8, 0.1, 1); will-change: transform; }
         .roulette-item { min-width: 80px; height: 80px; display: flex; flex-direction: column; justify-content: center; align-items: center; border-right: 1px solid #0f2b3f; }
@@ -117,7 +130,6 @@
         .roulette-item .name { font-size: 8px; color: #8b949e; text-align: center; margin-top: 3px; }
         .center-marker { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 4px; height: 100%; background: #ff2a55; z-index: 10; box-shadow: 0 0 15px #ff2a55; }
 
-        /* ИНВЕНТАРЬ */
         .inv-stat-box { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 12px; padding: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; text-align: center; border: 1px solid rgba(255, 255, 255, 0.08); }
         .stat-item { flex: 1; }
         .stat-val { font-size: 20px; font-weight: 800; color: #00e5ff; text-shadow: 0 0 10px rgba(0, 229, 255, 0.4); }
@@ -130,7 +142,6 @@
         .inv-name { font-weight: 700; font-size: 13px; }
         .inv-price { color: #00e5ff; font-size: 12px; font-weight: 600; }
         
-        /* КНОПКИ В ИНВЕНТАРЕ */
         .inv-actions { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
         .btn-action-inv { border: none; padding: 6px 10px; border-radius: 6px; font-weight: 700; font-size: 10px; cursor: pointer; color: white; text-align: center; transition: 0.2s;}
         .btn-sell { background: #2ea64b; }
@@ -138,7 +149,6 @@
         .btn-withdraw { background: rgba(15, 43, 63, 0.8); color: #00e5ff; border: 1px solid #00e5ff; }
         .btn-withdraw:active { background: #00e5ff; color: black; box-shadow: 0 0 10px rgba(0, 229, 255, 0.5); }
 
-        /* АДВЕНТ (СТЕКЛЯННЫЙ) */
         .advent-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
         .advent-cell { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(5px); border-radius: 12px; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 2px solid rgba(255, 255, 255, 0.05); position: relative; overflow: hidden; transition: 0.3s; }
         .advent-cell.locked { background: rgba(5, 11, 20, 0.8); border-color: rgba(15, 43, 63, 0.8); }
@@ -150,25 +160,40 @@
         .advent-reward { font-size: 14px; font-weight: 800; color: #ffd700; margin-top: 15px; text-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
         .advent-reward-icon { font-size: 24px; margin-bottom: 5px; }
 
-        /* ПРИГЛАСИТЬ ДРУГА */
-        .ref-box { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 25px; border: 1px solid rgba(255, 255, 255, 0.08); text-align: center; }
+        .ref-box { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 25px; border: 1px solid rgba(255, 255, 255, 0.08); text-align: center; width: 100%; }
         .ref-icon { font-size: 60px; margin-bottom: 15px; filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.5)); }
         .ref-title { font-size: 20px; font-weight: 800; background: linear-gradient(90deg, #ffffff, #00e5ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
         .ref-desc { font-size: 14px; color: #8b949e; margin-bottom: 20px; line-height: 1.4; }
-        .ref-link-box { display: flex; gap: 10px; background: rgba(15, 43, 63, 0.8); border: 1px solid #1a4a6b; border-radius: 10px; padding: 5px; margin-bottom: 20px; }
-        .ref-link-input { flex-grow: 1; background: transparent; border: none; color: #fff; padding: 10px; outline: none; font-size: 12px; }
-        .btn-copy { background: #00e5ff; color: black; border: none; padding: 10px 15px; border-radius: 8px; font-weight: 800; cursor: pointer; transition: 0.2s; }
+        
+        .ref-link-box { display: flex; gap: 8px; background: rgba(15, 43, 63, 0.8); border: 1px solid #1a4a6b; border-radius: 10px; padding: 5px; margin-bottom: 15px; width: 100%; }
+        .ref-link-input { flex: 1; min-width: 0; background: transparent; border: none; color: #fff; padding: 10px; outline: none; font-size: 12px; }
+        .btn-copy { flex-shrink: 0; background: #00e5ff; color: black; border: none; padding: 8px 12px; border-radius: 6px; font-weight: 800; cursor: pointer; transition: 0.2s; font-size: 10px;}
         .btn-copy:active { box-shadow: 0 0 15px rgba(0, 229, 255, 0.6); transform: scale(0.95); }
+        
+        .btn-share { width: 100%; background: #00e5ff; color: black; border: none; padding: 12px; border-radius: 10px; font-weight: 800; transition: 0.2s; box-shadow: 0 0 15px rgba(0,229,255,0.4); }
+        .btn-share:active { transform: scale(0.98); box-shadow: 0 0 25px rgba(0,229,255,0.8); }
 
-        /* НИЖНЕЕ МЕНЮ (СТЕКЛО + СВЕЧЕНИЕ) */
         .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(10, 25, 40, 0.85); backdrop-filter: blur(15px); display: flex; justify-content: space-around; padding: 12px 0 20px; border-top: 1px solid rgba(0, 229, 255, 0.2); z-index: 100; }
         .nav-item { display: flex; flex-direction: column; align-items: center; color: #4a6b80; font-size: 10px; gap: 6px; font-weight: 600; cursor: pointer; transition: 0.2s;}
         .nav-item.active { color: #00e5ff; transform: translateY(-2px); text-shadow: 0 0 15px rgba(0, 229, 255, 0.8); }
         .nav-icon { font-size: 22px; filter: drop-shadow(0 0 5px rgba(0,0,0,0.5)); }
 
-        /* АДМИНКА */
         .admin-card { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); padding: 15px; border-radius: 16px; margin-bottom: 15px; border: 1px solid rgba(255, 42, 85, 0.3); }
         .admin-label { font-size: 12px; color: #ff2a55; font-weight: bold; margin-bottom: 5px; display: block; text-shadow: 0 0 5px rgba(255, 42, 85, 0.3);}
+        
+        /* БОСС */
+        .boss-container { text-align: center; padding: 20px; background: rgba(10, 25, 40, 0.6); border-radius: 16px; border: 1px solid rgba(0, 229, 255, 0.2); margin-bottom: 20px; }
+        .boss-img { font-size: 80px; filter: drop-shadow(0 0 20px #00e5ff); margin-bottom: 15px; }
+        .boss-hp-bar-bg { width: 100%; height: 20px; background: #0f2b3f; border-radius: 10px; overflow: hidden; border: 1px solid #1a4a6b; margin-bottom: 10px; }
+        .boss-hp-bar-fill { height: 100%; background: linear-gradient(90deg, #ff2a55, #ff8c00); transition: width 0.3s; }
+        
+        /* МАГАЗИН (ТИТУЛЫ И РАМКИ) */
+        .store-item { background: rgba(10, 25, 40, 0.6); border-radius: 12px; padding: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255,255,255,0.08); }
+        .store-title { font-weight: 800; font-size: 15px; margin-bottom: 5px; }
+        .store-price { font-size: 13px; color: #ffd700; font-weight: 700; }
+        .btn-store-buy { background: #00e5ff; color: black; border: none; padding: 8px 15px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; transition: 0.2s; }
+        .btn-store-buy:active { box-shadow: 0 0 15px #00e5ff; transform: scale(0.95); }
+        .btn-store-buy:disabled { background: #2a1f3d; color: #718096; cursor: default; box-shadow: none; }
     </style>
 </head>
 <body>
@@ -178,7 +203,9 @@
         <div class="logo">HUZ<span>KIZZ</span></div>
         <div class="header-right">
             <div class="balance-pill"><span id="balance-display">0.0</span></div>
-            <div class="profile-icon" id="header-avatar" onclick="switchScreen('profile')">👤</div>
+            <div class="header-avatar-wrapper" id="header-avatar-frame" onclick="switchScreen('profile')">
+                <div class="profile-icon" id="header-avatar">👤</div>
+            </div>
         </div>
     </div>
 
@@ -191,7 +218,6 @@
             <div class="tab" onclick="switchMainTab('ref', this)">👥 Друзья</div>
         </div>
 
-        <!-- ЗАДАНИЯ -->
         <div id="main-tasks">
             <div class="section-title">Наши ресурсы</div>
             <div class="task-grid">
@@ -214,7 +240,6 @@
             </div>
         </div>
 
-        <!-- ЕЖЕДНЕВНО -->
         <div id="main-daily" style="display: none;">
             <div class="task-grid">
                 <div class="upgrade-card" style="flex-direction: column; text-align: center; padding: 20px;">
@@ -226,39 +251,40 @@
             </div>
         </div>
 
-        <!-- АДВЕНТ -->
         <div id="main-advent" style="display: none;">
             <div class="section-title" style="text-align: center; display: block; margin-bottom: 5px;">🎄 Адвент-Календарь</div>
             <div style="text-align: center; color: #8b949e; font-size: 12px; margin-bottom: 20px;">Открывай по одной ячейке каждый день!</div>
             <div class="advent-grid" id="advent-grid"></div>
         </div>
 
-        <!-- ДРУЗЬЯ -->
         <div id="main-ref" style="display: none;">
             <div class="ref-box">
                 <div class="ref-icon">🎁</div>
                 <div class="ref-title">Пригласи друга</div>
-                <div class="ref-desc">Отправь эту ссылку другу. Как только он зайдет в бота по твоей ссылке, ты получишь <b>100 монет</b>!</div>
+                <div class="ref-desc">Отправь эту ссылку другу. Как только он зайдет в бота, ты получишь <b>100 монет</b>!</div>
                 
                 <div class="ref-link-box">
                     <input type="text" class="ref-link-input" id="ref-link" readonly>
                     <button class="btn-copy" onclick="copyRefLink()">КОПИРОВАТЬ</button>
                 </div>
                 
-                <button class="btn-save" style="background: #00e5ff; color: black; box-shadow: 0 0 15px rgba(0,229,255,0.4);" onclick="shareRefLink()">ПОДЕЛИТЬСЯ ССЫЛКОЙ</button>
+                <button class="btn-share" onclick="shareRefLink()">ПОДЕЛИТЬСЯ ССЫЛКОЙ</button>
             </div>
         </div>
     </div>
 
     <!-- ПРОФИЛЬ -->
     <div id="screen-profile" class="screen">
-        <div class="profile-card">
-            <div class="profile-avatar" id="prof-avatar">H</div>
+        <div class="profile-card profile-anim">
+            <div class="profile-avatar-wrapper" id="avatar-frame-wrapper">
+                <div class="profile-avatar" id="prof-avatar">H</div>
+            </div>
+            <div class="profile-title" id="prof-title-display" style="display: none;">Нет титула</div>
             <h2 id="prof-name">Игрок</h2>
             <div style="color:#8b949e; font-size:14px;" id="prof-id">ID: ...</div>
         </div>
         
-        <div style="background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); padding: 20px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.08);">
+        <div style="background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); padding: 20px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.08);" class="profile-anim" style="animation-delay: 0.1s;">
             <div class="profile-input-group">
                 <label>🎁 Промокод</label>
                 <div style="display:flex; gap:10px;">
@@ -275,6 +301,47 @@
                 <label>💎 Пополнить баланс</label>
                 <button class="btn-save" style="background: linear-gradient(90deg, #ffb703, #ff8c00); color: black; box-shadow: 0 0 15px rgba(255,183,3,0.4);" onclick="openDonate()">КУПИТЬ МОНЕТЫ</button>
             </div>
+        </div>
+        
+        <button class="btn-save" style="margin-top: 20px; background: #2a1f3d; border: 1px solid #ff2a55; color: white;" onclick="switchScreen('store')">🎨 Магазин титулов и рамок</button>
+    </div>
+
+    <!-- МАГАЗИН КАСТОМИЗАЦИИ -->
+    <div id="screen-store" class="screen">
+        <div class="section-title" style="color: #ff2a55;">🎨 Кастомизация</div>
+        
+        <div style="font-size: 16px; font-weight: 700; margin-bottom: 10px;">Титулы:</div>
+        <div id="titles-store-list"></div>
+
+        <div style="font-size: 16px; font-weight: 700; margin-bottom: 10px; margin-top: 20px;">Рамки:</div>
+        <div id="frames-store-list"></div>
+        
+        <button class="btn-save" style="margin-top: 20px; background: #2a1f3d; color: white;" onclick="switchScreen('profile')">⬅️ Назад в профиль</button>
+    </div>
+
+    <!-- БОСС -->
+    <div id="screen-boss" class="screen">
+        <div class="section-title" style="color: #00e5ff; text-align: center;">☃️ Твой Личный Босс</div>
+        
+        <div class="boss-container">
+            <div class="boss-img">☃️</div>
+            <div style="font-weight: 800; font-size: 18px; margin-bottom: 15px;">Снеговик-Босс</div>
+            
+            <div class="boss-hp-bar-bg">
+                <div class="boss-hp-bar-fill" id="boss-hp-bar" style="width: 100%;"></div>
+            </div>
+            <div style="font-size: 14px; font-weight: 700; margin-bottom: 20px;">
+                <span id="boss-hp">25 000</span> / 25 000 HP
+            </div>
+
+            <div style="background: rgba(15, 43, 63, 0.8); padding: 15px; border-radius: 10px; margin-bottom: 15px; text-align: left;">
+                <div style="font-size: 13px; color: #8b949e; margin-bottom: 5px;">Цена 1 удара: <b>20 🪙</b></div>
+                <div style="font-size: 13px; color: #8b949e;">Урон за удар: <b>250 HP</b></div>
+                <div style="font-size: 13px; color: #ffd700; font-weight: 800; margin-top: 10px;">Награда за убийство: 4 500 🪙</div>
+            </div>
+
+            <button class="btn-save" id="btn-attack-boss" style="background: #ff2a55; color: white; font-size: 16px; padding: 15px; box-shadow: 0 0 15px rgba(255,42,85,0.5);" onclick="attackBoss()">УДАРИТЬ (20 🪙)</button>
+            <div style="margin-top: 10px; font-size: 12px; color: #8b949e;" id="boss-timer-text">Босс обновится в 00:00</div>
         </div>
     </div>
 
@@ -399,6 +466,9 @@
         <div class="nav-item" onclick="switchScreen('cases')" id="nav-cases">
             <div class="nav-icon">🎁</div><span>Кейсы</span>
         </div>
+        <div class="nav-item" onclick="switchScreen('boss')" id="nav-boss">
+            <div class="nav-icon">☃️</div><span>Босс</span>
+        </div>
         <div class="nav-item" onclick="switchScreen('clicker')" id="nav-clicker">
             <div class="nav-icon">❄️</div><span>Кликер</span>
         </div>
@@ -417,41 +487,59 @@
 
         const MY_ID = 5288505871;
         const BOT_USERNAME = "HuzkizzSkins_bot";
-
+        
+        // БАЗА ДАННЫХ ПРЕДМЕТОВ
         const itemsDB = {
-            "ПП-19 Бизон | Дощатый камуфляж": { price: 1200, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_bizon_cu_bizon_so_night_light_png.png" },
-            "MAC-10 | Автозагар": { price: 1500, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_mac10_cu_mac10_so_night_light_png.png" },
-            "Five-SeveN | Каракули": { price: 1800, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_fiveseven_cu_fiveseven_so_night_light_png.png" },
-            "Glock-18 | Литьё": { price: 2500, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_glock_cu_glock_deagle_light_png.png" },
-            "AK-47 | Слизь": { price: 3500, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_ak47_cu_ak47_sludge_light_png.png" },
-            "M4A4 | Магний": { price: 2000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a1_so_night_light_png.png" },
-            "USP-S | Закрученный": { price: 3000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_usp_silencer_cu_usp_silencer_so_night_light_png.png" },
-            "AWP | Полевой агент": { price: 4000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_awp_cu_awp_safari_mesh_light_png.png" },
-            "M4A4 | Пустынный шторм": { price: 5000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a1_desert_storm_light_png.png" },
-            "Нож | Керамбит | Градиент": { price: 10000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_knife_karambit_cu_karambit_marble_light_png.png" },
-            "AWP | Азимов": { price: 25000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_awp_cu_awp_asiimov_light_png.png" },
-            "AK-47 | Огненный змей": { price: 50000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_ak47_cu_ak47_fire_serpent_light_png.png" },
-            "M4A4 | Кактус": { price: 75000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a4_howl_light_png.png" },
-            "Нож | Бабочка | Градиент": { price: 100000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_knife_butterfly_cu_butterfly_marble_light_png.png" },
-            "Перчатки | Кровавая паутина": { price: 150000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_gloves_studded_bloodhound_light_png.png" },
-            "AWP | Драгон Лор": { price: 200000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_awp_cu_awp_dragon_lore_light_png.png" },
-            "Нож | Керамбит | Убийство": { price: 220000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_knife_karambit_cu_karambit_slaughter_light_png.png" },
-            "AK-47 | Дикий лотос": { price: 250000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_ak47_cu_ak47_wild_lotus_light_png.png" }
+            "ПП-19 Бизон | Дощатый камуфляж": { price: 3500, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_bizon_cu_bizon_so_night_light_png.png" },
+            "MAC-10 | Автозагар": { price: 4500, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_mac10_cu_mac10_so_night_light_png.png" },
+            "Five-SeveN | Каракули": { price: 6000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_fiveseven_cu_fiveseven_so_night_light_png.png" },
+            "Glock-18 | Литьё": { price: 8000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_glock_cu_glock_deagle_light_png.png" },
+            "AK-47 | Слизь": { price: 10000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_ak47_cu_ak47_sludge_light_png.png" },
+            "M4A4 | Магний": { price: 8000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a1_so_night_light_png.png" },
+            "USP-S | Закрученный": { price: 12000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_usp_silencer_cu_usp_silencer_so_night_light_png.png" },
+            "AWP | Полевой агент": { price: 18000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_awp_cu_awp_safari_mesh_light_png.png" },
+            "M4A4 | Пустынный шторм": { price: 25000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a1_desert_storm_light_png.png" },
+            "Нож | Керамбит | Градиент": { price: 50000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_knife_karambit_cu_karambit_marble_light_png.png" },
+            "AWP | Азимов": { price: 100000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_awp_cu_awp_asiimov_light_png.png" },
+            "AK-47 | Огненный змей": { price: 150000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_ak47_cu_ak47_fire_serpent_light_png.png" },
+            "M4A4 | Кактус": { price: 200000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_m4a1_cu_m4a4_howl_light_png.png" },
+            "Нож | Бабочка | Градиент": { price: 250000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_knife_butterfly_cu_butterfly_marble_light_png.png" },
+            "Перчатки | Кровавая паутина": { price: 300000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_gloves_studded_bloodhound_light_png.png" },
+            "AWP | Драгон Лор": { price: 400000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_awp_cu_awp_dragon_lore_light_png.png" },
+            "Нож | Керамбит | Убийство": { price: 450000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_knife_karambit_cu_karambit_slaughter_light_png.png" },
+            "AK-47 | Дикий лотос": { price: 500000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_ak47_cu_ak47_wild_lotus_light_png.png" }
         };
 
         const casesConfig = [
-            { id: 1, name: "Прайм-статус", price: 3500, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo10.png", pool: ["ПП-19 Бизон | Дощатый камуфляж", "MAC-10 | Автозагар", "Five-SeveN | Каракули", "Glock-18 | Литьё", "AK-47 | Слизь"] },
-            { id: 2, name: "Скиновый бум", price: 5000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo11.png", pool: ["M4A4 | Магний", "USP-S | Закрученный", "AK-47 | Слизь", "AWP | Полевой агент", "M4A4 | Пустынный шторм"] },
-            { id: 3, name: "Ножевой бой", price: 10000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo12.png", pool: ["USP-S | Закрученный", "M4A4 | Пустынный шторм", "AWP | Полевой агент", "Нож | Керамбит | Градиент"] },
-            { id: 4, name: "Азимов", price: 25000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo13.png", pool: ["M4A4 | Пустынный шторм", "Нож | Керамбит | Градиент", "AWP | Азимов"] },
-            { id: 5, name: "Глобал Элит", price: 50000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo14.png", pool: ["Нож | Керамбит | Градиент", "AWP | Азимов", "AK-47 | Огненный змей"] },
-            { id: 6, name: "Драгон Лор", price: 75000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo15.png", pool: ["AWP | Азимов", "AK-47 | Огненный змей", "M4A4 | Кактус"] },
-            { id: 7, name: "Керамбит", price: 100000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo16.png", pool: ["AK-47 | Огненный змей", "M4A4 | Кактус", "Нож | Бабочка | Градиент"] },
-            { id: 8, name: "Фаталити", price: 150000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo17.png", pool: ["M4A4 | Кактус", "Нож | Бабочка | Градиент", "Перчатки | Кровавая паутина"] },
-            { id: 9, name: "Соул Киллер", price: 200000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo18.png", pool: ["Нож | Бабочка | Градиент", "Перчатки | Кровавая паутина", "AWP | Драгон Лор"] },
-            { id: 10, name: "Красное смещение", price: 220000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo19.png", pool: ["Перчатки | Кровавая паутина", "AWP | Драгон Лор", "Нож | Керамбит | Убийство"] },
-            { id: 11, name: "Контрабанда", price: 250000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo20.png", pool: ["AWP | Драгон Лор", "Нож | Керамбит | Убийство", "AK-47 | Дикий лотос"] }
+            { id: 1, name: "Прайм-статус", price: 10000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo10.png", pool: ["ПП-19 Бизон | Дощатый камуфляж", "MAC-10 | Автозагар", "Five-SeveN | Каракули", "Glock-18 | Литьё", "AK-47 | Слизь"] },
+            { id: 2, name: "Скиновый бум", price: 25000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo11.png", pool: ["M4A4 | Магний", "USP-S | Закрученный", "AK-47 | Слизь", "AWP | Полевой агент", "M4A4 | Пустынный шторм"] },
+            { id: 3, name: "Ножевой бой", price: 50000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo12.png", pool: ["USP-S | Закрученный", "M4A4 | Пустынный шторм", "AWP | Полевой агент", "Нож | Керамбит | Градиент"] },
+            { id: 4, name: "Азимов", price: 100000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo13.png", pool: ["M4A4 | Пустынный шторм", "Нож | Керамбит | Градиент", "AWP | Азимов"] },
+            { id: 5, name: "Глобал Элит", price: 150000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo14.png", pool: ["Нож | Керамбит | Градиент", "AWP | Азимов", "AK-47 | Огненный змей"] },
+            { id: 6, name: "Драгон Лор", price: 200000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo15.png", pool: ["AWP | Азимов", "AK-47 | Огненный змей", "M4A4 | Кактус"] },
+            { id: 7, name: "Керамбит", price: 250000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo16.png", pool: ["AK-47 | Огненный змей", "M4A4 | Кактус", "Нож | Бабочка | Градиент"] },
+            { id: 8, name: "Фаталити", price: 300000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo17.png", pool: ["M4A4 | Кактус", "Нож | Бабочка | Градиент", "Перчатки | Кровавая паутина"] },
+            { id: 9, name: "Соул Киллер", price: 400000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo18.png", pool: ["Нож | Бабочка | Градиент", "Перчатки | Кровавая паутина", "AWP | Драгон Лор"] },
+            { id: 10, name: "Красное смещение", price: 450000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo19.png", pool: ["Перчатки | Кровавая паутина", "AWP | Драгон Лор", "Нож | Керамбит | Убийство"] },
+            { id: 11, name: "Контрабанда", price: 500000, img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/csgo20.png", pool: ["AWP | Драгон Лор", "Нож | Керамбит | Убийство", "AK-47 | Дикий лотос"] }
         ];
+
+        // БАЗА ТИТУЛОВ И РАМОК
+        const titlesDB = {
+            "n1": { name: "🥉 Новичок", price: 10000, gradient: "linear-gradient(90deg, #cd7f32, #ffb366)" },
+            "n2": { name: "🥈 Профи", price: 50000, gradient: "linear-gradient(90deg, #bdc3c7, #ffffff)" },
+            "n3": { name: "🥇 Мастер", price: 150000, gradient: "linear-gradient(90deg, #ffd700, #ff8c00)" },
+            "n4": { name: "🔥 Легенда", price: 300000, gradient: "linear-gradient(90deg, #ff0000, #ff7300)" },
+            "n5": { name: "👑 Король CS", price: 500000, gradient: "linear-gradient(90deg, #8e2de2, #4a00e0)" }
+        };
+
+        const framesDB = {
+            "f1": { name: "💚 Зеленый неон", price: 50000, style: "linear-gradient(135deg, #00ff87, #60efff)" },
+            "f2": { name: "💙 Синий неон", price: 150000, style: "linear-gradient(135deg, #00e5ff, #0055ff)" },
+            "f3": { name: "💜 Фиолетовый неон", price: 300000, style: "linear-gradient(135deg, #ff00cc, #333399)" },
+            "f4": { name: "💖 Розовый неон", price: 450000, style: "linear-gradient(135deg, #ff0080, #ff8c00)" },
+            "f5": { name: "🔥 Огненный", price: 1000000, style: "linear-gradient(135deg, #ff0000, #ffff00)" }
+        };
 
         let balance = parseFloat(localStorage.getItem('balance')) || 0.0;
         let inventory = JSON.parse(localStorage.getItem('inventory')) || [];
@@ -464,6 +552,17 @@
         
         let openedAdventDays = JSON.parse(localStorage.getItem('openedAdventDays')) || [];
         
+        // БОСС
+        const BOSS_MAX_HP = 25000;
+        let bossHp = parseInt(localStorage.getItem('bossHp')) || BOSS_MAX_HP;
+        let bossDate = localStorage.getItem('bossDate') || ""; 
+
+        // КАСТОМИЗАЦИЯ
+        let activeTitle = localStorage.getItem('activeTitle') || "";
+        let activeFrame = localStorage.getItem('activeFrame') || "";
+        let ownedTitles = JSON.parse(localStorage.getItem('ownedTitles')) || [];
+        let ownedFrames = JSON.parse(localStorage.getItem('ownedFrames')) || [];
+
         const user = tg.initDataUnsafe?.user;
         const userName = user ? user.first_name : "Игрок";
         const userId = user ? user.id : "000000";
@@ -473,6 +572,9 @@
         let selectedSkin = "";
         let targetSkin = "";
         let isUpgrading = false;
+        
+        let lastClickTime = 0;
+        const CLICK_COOLDOWN = 100;
 
         let statWithdraw = parseInt(localStorage.getItem('statWithdraw')) || 0;
         let statOpened = parseInt(localStorage.getItem('statOpened')) || 0;
@@ -481,6 +583,133 @@
         if (String(userId) === String(MY_ID)) {
             const nav = document.getElementById('main-bottom-nav');
             nav.innerHTML += `<div class="nav-item" onclick="switchScreen('admin')" id="nav-admin"><div class="nav-icon">🚨</div><span>Админ</span></div>`;
+        }
+
+        function checkBossDay() {
+            const today = new Date().toDateString();
+            if (bossDate !== today) {
+                bossDate = today;
+                bossHp = BOSS_MAX_HP;
+                localStorage.setItem('bossDate', bossDate);
+                localStorage.setItem('bossHp', bossHp);
+            }
+        }
+
+        function attackBoss() {
+            if (balance < 20) {
+                tg.showAlert("❌ Не хватает 20 монет для удара!");
+                return;
+            }
+            if (bossHp <= 0) return;
+
+            balance -= 20;
+            bossHp -= 250;
+            if (bossHp < 0) bossHp = 0;
+
+            if (bossHp === 0) {
+                balance += 4500;
+                tg.showAlert("🎉 Ты нанес последний удар и получил 4500 монет!");
+            }
+
+            updateUI();
+            tg.HapticFeedback.impactOccurred('medium');
+        }
+
+        function renderStore() {
+            const titlesContainer = document.getElementById('titles-store-list');
+            titlesContainer.innerHTML = "";
+            
+            for (const [id, data] of Object.entries(titlesDB)) {
+                const isOwned = ownedTitles.includes(id);
+                const isActive = activeTitle === id;
+                
+                titlesContainer.innerHTML += `
+                    <div class="store-item">
+                        <div>
+                            <div class="store-title" style="background: ${data.gradient}; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">${data.name}</div>
+                            <div class="store-price">${data.price.toLocaleString()} 🪙</div>
+                        </div>
+                        <button class="btn-store-buy" 
+                            ${isOwned ? (isActive ? 'disabled' : '') : ''}
+                            onclick="buyOrEquipTitle('${id}', ${data.price})">
+                            ${isOwned ? (isActive ? 'НАДЕТ' : 'НАДЕТЬ') : 'КУПИТЬ'}
+                        </button>
+                    </div>
+                `;
+            }
+
+            const framesContainer = document.getElementById('frames-store-list');
+            framesContainer.innerHTML = "";
+            
+            for (const [id, data] of Object.entries(framesDB)) {
+                const isOwned = ownedFrames.includes(id);
+                const isActive = activeFrame === id;
+                
+                framesContainer.innerHTML += `
+                    <div class="store-item">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: ${data.style}; padding: 2px;">
+                                <div style="width: 100%; height: 100%; background: #0d0b14; border-radius: 50%;"></div>
+                            </div>
+                            <div>
+                                <div class="store-title">${data.name}</div>
+                                <div class="store-price">${data.price.toLocaleString()} 🪙</div>
+                            </div>
+                        </div>
+                        <button class="btn-store-buy" 
+                            ${isOwned ? (isActive ? 'disabled' : '') : ''}
+                            onclick="buyOrEquipFrame('${id}', ${data.price})">
+                            ${isOwned ? (isActive ? 'НАДЕТА' : 'НАДЕТЬ') : 'КУПИТЬ'}
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function buyOrEquipTitle(id, price) {
+            if (ownedTitles.includes(id)) {
+                activeTitle = id;
+                localStorage.setItem('activeTitle', activeTitle);
+                updateUI();
+                renderStore();
+                tg.showAlert("✅ Титул надет!");
+            } else {
+                if (balance >= price) {
+                    balance -= price;
+                    ownedTitles.push(id);
+                    activeTitle = id;
+                    localStorage.setItem('ownedTitles', JSON.stringify(ownedTitles));
+                    localStorage.setItem('activeTitle', activeTitle);
+                    updateUI();
+                    renderStore();
+                    tg.showAlert("🎉 Титул куплен и надет!");
+                } else {
+                    tg.showAlert("❌ Не хватает монет!");
+                }
+            }
+        }
+
+        function buyOrEquipFrame(id, price) {
+            if (ownedFrames.includes(id)) {
+                activeFrame = id;
+                localStorage.setItem('activeFrame', activeFrame);
+                updateUI();
+                renderStore();
+                tg.showAlert("✅ Рамка надета!");
+            } else {
+                if (balance >= price) {
+                    balance -= price;
+                    ownedFrames.push(id);
+                    activeFrame = id;
+                    localStorage.setItem('ownedFrames', JSON.stringify(ownedFrames));
+                    localStorage.setItem('activeFrame', activeFrame);
+                    updateUI();
+                    renderStore();
+                    tg.showAlert("🎉 Рамка куплена и надета!");
+                } else {
+                    tg.showAlert("❌ Не хватает монет!");
+                }
+            }
         }
 
         function createSnow() {
@@ -515,10 +744,8 @@
             tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Заходи в бота, тут дают бесплатные скины!")}`);
         }
 
-        // --- АДВЕНТ ---
         function renderAdventCalendar() {
             const grid = document.getElementById('advent-grid');
-            
             const today = new Date();
             const currentMonth = today.getMonth(); 
             const currentDay = today.getDate(); 
@@ -596,6 +823,45 @@
             document.getElementById('buy-click-btn').innerText = `${buyClickCost} 🪙`;
             document.getElementById('buy-super-btn').innerText = `${buySuperCost} 🪙`;
             
+            document.getElementById('boss-hp').innerText = bossHp.toLocaleString();
+            const hpPercent = (bossHp / BOSS_MAX_HP) * 100;
+            document.getElementById('boss-hp-bar').style.width = `${hpPercent}%`;
+            
+            if (bossHp <= 0) {
+                document.getElementById('btn-attack-boss').innerText = "БОСС ПОВЕРЖЕН!";
+                document.getElementById('btn-attack-boss').disabled = true;
+            }
+
+            const titleDisplay = document.getElementById('prof-title-display');
+            if (activeTitle && titlesDB[activeTitle]) {
+                titleDisplay.style.display = "inline-block";
+                titleDisplay.innerText = titlesDB[activeTitle].name;
+                titleDisplay.style.background = titlesDB[activeTitle].gradient;
+                titleDisplay.style.webkitBackgroundClip = "text";
+                titleDisplay.style.webkitTextFillColor = "transparent";
+            } else {
+                titleDisplay.style.display = "none";
+            }
+
+            const headerFrame = document.getElementById('header-avatar-frame');
+            const avatarWrapper = document.getElementById('avatar-frame-wrapper');
+            
+            if (activeFrame && framesDB[activeFrame]) {
+                const frameStyle = framesDB[activeFrame].style;
+                headerFrame.style.background = frameStyle;
+                headerFrame.style.boxShadow = "0 0 10px rgba(0, 229, 255, 0.5)";
+                
+                avatarWrapper.style.background = frameStyle;
+                avatarWrapper.style.boxShadow = "0 0 15px rgba(0, 229, 255, 0.5)";
+            } else {
+                headerFrame.style.background = "transparent";
+                headerFrame.style.boxShadow = "none";
+                
+                avatarWrapper.style.background = "transparent";
+                avatarWrapper.style.boxShadow = "none";
+                avatarWrapper.style.padding = "3px";
+            }
+
             if (userPhoto) {
                 document.getElementById('header-avatar').innerHTML = `<img src="${userPhoto}" alt="avatar">`;
                 document.getElementById('prof-avatar').innerHTML = `<img src="${userPhoto}" alt="avatar">`;
@@ -615,6 +881,7 @@
             localStorage.setItem('statOpened', statOpened);
             localStorage.setItem('statUpgrades', statUpgrades);
             localStorage.setItem('openedAdventDays', JSON.stringify(openedAdventDays));
+            localStorage.setItem('bossHp', bossHp);
             
             const savedSteam = localStorage.getItem('steam_url');
             if(savedSteam) document.getElementById('steamInput').value = savedSteam;
@@ -626,11 +893,25 @@
         function switchScreen(screenName) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            document.getElementById(`screen-${screenName}`).classList.add('active');
+            
+            const targetScreen = document.getElementById(`screen-${screenName}`);
+            targetScreen.classList.add('active');
+            
             const navBtn = document.getElementById(`nav-${screenName}`);
             if(navBtn) navBtn.classList.add('active');
+            
             if(screenName === 'upgrade') updateUpgradeSelect();
             if(screenName === 'main') initRefLink();
+            if(screenName === 'store') renderStore();
+            
+            if(screenName === 'profile') {
+                const cards = targetScreen.querySelectorAll('.profile-anim');
+                cards.forEach(card => {
+                    card.style.animation = 'none';
+                    card.offsetHeight;
+                    card.style.animation = null; 
+                });
+            }
         }
 
         function adminModBalance(mode) {
@@ -705,7 +986,13 @@
             } else { tg.showAlert("❌ Неверная ссылка."); }
         }
 
-        function doClick() { 
+        function doClick() {
+            const now = Date.now();
+            if (now - lastClickTime < CLICK_COOLDOWN) {
+                return; 
+            }
+            lastClickTime = now;
+            
             balance += clickPower; 
             updateUI(); 
             tg.HapticFeedback.impactOccurred('light'); 
@@ -941,6 +1228,7 @@
             tg.showAlert("Перенаправляем в бота для оплаты...");
         }
 
+        checkBossDay();
         renderCases();
         updateUI();
         setMult(2);
