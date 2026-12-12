@@ -19,135 +19,156 @@
         .snowflake { position: absolute; top: -10px; color: #e0f7fa; font-size: 1.2em; opacity: 0.8; animation: fall linear forwards; }
         @keyframes fall { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(105vh) rotate(360deg); } }
 
-        .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: rgba(10, 25, 40, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0, 229, 255, 0.1); position: sticky; top: 0; z-index: 100; }
-        .logo { font-size: 20px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 1px; font-style: italic;}
-        .logo span { color: #00e5ff; text-shadow: 0 0 10px rgba(0, 229, 255, 0.5); }
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: rgba(10, 25, 40, 0.7); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(0, 229, 255, 0.2); position: sticky; top: 0; z-index: 100; }
+        
+        /* ГРАДИЕНТНЫЙ ЛОГОТИП */
+        .logo { font-size: 20px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; font-style: italic; background: linear-gradient(90deg, #ffffff, #00e5ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
         .header-right { display: flex; gap: 8px; align-items: center; }
         
-        .balance-pill { background: linear-gradient(135deg, #ffd700, #ff8c00); color: #000; padding: 8px 14px; border-radius: 12px; font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3); border: 1px solid #ffe55c; }
+        /* СВЕЧЕНИЕ БАЛАНСА */
+        .balance-pill { background: linear-gradient(135deg, #ffd700, #ff8c00); color: #000; padding: 8px 14px; border-radius: 12px; font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 6px; box-shadow: 0 0 15px rgba(255, 215, 0, 0.4); border: 1px solid #ffe55c; }
         .balance-pill::before { content: '🪙'; font-size: 16px; }
-        .profile-icon { width: 32px; height: 32px; border-radius: 10px; overflow: hidden; display: flex; justify-content: center; align-items: center; font-weight: 800; cursor: pointer; background: #00e5ff; color: black; border: 2px solid #fff; }
+        .profile-icon { width: 32px; height: 32px; border-radius: 10px; overflow: hidden; display: flex; justify-content: center; align-items: center; font-weight: 800; cursor: pointer; background: #00e5ff; color: black; border: 2px solid #fff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.5); }
         .profile-icon img { width: 100%; height: 100%; object-fit: cover; }
 
         .screen { display: none; padding: 15px; position: relative; z-index: 10; }
         .screen.active { display: block; animation: fadeIn 0.3s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        .tabs { display: flex; background: rgba(10, 25, 40, 0.8); border-radius: 10px; padding: 4px; margin-bottom: 20px; border: 1px solid rgba(0, 229, 255, 0.2); width: 100%; overflow: hidden; }
-        .tab { flex: 1; text-align: center; padding: 8px 2px; font-weight: 600; font-size: 11px; color: #8b949e; border-radius: 8px; cursor: pointer; transition: 0.2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .tab.active { background: #00e5ff; color: #000; box-shadow: 0 0 10px rgba(0, 229, 255, 0.3); }
+        /* СТЕКЛЯННЫЕ ВКЛАДКИ */
+        .tabs { display: flex; background: rgba(10, 25, 40, 0.4); backdrop-filter: blur(10px); border-radius: 12px; padding: 4px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.05); width: 100%; overflow: hidden; }
+        .tab { flex: 1; text-align: center; padding: 8px 2px; font-weight: 600; font-size: 11px; color: #8b949e; border-radius: 8px; cursor: pointer; transition: all 0.3s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .tab.active { background: #00e5ff; color: #000; box-shadow: 0 0 15px rgba(0, 229, 255, 0.4); }
 
-        .section-title { font-size: 18px; font-weight: 800; margin-bottom: 15px; color: #00e5ff; text-shadow: 0 0 10px rgba(0, 229, 255, 0.3); }
+        /* ГРАДИЕНТНЫЕ ЗАГОЛОВКИ */
+        .section-title { font-size: 18px; font-weight: 800; margin-bottom: 15px; background: linear-gradient(90deg, #ffffff, #00e5ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
         
-        /* ЗАДАНИЯ */
+        /* СТЕКЛЯННЫЕ КАРТОЧКИ ЗАДАНИЙ */
         .task-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px;}
-        .task-card { background: #0a1928; border-radius: 16px; padding: 15px; display: flex; align-items: center; gap: 15px; border: 1px solid rgba(0, 229, 255, 0.1); }
+        .task-card { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 15px; display: flex; align-items: center; gap: 15px; border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.3s; }
+        .task-card:active { border-color: #00e5ff; box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); }
         .task-icon { width: 50px; height: 50px; background: #0f2b3f; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 24px; border: 1px solid rgba(0, 229, 255, 0.2); flex-shrink: 0;}
         .task-info { flex-grow: 1; }
         .task-name { font-weight: 700; font-size: 14px; }
         .task-reward { color: #00e5ff; font-size: 13px; font-weight: 700; margin-top: 4px; }
-        .btn-task { background: #00e5ff; color: black; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; text-decoration: none; display: inline-block; box-shadow: 0 0 10px rgba(0, 229, 255, 0.2); flex-shrink: 0;}
+        .btn-task { background: #00e5ff; color: black; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; text-decoration: none; display: inline-block; box-shadow: 0 0 10px rgba(0, 229, 255, 0.2); transition: 0.2s; flex-shrink: 0;}
+        .btn-task:active { box-shadow: 0 0 20px rgba(0, 229, 255, 0.8); transform: scale(0.95); }
 
-        /* ПРОФИЛЬ */
-        .profile-card { background: #0a1928; border-radius: 20px; padding: 25px; text-align: center; border: 1px solid rgba(0, 229, 255, 0.2); margin-bottom: 20px; }
-        .profile-avatar { width: 80px; height: 80px; border-radius: 50%; overflow: hidden; margin: 0 auto 15px; background: #00e5ff; color: black; display: flex; justify-content: center; align-items: center; font-size: 32px; font-weight: 800; border: 3px solid #fff; }
+        /* СТЕКЛЯННЫЙ ПРОФИЛЬ */
+        .profile-card { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 20px; padding: 25px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 20px; }
+        .profile-avatar { width: 80px; height: 80px; border-radius: 50%; overflow: hidden; margin: 0 auto 15px; background: #00e5ff; color: black; display: flex; justify-content: center; align-items: center; font-size: 32px; font-weight: 800; border: 3px solid #fff; box-shadow: 0 0 15px rgba(0, 229, 255, 0.4); }
         .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .profile-input-group { margin-top: 20px; text-align: left; }
         .profile-input-group label { font-size: 12px; color: #00e5ff; margin-bottom: 5px; display: block; }
-        .profile-input { width: 100%; background: #0f2b3f; border: 1px solid #1a4a6b; padding: 12px; border-radius: 10px; color: white; outline: none; margin-bottom: 10px; }
-        .btn-save { background: #00e5ff; color: #000; border: none; padding: 12px; border-radius: 10px; font-weight: 800; width: 100%; }
+        .profile-input { width: 100%; background: rgba(15, 43, 63, 0.8); border: 1px solid #1a4a6b; padding: 12px; border-radius: 10px; color: white; outline: none; margin-bottom: 10px; transition: 0.3s; }
+        .profile-input:focus { border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.3); }
+        .btn-save { background: #00e5ff; color: #000; border: none; padding: 12px; border-radius: 10px; font-weight: 800; width: 100%; transition: 0.2s; box-shadow: 0 0 10px rgba(0, 229, 255, 0.2); }
+        .btn-save:active { box-shadow: 0 0 20px rgba(0, 229, 255, 0.8); transform: scale(0.98); }
 
         /* КЛИКЕР */
         .clicker-area { text-align: center; padding-top: 20px; }
-        .click-btn { font-size: 150px; background: none; border: none; transition: 0.05s; filter: drop-shadow(0 0 30px rgba(0, 229, 255, 0.6)); margin-bottom: 20px; cursor: pointer; user-select: none; }
-        .click-btn:active { transform: scale(0.95); }
+        .click-btn { font-size: 150px; background: none; border: none; transition: 0.1s; filter: drop-shadow(0 0 30px rgba(0, 229, 255, 0.8)); margin-bottom: 20px; cursor: pointer; user-select: none; animation: float 3s ease-in-out infinite; }
+        .click-btn:active { transform: scale(0.9); filter: drop-shadow(0 0 50px rgba(0, 229, 255, 1)); }
+        
+        /* АНИМАЦИЯ ЛЕВИТАЦИИ */
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+
         .click-info { color: #8b949e; font-size: 14px; margin-bottom: 20px; }
-        .upgrade-card { background: #0a1928; border-radius: 16px; padding: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(0, 229, 255, 0.1); }
+        
+        /* СТЕКЛЯННЫЕ УЛУЧШЕНИЯ */
+        .upgrade-card { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255, 255, 255, 0.08); }
         .upgrade-title { font-weight: 700; font-size: 14px; }
         .upgrade-desc { color: #8b949e; font-size: 12px; margin-top: 4px; }
-        .btn-buy { background: #0f2b3f; color: white; border: 1px solid #1a4a6b; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
-        .btn-buy:active { background: #00e5ff; color: black; border-color: #00e5ff; }
+        .btn-buy { background: rgba(15, 43, 63, 0.8); color: white; border: 1px solid #1a4a6b; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; transition: 0.2s; }
+        .btn-buy:active { background: #00e5ff; color: black; border-color: #00e5ff; box-shadow: 0 0 15px rgba(0, 229, 255, 0.5); }
 
-        /* КЕЙСЫ */
+        /* КЕЙСЫ (СТЕКЛО + ЛЕВИТАЦИЯ) */
         .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .case-item { background: #0a1928; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; align-items: center; border: 1px solid rgba(0, 229, 255, 0.1); cursor: pointer; transition: 0.2s;}
-        .case-item:active { transform: scale(0.95); }
+        .case-item { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; align-items: center; border: 1px solid rgba(255, 255, 255, 0.08); cursor: pointer; transition: 0.2s;}
+        .case-item:active { transform: scale(0.95); border-color: #00e5ff; box-shadow: 0 0 20px rgba(0, 229, 255, 0.3); }
         .case-image-wrapper { width: 100%; height: 100px; display: flex; justify-content: center; align-items: center; margin-bottom: 10px; }
-        .case-image { width: 90px; height: 90px; background-size: contain; background-repeat: no-repeat; background-position: center; filter: drop-shadow(0 8px 12px rgba(0,0,0,0.6)); }
+        
+        .case-image { width: 90px; height: 90px; background-size: contain; background-repeat: no-repeat; background-position: center; filter: drop-shadow(0 10px 15px rgba(0, 229, 255, 0.4)); animation: float 4s ease-in-out infinite; }
+        
         .case-name { font-weight: 700; font-size: 13px; margin-bottom: 10px; text-align: center; color: #e2e8f0; }
-        .case-btn { background: #0f2b3f; color: white; border: 1px solid rgba(0, 229, 255, 0.3); width: 100%; padding: 10px; border-radius: 8px; font-weight: 800; font-size: 13px; pointer-events: none; }
+        .case-btn { background: rgba(15, 43, 63, 0.8); color: white; border: 1px solid rgba(0, 229, 255, 0.3); width: 100%; padding: 10px; border-radius: 8px; font-weight: 800; font-size: 13px; pointer-events: none; }
 
         /* АПГРЕЙДЕР */
-        .upgrader-box { background: #0a1928; border-radius: 16px; padding: 20px; border: 1px solid rgba(0, 229, 255, 0.1); text-align: center; margin-bottom: 20px; position: relative; overflow: hidden;}
+        .upgrader-box { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 20px; border: 1px solid rgba(255, 255, 255, 0.08); text-align: center; margin-bottom: 20px; position: relative; overflow: hidden;}
         .upgrader-visual { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px; }
-        .skin-slot { flex: 1; height: 100px; background: #0f2b3f; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 10px; text-align: center; padding: 5px; border: 2px dashed #1a4a6b; position: relative; overflow: hidden; }
-        .skin-slot img { width: 60px; height: 60px; object-fit: contain; }
+        .skin-slot { flex: 1; height: 100px; background: rgba(15, 43, 63, 0.8); border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 10px; text-align: center; padding: 5px; border: 2px dashed #1a4a6b; position: relative; overflow: hidden; transition: 0.3s;}
+        .skin-slot:hover { border-color: #00e5ff; }
+        .skin-slot img { width: 60px; height: 60px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.4)); }
         .skin-slot .name { font-weight: 700; font-size: 9px; margin-top: 5px; line-height: 1.1; }
-        .multiplier-circle { width: 60px; height: 60px; border-radius: 50%; border: 4px solid #1a4a6b; display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 16px; color: #00e5ff; flex-shrink: 0; }
+        .multiplier-circle { width: 60px; height: 60px; border-radius: 50%; border: 4px solid #1a4a6b; display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 16px; color: #00e5ff; flex-shrink: 0; box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); }
         .mult-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 15px; }
-        .btn-mult { background: #0f2b3f; color: #8b949e; border: 1px solid #1a4a6b; padding: 10px 0; border-radius: 8px; font-weight: 700; font-size: 13px; transition: 0.2s; cursor: pointer; }
-        .btn-mult.active { background: #00e5ff; color: black; border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.4); }
-        .btn-upgrade { background: linear-gradient(90deg, #008ebf, #00e5ff); color: black; border: none; width: 100%; padding: 15px; border-radius: 10px; font-weight: 800; font-size: 16px; margin-top: 10px; box-shadow: 0 4px 15px rgba(0, 229, 255, 0.3); cursor: pointer;}
-        .btn-upgrade:disabled { background: #0f2b3f; color: #718096; box-shadow: none; cursor: default; }
+        .btn-mult { background: rgba(15, 43, 63, 0.8); color: #8b949e; border: 1px solid #1a4a6b; padding: 10px 0; border-radius: 8px; font-weight: 700; font-size: 13px; transition: 0.2s; cursor: pointer; }
+        .btn-mult.active { background: #00e5ff; color: black; border-color: #00e5ff; box-shadow: 0 0 15px rgba(0, 229, 255, 0.5); }
+        .btn-upgrade { background: linear-gradient(90deg, #008ebf, #00e5ff); color: black; border: none; width: 100%; padding: 15px; border-radius: 10px; font-weight: 800; font-size: 16px; margin-top: 10px; box-shadow: 0 0 15px rgba(0, 229, 255, 0.4); cursor: pointer; transition: 0.2s;}
+        .btn-upgrade:active { transform: scale(0.98); box-shadow: 0 0 30px rgba(0, 229, 255, 0.8); }
+        .btn-upgrade:disabled { background: rgba(15, 43, 63, 0.8); color: #718096; box-shadow: none; cursor: default; }
         
         /* Анимация прокрутки */
-        .roulette-container { width: 100%; height: 80px; background: #050b14; border-radius: 10px; border: 2px solid #1a4a6b; overflow: hidden; position: relative; margin-bottom: 15px; display: flex; align-items: center; }
+        .roulette-container { width: 100%; height: 80px; background: rgba(5, 11, 20, 0.8); border-radius: 10px; border: 2px solid #1a4a6b; overflow: hidden; position: relative; margin-bottom: 15px; display: flex; align-items: center; }
         .roulette-line { display: flex; transition: transform 3s cubic-bezier(0.1, 0.8, 0.1, 1); will-change: transform; }
         .roulette-item { min-width: 80px; height: 80px; display: flex; flex-direction: column; justify-content: center; align-items: center; border-right: 1px solid #0f2b3f; }
         .roulette-item img { width: 50px; height: 50px; object-fit: contain; }
         .roulette-item .name { font-size: 8px; color: #8b949e; text-align: center; margin-top: 3px; }
-        .center-marker { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 4px; height: 100%; background: #ff2a55; z-index: 10; box-shadow: 0 0 10px #ff2a55; }
+        .center-marker { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 4px; height: 100%; background: #ff2a55; z-index: 10; box-shadow: 0 0 15px #ff2a55; }
 
         /* ИНВЕНТАРЬ */
-        .inv-stat-box { background: #0a1928; border-radius: 12px; padding: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; text-align: center; border: 1px solid rgba(0, 229, 255, 0.1); }
+        .inv-stat-box { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 12px; padding: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; text-align: center; border: 1px solid rgba(255, 255, 255, 0.08); }
         .stat-item { flex: 1; }
-        .stat-val { font-size: 20px; font-weight: 800; color: #00e5ff; }
+        .stat-val { font-size: 20px; font-weight: 800; color: #00e5ff; text-shadow: 0 0 10px rgba(0, 229, 255, 0.4); }
         .stat-desc { font-size: 12px; color: #8b949e; margin-top: 5px; }
         
-        .inv-card { background: #0a1928; border-radius: 12px; padding: 15px; margin-bottom: 10px; display: flex; align-items: center; gap: 15px; border-left: 4px solid #00e5ff; border-top: 1px solid rgba(0,229,255,0.1); border-right: 1px solid rgba(0,229,255,0.1); border-bottom: 1px solid rgba(0,229,255,0.1); }
-        .inv-img { width: 50px; height: 50px; background-size: contain; background-repeat: no-repeat; background-position: center; flex-shrink: 0;}
+        .inv-card { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 12px; padding: 15px; margin-bottom: 10px; display: flex; align-items: center; gap: 15px; border-left: 4px solid #00e5ff; border-top: 1px solid rgba(255,255,255,0.05); border-right: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); transition: 0.3s; }
+        .inv-card:hover { background: rgba(10, 25, 40, 0.8); box-shadow: 0 0 15px rgba(0, 229, 255, 0.1); }
+        .inv-img { width: 50px; height: 50px; background-size: contain; background-repeat: no-repeat; background-position: center; flex-shrink: 0; filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.3)); }
         .inv-info { flex-grow: 1; }
         .inv-name { font-weight: 700; font-size: 13px; }
         .inv-price { color: #00e5ff; font-size: 12px; font-weight: 600; }
         
         /* КНОПКИ В ИНВЕНТАРЕ */
         .inv-actions { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
-        .btn-action-inv { border: none; padding: 6px 10px; border-radius: 6px; font-weight: 700; font-size: 10px; cursor: pointer; color: white; text-align: center;}
+        .btn-action-inv { border: none; padding: 6px 10px; border-radius: 6px; font-weight: 700; font-size: 10px; cursor: pointer; color: white; text-align: center; transition: 0.2s;}
         .btn-sell { background: #2ea64b; }
-        .btn-sell:active { background: #1e7533; }
-        .btn-withdraw { background: #0f2b3f; color: #00e5ff; border: 1px solid #00e5ff; }
-        .btn-withdraw:active { background: #00e5ff; color: black; }
+        .btn-sell:active { background: #1e7533; box-shadow: 0 0 10px rgba(46, 166, 75, 0.5); }
+        .btn-withdraw { background: rgba(15, 43, 63, 0.8); color: #00e5ff; border: 1px solid #00e5ff; }
+        .btn-withdraw:active { background: #00e5ff; color: black; box-shadow: 0 0 10px rgba(0, 229, 255, 0.5); }
 
-        /* АДВЕНТ */
+        /* АДВЕНТ (СТЕКЛЯННЫЙ) */
         .advent-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
-        .advent-cell { background: #0a1928; border-radius: 12px; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 2px solid #1a4a6b; position: relative; overflow: hidden; transition: 0.3s; }
-        .advent-cell.locked { background: #050b14; border-color: #0f2b3f; }
+        .advent-cell { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(5px); border-radius: 12px; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 2px solid rgba(255, 255, 255, 0.05); position: relative; overflow: hidden; transition: 0.3s; }
+        .advent-cell.locked { background: rgba(5, 11, 20, 0.8); border-color: rgba(15, 43, 63, 0.8); }
         .advent-cell.locked::after { content: '🔒'; font-size: 20px; opacity: 0.5; }
-        .advent-cell.opened { background: linear-gradient(145deg, #0a3044, #050b14); border-color: #00e5ff; box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); }
-        .advent-cell.active { background: linear-gradient(145deg, #0f2b3f, #0a1928); border-color: #ffd700; box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); animation: pulse 2s infinite; cursor: pointer; }
-        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        .advent-cell.opened { background: rgba(10, 48, 68, 0.8); border-color: #00e5ff; box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); }
+        .advent-cell.active { background: rgba(15, 43, 63, 0.8); border-color: #ffd700; box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); animation: pulse 2s infinite; cursor: pointer; }
+        @keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 10px rgba(255, 215, 0, 0.4); } 50% { transform: scale(1.05); box-shadow: 0 0 25px rgba(255, 215, 0, 0.6); } 100% { transform: scale(1); box-shadow: 0 0 10px rgba(255, 215, 0, 0.4); } }
         .advent-day { font-size: 12px; color: #8b949e; font-weight: 600; position: absolute; top: 5px; left: 8px; }
-        .advent-reward { font-size: 14px; font-weight: 800; color: #ffd700; margin-top: 15px; }
+        .advent-reward { font-size: 14px; font-weight: 800; color: #ffd700; margin-top: 15px; text-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
         .advent-reward-icon { font-size: 24px; margin-bottom: 5px; }
 
         /* ПРИГЛАСИТЬ ДРУГА */
-        .ref-box { background: #0a1928; border-radius: 16px; padding: 25px; border: 1px solid rgba(0, 229, 255, 0.2); text-align: center; }
-        .ref-icon { font-size: 60px; margin-bottom: 15px; }
-        .ref-title { font-size: 20px; font-weight: 800; color: #00e5ff; margin-bottom: 10px; }
+        .ref-box { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 25px; border: 1px solid rgba(255, 255, 255, 0.08); text-align: center; }
+        .ref-icon { font-size: 60px; margin-bottom: 15px; filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.5)); }
+        .ref-title { font-size: 20px; font-weight: 800; background: linear-gradient(90deg, #ffffff, #00e5ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
         .ref-desc { font-size: 14px; color: #8b949e; margin-bottom: 20px; line-height: 1.4; }
-        .ref-link-box { display: flex; gap: 10px; background: #0f2b3f; border: 1px solid #1a4a6b; border-radius: 10px; padding: 5px; margin-bottom: 20px; }
+        .ref-link-box { display: flex; gap: 10px; background: rgba(15, 43, 63, 0.8); border: 1px solid #1a4a6b; border-radius: 10px; padding: 5px; margin-bottom: 20px; }
         .ref-link-input { flex-grow: 1; background: transparent; border: none; color: #fff; padding: 10px; outline: none; font-size: 12px; }
-        .btn-copy { background: #00e5ff; color: black; border: none; padding: 10px 15px; border-radius: 8px; font-weight: 800; cursor: pointer; }
+        .btn-copy { background: #00e5ff; color: black; border: none; padding: 10px 15px; border-radius: 8px; font-weight: 800; cursor: pointer; transition: 0.2s; }
+        .btn-copy:active { box-shadow: 0 0 15px rgba(0, 229, 255, 0.6); transform: scale(0.95); }
 
-        /* НИЖНЕЕ МЕНЮ */
-        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(10, 25, 40, 0.95); backdrop-filter: blur(10px); display: flex; justify-content: space-around; padding: 12px 0 20px; border-top: 1px solid rgba(0, 229, 255, 0.2); z-index: 100; }
+        /* НИЖНЕЕ МЕНЮ (СТЕКЛО + СВЕЧЕНИЕ) */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(10, 25, 40, 0.85); backdrop-filter: blur(15px); display: flex; justify-content: space-around; padding: 12px 0 20px; border-top: 1px solid rgba(0, 229, 255, 0.2); z-index: 100; }
         .nav-item { display: flex; flex-direction: column; align-items: center; color: #4a6b80; font-size: 10px; gap: 6px; font-weight: 600; cursor: pointer; transition: 0.2s;}
-        .nav-item.active { color: #00e5ff; transform: translateY(-2px); text-shadow: 0 0 10px rgba(0, 229, 255, 0.5); }
-        .nav-icon { font-size: 22px; }
+        .nav-item.active { color: #00e5ff; transform: translateY(-2px); text-shadow: 0 0 15px rgba(0, 229, 255, 0.8); }
+        .nav-icon { font-size: 22px; filter: drop-shadow(0 0 5px rgba(0,0,0,0.5)); }
 
         /* АДМИНКА */
-        .admin-card { background: #0a1928; padding: 15px; border-radius: 16px; margin-bottom: 15px; border: 1px solid rgba(255, 42, 85, 0.3); }
-        .admin-label { font-size: 12px; color: #ff2a55; font-weight: bold; margin-bottom: 5px; display: block;}
+        .admin-card { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); padding: 15px; border-radius: 16px; margin-bottom: 15px; border: 1px solid rgba(255, 42, 85, 0.3); }
+        .admin-label { font-size: 12px; color: #ff2a55; font-weight: bold; margin-bottom: 5px; display: block; text-shadow: 0 0 5px rgba(255, 42, 85, 0.3);}
     </style>
 </head>
 <body>
@@ -200,14 +221,14 @@
                     <div class="task-icon" style="background: #0f2b3f; width: 60px; height: 60px; font-size: 24px; margin-bottom: 10px;">🎁</div>
                     <div class="upgrade-title" style="font-size: 16px; margin-bottom: 5px;">Ежедневный Бонус</div>
                     <div class="upgrade-desc" style="margin-bottom: 15px;">Заходи каждый день и получай 100 🪙</div>
-                    <button class="btn-buy" id="daily-btn" onclick="claimDaily()" style="width: 100%; padding: 12px; background: #00e5ff; color: black; border:none;">ЗАБРАТЬ БОНУС</button>
+                    <button class="btn-buy" id="daily-btn" onclick="claimDaily()" style="width: 100%; padding: 12px; background: #00e5ff; color: black; border:none; box-shadow: 0 0 15px rgba(0,229,255,0.4);">ЗАБРАТЬ БОНУС</button>
                 </div>
             </div>
         </div>
 
         <!-- АДВЕНТ -->
         <div id="main-advent" style="display: none;">
-            <div class="section-title" style="color: #00e5ff; text-align: center; margin-bottom: 5px;">🎄 Адвент-Календарь</div>
+            <div class="section-title" style="text-align: center; display: block; margin-bottom: 5px;">🎄 Адвент-Календарь</div>
             <div style="text-align: center; color: #8b949e; font-size: 12px; margin-bottom: 20px;">Открывай по одной ячейке каждый день!</div>
             <div class="advent-grid" id="advent-grid"></div>
         </div>
@@ -224,7 +245,7 @@
                     <button class="btn-copy" onclick="copyRefLink()">КОПИРОВАТЬ</button>
                 </div>
                 
-                <button class="btn-save" style="background: #00e5ff; color: black;" onclick="shareRefLink()">ПОДЕЛИТЬСЯ ССЫЛКОЙ</button>
+                <button class="btn-save" style="background: #00e5ff; color: black; box-shadow: 0 0 15px rgba(0,229,255,0.4);" onclick="shareRefLink()">ПОДЕЛИТЬСЯ ССЫЛКОЙ</button>
             </div>
         </div>
     </div>
@@ -237,7 +258,7 @@
             <div style="color:#8b949e; font-size:14px;" id="prof-id">ID: ...</div>
         </div>
         
-        <div style="background: #0a1928; padding: 20px; border-radius: 16px; border: 1px solid rgba(0, 229, 255, 0.1);">
+        <div style="background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); padding: 20px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.08);">
             <div class="profile-input-group">
                 <label>🎁 Промокод</label>
                 <div style="display:flex; gap:10px;">
@@ -252,7 +273,7 @@
             </div>
             <div class="profile-input-group" style="margin-bottom: 0;">
                 <label>💎 Пополнить баланс</label>
-                <button class="btn-save" style="background: linear-gradient(90deg, #ffb703, #ff8c00); color: black;" onclick="openDonate()">КУПИТЬ МОНЕТЫ</button>
+                <button class="btn-save" style="background: linear-gradient(90deg, #ffb703, #ff8c00); color: black; box-shadow: 0 0 15px rgba(255,183,3,0.4);" onclick="openDonate()">КУПИТЬ МОНЕТЫ</button>
             </div>
         </div>
     </div>
@@ -260,11 +281,11 @@
     <!-- КЛИКЕР -->
     <div id="screen-clicker" class="screen">
         <div class="clicker-area">
-            <h2 style="margin-bottom: 5px;">Кликер</h2>
+            <h2 style="margin-bottom: 5px; font-weight:800; background: linear-gradient(90deg, #ffffff, #00e5ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Кликер</h2>
             <div class="click-info">1 тап = <span id="click-power">0.05</span> монеты</div>
             <button class="click-btn" onclick="doClick()">❄️</button>
         </div>
-        <div class="section-title" style="margin-top: 30px;">УЛУЧШЕНИЯ</div>
+        <div class="section-title" style="margin-top: 30px; display: block;">УЛУЧШЕНИЯ</div>
         <div class="upgrade-card">
             <div>
                 <div class="upgrade-title">📈 Улучшение клика</div>
@@ -283,13 +304,13 @@
 
     <!-- КЕЙСЫ -->
     <div id="screen-cases" class="screen">
-        <div class="section-title">КЕЙСЫ</div>
+        <div class="section-title" style="display: block;">КЕЙСЫ</div>
         <div class="case-grid" id="case-grid-container"></div>
     </div>
 
     <!-- АПГРЕЙДЕР -->
     <div id="screen-upgrade" class="screen">
-        <div class="section-title">АПГРЕЙДЕР</div>
+        <div class="section-title" style="display: block;">АПГРЕЙДЕР</div>
         <div class="upgrader-box">
             <div class="roulette-container" id="upgrade-roulette-container" style="display: none;">
                 <div class="center-marker"></div>
@@ -310,12 +331,12 @@
             </div>
 
             <label style="font-size: 12px; color: #00e5ff; text-align:left; display:block; margin-bottom: 5px;">Твой скин:</label>
-            <select id="skin-select" class="profile-input" onchange="selectSkin()" style="width: 100%; padding: 12px; background: #0f2b3f; color: white; border: 1px solid #1a4a6b; border-radius: 10px; margin-bottom: 15px;">
+            <select id="skin-select" class="profile-input" onchange="selectSkin()" style="width: 100%; padding: 12px; background: rgba(15, 43, 63, 0.8); color: white; border: 1px solid #1a4a6b; border-radius: 10px; margin-bottom: 15px;">
                 <option value="">-- Выбери свой скин из инвентаря --</option>
             </select>
 
             <label style="font-size: 12px; color: #00e5ff; text-align:left; display:block; margin-bottom: 5px;">Цель (что хотим выбить):</label>
-            <select id="target-select" class="profile-input" onchange="selectTarget()" style="width: 100%; padding: 12px; background: #0f2b3f; color: white; border: 1px solid #1a4a6b; border-radius: 10px; margin-bottom: 15px;">
+            <select id="target-select" class="profile-input" onchange="selectTarget()" style="width: 100%; padding: 12px; background: rgba(15, 43, 63, 0.8); color: white; border: 1px solid #1a4a6b; border-radius: 10px; margin-bottom: 15px;">
                 <option value="">-- Выбери цель --</option>
             </select>
             
@@ -330,39 +351,13 @@
             <div class="stat-item"><div class="stat-val" id="stat-opened">0</div><div class="stat-desc">Открыто кейсов</div></div>
             <div class="stat-item"><div class="stat-val" id="stat-upgrades">0</div><div class="stat-desc">Апгрейдов</div></div>
         </div>
-        <div class="section-title" style="font-size:16px;">МОЙ ИНВЕНТАРЬ</div>
+        <div class="section-title" style="font-size:16px; display: block;">МОЙ ИНВЕНТАРЬ</div>
         <div id="inventory-list"></div>
-    </div>
-
-    <!-- БОСС -->
-    <div id="screen-boss" class="screen">
-        <div class="section-title" style="color: #00e5ff; text-align: center;">☃️ Новогодний Босс</div>
-        
-        <div style="background: #0a1928; border-radius: 16px; padding: 20px; border: 1px solid rgba(0, 229, 255, 0.2); text-align: center; margin-bottom: 20px;">
-            <div style="font-size: 80px; margin-bottom: 10px;">☃️</div>
-            <div style="font-weight: 800; font-size: 18px; margin-bottom: 5px;">Снеговик-Босс</div>
-            
-            <!-- Полоска здоровья -->
-            <div style="width: 100%; height: 20px; background: #0f2b3f; border-radius: 10px; overflow: hidden; margin-bottom: 10px; border: 1px solid #1a4a6b;">
-                <div id="boss-hp-bar" style="width: 100%; height: 100%; background: linear-gradient(90deg, #ff2a55, #ff8c00); transition: width 0.3s;"></div>
-            </div>
-            <div style="font-size: 14px; font-weight: 700; margin-bottom: 20px;">
-                <span id="boss-hp">75 000</span> / 75 000 HP
-            </div>
-
-            <div style="background: #0f2b3f; padding: 15px; border-radius: 10px; margin-bottom: 15px;">
-                <div style="font-size: 13px; color: #8b949e; margin-bottom: 5px;">Цена 1 удара: <b>50 🪙</b></div>
-                <div style="font-size: 13px; color: #8b949e;">Урон за удар: <b>200 HP</b></div>
-                <div style="font-size: 13px; color: #ffd700; font-weight: 800; margin-top: 10px;">Награда за убийство: 5 000 🪙</div>
-            </div>
-
-            <button class="btn-save" id="btn-attack-boss" style="background: #ff2a55; color: white; font-size: 16px; padding: 15px;" onclick="attackBoss()">УДАРИТЬ (50 🪙)</button>
-        </div>
     </div>
 
     <!-- АДМИНКА -->
     <div id="screen-admin" class="screen">
-        <div class="section-title" style="color: #ff2a55;">🚨 АДМИН-ПАНЕЛЬ</div>
+        <div class="section-title" style="color: #ff2a55; text-shadow: 0 0 10px rgba(255, 42, 85, 0.4); display: block;">🚨 АДМИН-ПАНЕЛЬ</div>
         
         <div class="admin-card">
             <label class="admin-label">Выдать / Забрать баланс</label>
@@ -392,7 +387,7 @@
         </div>
 
         <div class="admin-card">
-            <button class="btn-save" style="background: #ff2a55; color: white;" onclick="adminResetAll()">ОБНУЛИТЬ ВСЕ БАЛАНСЫ (СБРОС)</button>
+            <button class="btn-save" style="background: #ff2a55; color: white; box-shadow: 0 0 15px rgba(255, 42, 85, 0.4);" onclick="adminResetAll()">ОБНУЛИТЬ ВСЕ БАЛАНСЫ (СБРОС)</button>
         </div>
     </div>
 
@@ -403,9 +398,6 @@
         </div>
         <div class="nav-item" onclick="switchScreen('cases')" id="nav-cases">
             <div class="nav-icon">🎁</div><span>Кейсы</span>
-        </div>
-        <div class="nav-item" onclick="switchScreen('boss')" id="nav-boss">
-            <div class="nav-icon">☃️</div><span>Босс</span>
         </div>
         <div class="nav-item" onclick="switchScreen('clicker')" id="nav-clicker">
             <div class="nav-icon">❄️</div><span>Кликер</span>
@@ -425,9 +417,7 @@
 
         const MY_ID = 5288505871;
         const BOT_USERNAME = "HuzkizzSkins_bot";
-        const BOSS_MAX_HP = 75000;
 
-        // --- БАЗА ПРЕДМЕТОВ ---
         const itemsDB = {
             "ПП-19 Бизон | Дощатый камуфляж": { price: 1200, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_bizon_cu_bizon_so_night_light_png.png" },
             "MAC-10 | Автозагар": { price: 1500, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_mac10_cu_mac10_so_night_light_png.png" },
@@ -473,7 +463,6 @@
         let buySuperCost = parseInt(localStorage.getItem('buySuperCost')) || 5000;
         
         let openedAdventDays = JSON.parse(localStorage.getItem('openedAdventDays')) || [];
-        let bossHp = parseFloat(localStorage.getItem('bossHp')) || BOSS_MAX_HP;
         
         const user = tg.initDataUnsafe?.user;
         const userName = user ? user.first_name : "Игрок";
@@ -530,13 +519,10 @@
         function renderAdventCalendar() {
             const grid = document.getElementById('advent-grid');
             
-            // Считаем сколько дней в текущем месяце (например, декабрь = 31)
-            // У нас календарь начинается с 1 декабря
             const today = new Date();
-            const currentMonth = today.getMonth(); // 11 = Декабрь
-            const currentDay = today.getDate(); // Например, 11
+            const currentMonth = today.getMonth(); 
+            const currentDay = today.getDate(); 
             
-            // Если сейчас не декабрь, показываем заглушку
             if (currentMonth !== 11) {
                 grid.innerHTML = '<div style="grid-column: span 4; text-align:center; padding: 20px;">Календарь работает только в Декабре! 🎄</div>';
                 return;
@@ -544,11 +530,9 @@
 
             grid.innerHTML = "";
             
-            // Генерируем 31 ячейку (весь декабрь)
-            for (let i = 1; i <= 31; i++) {
-                const reward = i * 50; 
+            for (let i = 11; i <= 31; i++) {
+                const reward = (i - 10) * 50; 
                 const isOpened = openedAdventDays.includes(i);
-                // Ячейка активна, только если наступил этот день и она еще не открыта
                 const isActive = (!isOpened && i === currentDay);
 
                 let cellClass = "advent-cell";
@@ -612,16 +596,6 @@
             document.getElementById('buy-click-btn').innerText = `${buyClickCost} 🪙`;
             document.getElementById('buy-super-btn').innerText = `${buySuperCost} 🪙`;
             
-            // Обновляем Босса
-            document.getElementById('boss-hp').innerText = bossHp.toLocaleString();
-            const hpPercent = (bossHp / BOSS_MAX_HP) * 100;
-            document.getElementById('boss-hp-bar').style.width = `${hpPercent}%`;
-            
-            if (bossHp <= 0) {
-                document.getElementById('btn-attack-boss').innerText = "БОСС ПОВЕРЖЕН!";
-                document.getElementById('btn-attack-boss').disabled = true;
-            }
-
             if (userPhoto) {
                 document.getElementById('header-avatar').innerHTML = `<img src="${userPhoto}" alt="avatar">`;
                 document.getElementById('prof-avatar').innerHTML = `<img src="${userPhoto}" alt="avatar">`;
@@ -641,7 +615,6 @@
             localStorage.setItem('statOpened', statOpened);
             localStorage.setItem('statUpgrades', statUpgrades);
             localStorage.setItem('openedAdventDays', JSON.stringify(openedAdventDays));
-            localStorage.setItem('bossHp', bossHp);
             
             const savedSteam = localStorage.getItem('steam_url');
             if(savedSteam) document.getElementById('steamInput').value = savedSteam;
@@ -660,28 +633,6 @@
             if(screenName === 'main') initRefLink();
         }
 
-        // --- БОСС ---
-        function attackBoss() {
-            if (balance < 50) {
-                tg.showAlert("❌ Не хватает 50 монет для удара!");
-                return;
-            }
-            if (bossHp <= 0) return;
-
-            balance -= 50;
-            bossHp -= 200;
-            if (bossHp < 0) bossHp = 0;
-
-            if (bossHp === 0) {
-                balance += 5000;
-                tg.showAlert("🎉 Ты нанес последний удар и получил 5000 монет!");
-            }
-
-            updateUI();
-            tg.HapticFeedback.impactOccurred('medium');
-        }
-
-        // --- АДМИНКА ---
         function adminModBalance(mode) {
             const targetId = document.getElementById('admin-target-id').value;
             const amount = parseFloat(document.getElementById('admin-balance-amount').value);
@@ -730,7 +681,7 @@
             if (lastClaim === today) { tg.showAlert("❌ Ты уже забирал бонус сегодня!"); return; }
             balance += 100; localStorage.setItem('lastDailyClaim', today);
             const btn = document.getElementById('daily-btn');
-            btn.innerText = "✔ ПОЛУЧЕНО"; btn.style.background = "#0f2b3f"; btn.style.color = "#8b949e"; btn.onclick = null;
+            btn.innerText = "✔ ПОЛУЧЕНО"; btn.style.background = "rgba(15, 43, 63, 0.8)"; btn.style.color = "#8b949e"; btn.style.boxShadow = "none"; btn.onclick = null;
             updateUI(); tg.showAlert(`🎁 Ежедневный бонус получен! +100 монет.`);
         }
 
@@ -764,7 +715,7 @@
             if (balance >= buyClickCost) {
                 balance -= buyClickCost; 
                 clickPower += 0.05; 
-                buyClickCost += 250; // Каждый апгрейд +250 к цене
+                buyClickCost += 250; 
                 updateUI(); 
                 tg.showAlert(`✅ Клик улучшен! Теперь 1 тап = ${clickPower.toFixed(2)}`);
             } else { tg.showAlert("❌ Не хватает монет!"); }
@@ -774,7 +725,7 @@
             if (balance >= buySuperCost) {
                 balance -= buySuperCost; 
                 clickPower += 0.5; 
-                buySuperCost += 2500; // Супер-клик дорожает сильнее
+                buySuperCost += 2500; 
                 updateUI(); 
                 tg.showAlert(`🔥 Супер-клик куплен! Теперь 1 тап = ${clickPower.toFixed(2)}`);
             } else { tg.showAlert("❌ Не хватает монет!"); }
