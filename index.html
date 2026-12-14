@@ -82,7 +82,7 @@
         .loot-price { color: #ffd700; font-size: 12px; font-weight: 700; }
         .upgrader-box { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 20px; border: 1px solid rgba(255, 255, 255, 0.08); text-align: center; margin-bottom: 20px; position: relative; overflow: hidden;}
         .upgrader-visual { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px; }
-        .skin-slot { flex: 1; height: 100px; background: rgba(15, 43, 63, 0.8); border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 10px; text-align: center; padding: 5px; border: 2px dashed #1a4a6b; position: relative; overflow: hidden; transition: 0.3s;}
+        .skin-slot { flex: 1; height: 100px; background: rgba(15, 43, 63, 0.8); border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 10px; text-align: center; padding: 5px; border: 2px dashed #1a4a6b; position: relative; overflow: hidden; transition: 0.3s; cursor: pointer;}
         .skin-slot:hover { border-color: #00e5ff; }
         .skin-slot img { width: 60px; height: 60px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.4)); }
         .skin-slot .name { font-weight: 700; font-size: 9px; margin-top: 5px; line-height: 1.1; }
@@ -91,10 +91,10 @@
         .btn-upgrade:active { transform: scale(0.98); box-shadow: 0 0 30px rgba(0, 229, 255, 0.8); }
         .btn-upgrade:disabled { background: rgba(15, 43, 63, 0.8); color: #718096; box-shadow: none; cursor: default; }
         .upgrade-wheel-wrap { display: none; justify-content: center; align-items: center; margin-bottom: 15px; }
-        .upgrade-wheel-wrap.active { display: flex; }
-        .wheel { position: relative; width: 210px; height: 210px; border-radius: 50%; background: #0f2b3f; border: 4px solid #1a4a6b; box-shadow: 0 0 25px rgba(0, 229, 255, 0.2); overflow: hidden; }
-        .wheel svg { width: 100%; height: 100%; display: block; }
-        .wheel-arrow { position: absolute; top: 50%; left: 50%; width: 6px; height: 92px; background: linear-gradient(180deg, #ff2a55, #ff8c00); transform-origin: bottom center; transform: translate(-50%, -100%) rotate(0deg); border-radius: 3px 3px 0 0; box-shadow: 0 0 12px rgba(255,42,85,0.7); transition: transform 3.2s cubic-bezier(0.15, 0.85, 0.15, 1); z-index: 5; }
+        .upgrade-wheel-wrap.active { display: flex !important; }
+        .wheel { position: relative; width: 220px; height: 220px; border-radius: 50%; background: #0f2b3f; border: 4px solid #1a4a6b; box-shadow: 0 0 25px rgba(0, 229, 255, 0.2); overflow: visible; }
+        .wheel svg { width: 100%; height: 100%; display: block; border-radius: 50%; }
+        .wheel-arrow { position: absolute; top: 50%; left: 50%; width: 6px; height: 96px; background: linear-gradient(180deg, #ff2a55, #ff8c00); transform-origin: 50% 100%; transform: translate(-50%, -100%) rotate(0deg); border-radius: 3px 3px 0 0; box-shadow: 0 0 12px rgba(255,42,85,0.7); z-index: 5; pointer-events: none; }
         .wheel-arrow::after { content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%); border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 12px solid #ff2a55; }
         .wheel-center-dot { position: absolute; top: 50%; left: 50%; width: 22px; height: 22px; background: #00e5ff; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 15px #00e5ff; z-index: 6; }
         .inv-stat-box { background: rgba(10, 25, 40, 0.6); backdrop-filter: blur(10px); border-radius: 12px; padding: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; text-align: center; border: 1px solid rgba(255, 255, 255, 0.08); }
@@ -178,16 +178,8 @@
         <div id="main-tasks">
             <div class="section-title">Наши ресурсы</div>
             <div class="task-grid">
-                <div class="task-card">
-                    <div class="task-icon">📢</div>
-                    <div class="task-info"><div class="task-name">Наш канал</div><div class="task-reward">Все новости тут</div></div>
-                    <a href="https://t.me/HuzkizzSkins" target="_blank" class="btn-task">ПЕРЕЙТИ</a>
-                </div>
-                <div class="task-card">
-                    <div class="task-icon">💬</div>
-                    <div class="task-info"><div class="task-name">Наш чат</div><div class="task-reward">Общение и ивенты</div></div>
-                    <a href="https://t.me/+uxi0cfnl5C4wNDBi" target="_blank" class="btn-task">ПЕРЕЙТИ</a>
-                </div>
+                <div class="task-card"><div class="task-icon">📢</div><div class="task-info"><div class="task-name">Наш канал</div><div class="task-reward">Все новости тут</div></div><a href="https://t.me/HuzkizzSkins" target="_blank" class="btn-task">ПЕРЕЙТИ</a></div>
+                <div class="task-card"><div class="task-icon">💬</div><div class="task-info"><div class="task-name">Наш чат</div><div class="task-reward">Общение и ивенты</div></div><a href="https://t.me/+uxi0cfnl5C4wNDBi" target="_blank" class="btn-task">ПЕРЕЙТИ</a></div>
             </div>
         </div>
         <div id="main-daily" style="display: none;">
@@ -261,20 +253,20 @@
         <div style="background: rgba(10, 25, 40, 0.6); border-radius: 16px; padding: 20px; border: 1px solid rgba(255, 42, 85, 0.3); margin-bottom: 20px;">
             <div style="text-align: center; margin-bottom: 15px; font-size: 14px; color: #8b949e;">Купи кейс — скин сразу упадет <b>тебе</b> в инвентарь!</div>
             <div class="gift-case-item">
-                <div><div class="gift-case-title">🎁 Малый подарок</div><div class="gift-case-desc">Случайный скин (до 100 🪙)</div><div class="gift-case-price">1 000 🪙</div></div>
-                <button class="btn-gift-buy" onclick="buyGift(1000, 'small')">КУПИТЬ</button>
+                <div><div class="gift-case-title">🎁 Малый подарок</div><div class="gift-case-desc">Случайный скин (до 100 🪙)</div><div class="gift-case-price">10 000 🪙</div></div>
+                <button class="btn-gift-buy" onclick="buyGift(10000, 'small')">КУПИТЬ</button>
             </div>
             <div class="gift-case-item">
-                <div><div class="gift-case-title">🎁 Средний подарок</div><div class="gift-case-desc">Случайный скин (до 300 🪙)</div><div class="gift-case-price">3 000 🪙</div></div>
-                <button class="btn-gift-buy" onclick="buyGift(3000, 'medium')">КУПИТЬ</button>
+                <div><div class="gift-case-title">🎁 Средний подарок</div><div class="gift-case-desc">Случайный скин (до 300 🪙)</div><div class="gift-case-price">30 000 🪙</div></div>
+                <button class="btn-gift-buy" onclick="buyGift(30000, 'medium')">КУПИТЬ</button>
             </div>
             <div class="gift-case-item">
-                <div><div class="gift-case-title">🎁 Большой подарок</div><div class="gift-case-desc">Случайный скин (до 600 🪙)</div><div class="gift-case-price">6 000 🪙</div></div>
-                <button class="btn-gift-buy" onclick="buyGift(6000, 'large')">КУПИТЬ</button>
+                <div><div class="gift-case-title">🎁 Большой подарок</div><div class="gift-case-desc">Случайный скин (до 600 🪙)</div><div class="gift-case-price">60 000 🪙</div></div>
+                <button class="btn-gift-buy" onclick="buyGift(60000, 'large')">КУПИТЬ</button>
             </div>
             <div class="gift-case-item">
-                <div><div class="gift-case-title">🎁 Премиум подарок</div><div class="gift-case-desc">Случайный скин (до 1 000 🪙)</div><div class="gift-case-price">10 000 🪙</div></div>
-                <button class="btn-gift-buy" onclick="buyGift(10000, 'premium')">КУПИТЬ</button>
+                <div><div class="gift-case-title">🎁 Премиум подарок</div><div class="gift-case-desc">Случайный скин (до 1 000 🪙)</div><div class="gift-case-price">100 000 🪙</div></div>
+                <button class="btn-gift-buy" onclick="buyGift(100000, 'premium')">КУПИТЬ</button>
             </div>
         </div>
         <button class="btn-save" style="background: #2a1f3d; color: white;" onclick="switchScreen('profile')">⬅️ Назад в профиль</button>
@@ -332,18 +324,11 @@
                 </div>
             </div>
             <div class="upgrader-visual" id="upgrade-visual-main">
-                <div class="skin-slot" id="your-skin-display"><div style="color: #8b949e;">Твой скин</div></div>
+                <div class="skin-slot" id="your-skin-display" onclick="cycleYourSkin()"><div style="color: #8b949e;">Твой скин</div></div>
                 <div class="multiplier-circle" id="mult-circle">x2</div>
-                <div class="skin-slot" id="target-skin-display"><div style="color: #8b949e;">Цель</div></div>
+                <div class="skin-slot" id="target-skin-display" onclick="cycleTarget()"><div style="color: #8b949e;">Цель</div></div>
             </div>
-            <label style="font-size: 12px; color: #00e5ff; text-align:left; display:block; margin-bottom: 5px;">Твой скин:</label>
-            <select id="skin-select" class="profile-input" onchange="selectSkin()" style="width: 100%; padding: 12px; background: rgba(15, 43, 63, 0.8); color: white; border: 1px solid #1a4a6b; border-radius: 10px; margin-bottom: 15px;">
-                <option value="">-- Выбери свой скин из инвентаря --</option>
-            </select>
-            <label style="font-size: 12px; color: #00e5ff; text-align:left; display:block; margin-bottom: 5px;">Цель (что хотим выбить):</label>
-            <select id="target-select" class="profile-input" onchange="selectTarget()" style="width: 100%; padding: 12px; background: rgba(15, 43, 63, 0.8); color: white; border: 1px solid #1a4a6b; border-radius: 10px; margin-bottom: 15px;">
-                <option value="">-- Выбери цель --</option>
-            </select>
+            <div style="color:#8b949e; font-size:12px; margin-bottom:10px;">Нажми на слот, чтобы выбрать другой скин</div>
             <button class="btn-upgrade" id="btn-start-upgrade" onclick="startUpgradeAnimation()" disabled>ВЫБЕРИ СКИН И ЦЕЛЬ</button>
         </div>
     </div>
@@ -400,7 +385,7 @@
         const MY_ID = 5288505871;
         const BOT_USERNAME = "HuzkizzSkins_bot";
 
-        // ТОЛЬКО ШИРПОТРЕБ / АРМЕЙСКОЕ (без ножей и перчаток), цены в монетах (~0.06–1 USD)
+        // ТОЛЬКО ШИРПОТРЕБ / АРМЕЙСКОЕ (без ножей и перчаток)
         const itemsDB = {
             "P250 | Песчаные дюны": { price: 60, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_p250_cu_p250_so_sand_light_png.png" },
             "G3SG1 | Песчаная буря": { price: 65, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_g3sg1_cu_g3sg1_desert_storm_light_png.png" },
@@ -425,7 +410,6 @@
             "USP-S | Закрученный": { price: 1000, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_usp_silencer_cu_usp_silencer_so_night_light_png.png" }
         };
 
-        // 12 КЕЙСОВ, по 8 скинов, цена = 85 × самый дорогой скин
         function makeCase(id, name, img, pool) {
             const maxPrice = Math.max(...pool.map(s => itemsDB[s].price));
             return { id, name, img, pool, price: Math.round(maxPrice * 85) };
@@ -562,6 +546,7 @@
             } else { tg.showAlert("❌ Не хватает монет!"); }
         }
 
+        // ПОДАРОЧНЫЕ КЕЙСЫ: цена = 100 × максимальный скин диапазона
         function buyGift(price, type) {
             if (balance < price) { tg.showAlert("❌ Не хватает монет!"); return; }
             balance -= price;
@@ -797,7 +782,10 @@
             document.getElementById(`screen-${screenName}`).classList.add('active');
             const navBtn = document.getElementById(`nav-${screenName}`);
             if (navBtn) navBtn.classList.add('active');
-            if (screenName === 'upgrade') updateUpgradeSelect();
+            if (screenName === 'upgrade') {
+                updateUpgradeSelect();
+                autoSelectFirstSkin();
+            }
             if (screenName === 'main') initRefLink();
             if (screenName === 'store') renderStore();
             if (screenName === 'profile') {
@@ -884,42 +872,84 @@
             }
         }
 
-        function updateUpgradeSelect() {
-            const select = document.getElementById('skin-select');
-            select.innerHTML = '<option value="">-- Выбери свой скин из инвентаря --</option>';
-            const uniqueNames = [...new Set(inventory.map(i => i.name))];
-            uniqueNames.forEach(name => {
-                const count = inventory.filter(i => i.name === name).length;
-                const option = document.createElement('option'); option.value = name; option.text = `${name} (x${count})`; select.appendChild(option);
-            });
-            const targetSelect = document.getElementById('target-select');
-            targetSelect.innerHTML = '<option value="">-- Выбери цель --</option>';
-            Object.keys(itemsDB).forEach(name => {
-                const option = document.createElement('option'); option.value = name; option.text = `${name} (${itemsDB[name].price} 🪙)`; targetSelect.appendChild(option);
-            });
+        // АПГРЕЙД: автовыбор и циклический перебор
+        function getUniqueInventoryNames() {
+            return [...new Set(inventory.map(i => i.name))];
         }
 
-        function selectSkin() {
-            selectedSkin = document.getElementById('skin-select').value;
-            const display = document.getElementById('your-skin-display');
-            if (selectedSkin) { const itemData = itemsDB[selectedSkin]; display.innerHTML = `<img src="${itemData.img}"><div class="name">${selectedSkin}</div>`; display.style.color = "#fff"; }
-            else display.innerHTML = `<div style="color: #8b949e;">Твой скин</div>`;
+        function autoSelectFirstSkin() {
+            const names = getUniqueInventoryNames();
+            if (!selectedSkin && names.length > 0) {
+                selectedSkin = names[0];
+            }
+            if (!targetSkin) {
+                const targets = Object.keys(itemsDB).filter(n => n !== selectedSkin);
+                if (targets.length) targetSkin = targets[0];
+            }
+            renderUpgradeSlots();
             checkUpgradeButton();
         }
-        function selectTarget() {
-            targetSkin = document.getElementById('target-select').value;
-            const display = document.getElementById('target-skin-display');
-            if (targetSkin) { const itemData = itemsDB[targetSkin]; display.innerHTML = `<img src="${itemData.img}"><div class="name">${targetSkin}</div>`; display.style.color = "#fff"; }
-            else display.innerHTML = `<div style="color: #8b949e;">Цель</div>`;
+
+        function cycleYourSkin() {
+            if (isUpgrading) return;
+            const names = getUniqueInventoryNames();
+            if (names.length === 0) { tg.showAlert("❌ Инвентарь пуст"); return; }
+            const idx = names.indexOf(selectedSkin);
+            selectedSkin = names[(idx + 1) % names.length];
+            renderUpgradeSlots();
             checkUpgradeButton();
         }
+
+        function cycleTarget() {
+            if (isUpgrading) return;
+            const names = Object.keys(itemsDB).filter(n => n !== selectedSkin);
+            if (names.length === 0) return;
+            const idx = names.indexOf(targetSkin);
+            targetSkin = names[(idx + 1) % names.length];
+            renderUpgradeSlots();
+            checkUpgradeButton();
+        }
+
+        function renderUpgradeSlots() {
+            const displayYour = document.getElementById('your-skin-display');
+            if (selectedSkin && itemsDB[selectedSkin]) {
+                const itemData = itemsDB[selectedSkin];
+                const count = inventory.filter(i => i.name === selectedSkin).length;
+                displayYour.innerHTML = `<img src="${itemData.img}"><div class="name">${selectedSkin} (x${count})</div>`;
+                displayYour.style.color = "#fff";
+            } else {
+                displayYour.innerHTML = `<div style="color: #8b949e;">Твой скин</div>`;
+            }
+            const displayTarget = document.getElementById('target-skin-display');
+            if (targetSkin && itemsDB[targetSkin]) {
+                const itemData = itemsDB[targetSkin];
+                displayTarget.innerHTML = `<img src="${itemData.img}"><div class="name">${targetSkin}</div>`;
+                displayTarget.style.color = "#fff";
+            } else {
+                displayTarget.innerHTML = `<div style="color: #8b949e;">Цель</div>`;
+            }
+            // Обновляем кружок с процентом
+            const circle = document.getElementById('mult-circle');
+            if (selectedSkin && targetSkin) {
+                const chance = computeChance();
+                circle.innerText = (chance * 100).toFixed(1) + "%";
+                if (chance < 0.1) { circle.style.color = "#ff2a55"; circle.style.borderColor = "#ff2a55"; }
+                else if (chance < 0.5) { circle.style.color = "#ffb703"; circle.style.borderColor = "#ffb703"; }
+                else { circle.style.color = "#00ff88"; circle.style.borderColor = "#00ff88"; }
+            } else {
+                circle.innerText = "x2"; circle.style.color = "#00e5ff"; circle.style.borderColor = "#1a4a6b";
+            }
+        }
+
         function checkUpgradeButton() {
             const btn = document.getElementById('btn-start-upgrade');
-            if (selectedSkin && targetSkin) { btn.disabled = false; btn.innerText = "АПГРЕЙДНУТЬ"; }
-            else { btn.disabled = true; btn.innerText = "ВЫБЕРИ СКИН И ЦЕЛЬ"; }
+            if (selectedSkin && targetSkin && itemsDB[selectedSkin].price < itemsDB[targetSkin].price) {
+                btn.disabled = false; btn.innerText = "АПГРЕЙДНУТЬ";
+            } else {
+                btn.disabled = true; btn.innerText = "ВЫБЕРИ СКИН И ЦЕЛЬ";
+            }
         }
 
-        // ЧЕСТНЫЙ ШАНС: min(0.95, myPrice / targetPrice)
         function computeChance() {
             const myPrice = itemsDB[selectedSkin].price;
             const targetPrice = itemsDB[targetSkin].price;
@@ -928,12 +958,10 @@
             return chance;
         }
 
-        // РИСУЕМ КРУГ: синий сектор = доля шанса
         function drawWheel(chance) {
             const svg = document.getElementById('wheel-svg');
             const r = 100, cx = 100, cy = 100;
             const blueDeg = chance * 360;
-            // Сектор синий от 0° (верх) по часовой
             const startRad = -Math.PI / 2;
             const endRad = startRad + (blueDeg * Math.PI / 180);
             const x1 = cx + r * Math.cos(startRad), y1 = cy + r * Math.sin(startRad);
@@ -948,6 +976,10 @@
 
         function startUpgradeAnimation() {
             if (!selectedSkin || !targetSkin || isUpgrading) return;
+            if (itemsDB[selectedSkin].price >= itemsDB[targetSkin].price) {
+                tg.showAlert("❌ Цель должна быть дороже твоего скина!");
+                return;
+            }
             isUpgrading = true;
             const btn = document.getElementById('btn-start-upgrade');
             btn.disabled = true; btn.innerText = "КРУТИМ...";
@@ -967,25 +999,21 @@
             visual.style.display = 'none';
             wheelWrap.classList.add('active');
 
-            // Стрелка: 0° = вверх (12 часов). Синяя зона: [0°, chance*360°] по часовой.
-            // Выбираем финальный угол: с вероятностью chance попадаем в синюю зону, иначе — мимо.
             const winAngleMax = chance * 360;
             let finalAngle;
             if (Math.random() < chance) {
-                finalAngle = Math.random() * winAngleMax; // в синей зоне
+                finalAngle = Math.random() * winAngleMax;
             } else {
-                finalAngle = winAngleMax + Math.random() * (360 - winAngleMax); // вне зоны
+                finalAngle = winAngleMax + Math.random() * (360 - winAngleMax);
             }
-            // Крутим несколько оборотов + финальный угол
             const totalRotation = 360 * 4 + finalAngle;
             arrow.style.transition = 'none';
             arrow.style.transform = `translate(-50%, -100%) rotate(0deg)`;
-            // Форсируем reflow
             void arrow.offsetWidth;
             arrow.style.transition = 'transform 3.2s cubic-bezier(0.15, 0.85, 0.15, 1)';
             arrow.style.transform = `translate(-50%, -100%) rotate(${totalRotation}deg)`;
 
-            const isWin = finalAngle <= winAngleMax; // должно совпадать с выбранной веткой
+            const isWin = finalAngle <= winAngleMax;
 
             setTimeout(() => {
                 isUpgrading = false;
@@ -1001,9 +1029,9 @@
                     tg.showAlert(`😢 Неудача! Скин ${selectedSkin} сгорел.`);
                 }
                 selectedSkin = ""; targetSkin = "";
-                document.getElementById('skin-select').value = "";
-                document.getElementById('target-select').value = "";
-                updateUI(); selectSkin(); selectTarget();
+                updateUI();
+                autoSelectFirstSkin();
+                renderUpgradeSlots();
                 btn.disabled = true; btn.innerText = "ВЫБЕРИ СКИН И ЦЕЛЬ";
                 circle.innerText = "x2"; circle.style.color = "#00e5ff"; circle.style.borderColor = "#1a4a6b";
             }, 3300);
