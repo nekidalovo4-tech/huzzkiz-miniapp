@@ -23,7 +23,6 @@
         .profile-icon { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: flex; justify-content: center; align-items: center; font-weight: 800; background: #00e5ff; color: black; border: 2px solid #0d0b14; }
         .profile-icon img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* ЛЕНТА ДРОПОВ */
         .drop-feed { position: sticky; top: 69px; z-index: 90; background: rgba(8, 20, 32, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,229,255,0.15); overflow: hidden; height: 34px; display: flex; align-items: center; }
         .drop-feed-track { display: flex; gap: 22px; white-space: nowrap; animation: feedScroll 28s linear infinite; padding-left: 15px; }
         .drop-feed:hover .drop-feed-track { animation-play-state: paused; }
@@ -85,7 +84,6 @@
         .loot-name { font-weight: 700; font-size: 13px; color: #e2e8f0; }
         .loot-price { color: #ffd700; font-size: 12px; font-weight: 700; }
 
-        /* РУЛЕТКА ОТКРЫТИЯ КЕЙСА */
         .case-roulette-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 500; display: none; flex-direction: column; justify-content: center; align-items: center; backdrop-filter: blur(6px); }
         .case-roulette-overlay.active { display: flex; }
         .case-roulette-title { font-size: 20px; font-weight: 800; margin-bottom: 18px; color: #00e5ff; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 0 15px rgba(0,229,255,0.5); }
@@ -106,7 +104,6 @@
         .case-result-btn.close { background: rgba(15,43,63,0.9); color: #fff; border: 1px solid #1a4a6b; }
         .case-result-btn.again { background: #00e5ff; color: #000; box-shadow: 0 0 15px rgba(0,229,255,0.5); }
 
-        /* НОВЫЙ АПГРЕЙДЕР */
         .agg-box { background: rgba(10, 25, 40, 0.65); border-radius: 20px; padding: 18px; border: 1px solid rgba(0, 229, 255, 0.15); margin-bottom: 18px; }
         .agg-head { font-size: 18px; font-weight: 800; margin-bottom: 14px; color: #fff; }
         .agg-wheel-area { display: flex; flex-direction: column; align-items: center; margin-bottom: 16px; }
@@ -219,12 +216,10 @@
         </div>
     </div>
 
-    <!-- ЛЕНТА ДРОПОВ -->
     <div class="drop-feed">
         <div class="drop-feed-track" id="drop-feed-track"></div>
     </div>
 
-    <!-- ГЛАВНАЯ -->
     <div id="screen-main" class="screen active">
         <div class="tabs">
             <div class="tab active" onclick="switchMainTab('tasks', this)">Задания</div>
@@ -264,7 +259,6 @@
         </div>
     </div>
 
-    <!-- ПРОФИЛЬ -->
     <div id="screen-profile" class="screen">
         <div class="profile-card profile-anim">
             <div class="profile-avatar-wrapper" id="avatar-frame-wrapper"><div class="profile-avatar" id="prof-avatar">H</div></div>
@@ -281,7 +275,6 @@
         <button class="btn-save" style="margin-top: 10px; background: #2a1f3d; border: 1px solid #00e5ff; color: white;" onclick="switchScreen('gifts')">🎁 Подарочные кейсы</button>
     </div>
 
-    <!-- МАГАЗИН -->
     <div id="screen-store" class="screen">
         <div class="section-title" style="color: #ff2a55;">🎨 Кастомизация</div>
         <div style="font-size: 16px; font-weight: 700; margin-bottom: 10px;">Титулы:</div>
@@ -291,7 +284,6 @@
         <button class="btn-save" style="margin-top: 20px; background: #2a1f3d; color: white;" onclick="switchScreen('profile')">⬅️ Назад</button>
     </div>
 
-    <!-- ПОДАРОЧНЫЕ КЕЙСЫ -->
     <div id="screen-gifts" class="screen">
         <div class="section-title" style="color: #ff2a55;">🎁 Подарочные кейсы</div>
         <div style="background: rgba(10, 25, 40, 0.6); border-radius: 16px; padding: 20px; border: 1px solid rgba(255, 42, 85, 0.3); margin-bottom: 20px;">
@@ -304,7 +296,6 @@
         <button class="btn-save" style="background: #2a1f3d; color: white;" onclick="switchScreen('profile')">⬅️ Назад</button>
     </div>
 
-    <!-- БОСС -->
     <div id="screen-boss" class="screen">
         <div class="section-title" style="color: #00e5ff; text-align: center;">☃️ Твой Личный Босс</div>
         <div class="boss-container">
@@ -321,7 +312,6 @@
         </div>
     </div>
 
-    <!-- КЛИКЕР -->
     <div id="screen-clicker" class="screen">
         <div class="clicker-area">
             <h2 style="margin-bottom: 5px; font-weight:800;">Кликер</h2>
@@ -333,14 +323,12 @@
         <div class="upgrade-card"><div><div class="upgrade-title">🔥 Супер-клик</div><div class="upgrade-desc">+0.5 к силе клика</div></div><button class="btn-buy" id="buy-super-btn" onclick="buySuperUpgrade()">5000 🪙</button></div>
     </div>
 
-    <!-- КЕЙСЫ -->
     <div id="screen-cases" class="screen">
         <div class="section-title" style="display: block;">КЕЙСЫ</div>
         <button class="btn-save" style="background: #ff2a55; color: white; margin-bottom: 20px;" onclick="switchScreen('gifts')">🎁 Подарочные кейсы</button>
         <div id="case-categories-container"></div>
     </div>
 
-    <!-- МОДАЛКА СОДЕРЖИМОГО КЕЙСА -->
     <div class="modal-overlay" id="case-modal">
         <div class="modal-content">
             <div class="modal-header"><div class="modal-title" id="modal-title">Содержимое</div><button class="modal-close" onclick="closeModal()">✕</button></div>
@@ -348,7 +336,6 @@
         </div>
     </div>
 
-    <!-- ОВЕРЛЕЙ РУЛЕТКИ КЕЙСА -->
     <div class="case-roulette-overlay" id="case-roulette-overlay">
         <div class="case-roulette-title" id="case-roulette-title">Открытие кейса</div>
         <div class="case-roulette-strip-wrap">
@@ -366,7 +353,6 @@
         </div>
     </div>
 
-    <!-- АПГРЕЙДЕР -->
     <div id="screen-upgrade" class="screen">
         <div class="agg-box">
             <div class="agg-head">Апгрейдер</div>
@@ -404,7 +390,6 @@
         </div>
     </div>
 
-    <!-- ПИКЕР -->
     <div class="picker-overlay" id="picker-overlay">
         <div class="picker-sheet">
             <div class="picker-head">
@@ -415,7 +400,6 @@
         </div>
     </div>
 
-    <!-- ИНВЕНТАРЬ -->
     <div id="screen-inventory" class="screen">
         <div class="inv-stat-box">
             <div class="stat-item"><div class="stat-val" id="stat-withdraw">0</div><div class="stat-desc">Выведено</div></div>
@@ -426,7 +410,6 @@
         <div id="inventory-list"></div>
     </div>
 
-    <!-- АДМИНКА -->
     <div id="screen-admin" class="screen">
         <div class="section-title" style="color: #ff2a55; display: block;">🚨 АДМИН-ПАНЕЛЬ</div>
         <div class="admin-card">
@@ -456,7 +439,6 @@
         <div class="admin-card"><button class="btn-save" style="background: #ff2a55; color: white;" onclick="adminResetAll()">ОБНУЛИТЬ ВСЕ БАЛАНСЫ</button></div>
     </div>
 
-    <!-- НИЖНЕЕ МЕНЮ -->
     <div class="bottom-nav" id="main-bottom-nav">
         <div class="nav-item active" onclick="switchScreen('main')" id="nav-main"><div class="nav-icon">📋</div><span>Задания</span></div>
         <div class="nav-item" onclick="switchScreen('cases')" id="nav-cases"><div class="nav-icon">🎁</div><span>Кейсы</span></div>
@@ -561,15 +543,14 @@
         let statOpened = parseInt(localStorage.getItem('statOpened')) || 0;
         let statUpgrades = parseInt(localStorage.getItem('statUpgrades')) || 0;
 
-        // ЛЕНТА ДРОПОВ
         let dropFeed = JSON.parse(localStorage.getItem('dropFeed')) || [];
         let lastCaseId = null;
+        let isRouletteOpen = false;
 
         if (String(userId) === String(MY_ID)) {
             document.getElementById('main-bottom-nav').innerHTML += `<div class="nav-item" onclick="switchScreen('admin')" id="nav-admin"><div class="nav-icon">🚨</div><span>Админ</span></div>`;
         }
 
-        // ===== ЛЕНТА ДРОПОВ =====
         function pushDrop(username, skinName, price) {
             dropFeed.unshift({ username, skinName, price, ts: Date.now() });
             if (dropFeed.length > 25) dropFeed = dropFeed.slice(0, 25);
@@ -581,7 +562,6 @@
             const track = document.getElementById('drop-feed-track');
             if (!track) return;
             let items = [...dropFeed];
-            // если лента пустая — показываем заглушки-подсказки
             if (items.length === 0) {
                 items = [
                     { username: "Huzkizz", skinName: "AWP | Ахерон", price: 300 },
@@ -589,7 +569,6 @@
                     { username: "CSMaster", skinName: "USP-S | Закрученный", price: 1000 }
                 ];
             }
-            // дублируем для бесконечной прокрутки
             const doubled = [...items, ...items];
             track.innerHTML = doubled.map(d => {
                 const skin = itemsDB[d.skinName];
@@ -601,7 +580,6 @@
             }).join("");
         }
 
-        // ===== КЕЙСЫ =====
         function renderCases() {
             const container = document.getElementById('case-categories-container');
             container.innerHTML = "";
@@ -642,28 +620,35 @@
         }
         function closeModal() { document.getElementById('case-modal').classList.remove('active'); }
 
+        // ИСПРАВЛЕНО: скин добавляется сразу при покупке
         function buyCase(price, caseId) {
             if (balance < price) { tg.showAlert("❌ Не хватает монет!"); return; }
             const c = casesConfig.find(x => x.id === caseId);
-            balance -= price; statOpened++; achCases++;
+            if (!c) return;
+
+            balance -= price;
+            statOpened++;
+            achCases++;
             lastCaseId = caseId;
 
             const randomItemName = c.pool[Math.floor(Math.random() * c.pool.length)];
             const itemData = itemsDB[randomItemName];
 
+            // СРАЗУ в инвентарь
+            inventory.push({ name: randomItemName, price: itemData.price, img: itemData.img });
+
             updateUI();
             closeModal();
 
-            // Рулетка
             openCaseRoulette(c, randomItemName);
-
-            // Лента
             pushDrop(userName, randomItemName, itemData.price);
             tg.HapticFeedback.notificationOccurred('success');
         }
 
-        // ===== РУЛЕТКА ОТКРЫТИЯ КЕЙСА =====
         function openCaseRoulette(c, winSkinName) {
+            if (isRouletteOpen) return;
+            isRouletteOpen = true;
+
             const overlay = document.getElementById('case-roulette-overlay');
             const title = document.getElementById('case-roulette-title');
             const strip = document.getElementById('case-roulette-strip');
@@ -678,10 +663,10 @@
             strip.style.transition = 'none';
             strip.style.transform = 'translateX(0px)';
 
-            // генерируем 50 элементов, выигрыш ставим на 25-й
             const TOTAL = 50;
             const WIN_INDEX = 25;
             const pool = c.pool;
+
             for (let i = 0; i < TOTAL; i++) {
                 let skinName;
                 if (i === WIN_INDEX) skinName = winSkinName;
@@ -695,16 +680,14 @@
 
             overlay.classList.add('active');
 
-            // Через короткую паузу запускаем прокрутку
             setTimeout(() => {
                 const containerWidth = window.innerWidth;
-                const itemWidth = 110 + 8; // min-width + margins
+                const itemWidth = 110 + 8;
                 const targetX = (WIN_INDEX * itemWidth) + (itemWidth / 2) - (containerWidth / 2);
                 strip.style.transition = 'transform 3s cubic-bezier(0.15, 0.85, 0.15, 1)';
                 strip.style.transform = `translateX(-${targetX}px)`;
             }, 60);
 
-            // По окончании показываем результат
             setTimeout(() => {
                 const data = itemsDB[winSkinName];
                 resultImg.src = data.img;
@@ -712,6 +695,7 @@
                 resultPrice.innerText = `${data.price.toLocaleString()} 🪙`;
                 result.classList.add('active');
                 tg.HapticFeedback.impactOccurred('medium');
+                isRouletteOpen = false;
             }, 3100);
         }
 
@@ -729,7 +713,6 @@
             buyCase(c.price, c.id);
         }
 
-        // ===== ПОДАРОЧНЫЕ =====
         function buyGift(price, type) {
             if (balance < price) { tg.showAlert("❌ Не хватает монет!"); return; }
             balance -= price;
@@ -748,7 +731,6 @@
             tg.showAlert(`🎁 Ты купил подарок и получил: ${randomSkin}\n\nСсылка: ${link}`);
         }
 
-        // ===== ПРОМО / БОСС / МАГАЗИН =====
         function generatePromoCode(prefix) { return prefix + "-" + Math.floor(1000 + Math.random() * 9000); }
         function checkAchievements() {
             if (achCases >= 10 && !localStorage.getItem('reward_cases')) {
@@ -1019,7 +1001,6 @@
             if (index > -1) { inventory.splice(index, 1); statWithdraw++; tg.sendData(JSON.stringify({ action: "withdraw", skin: itemName })); updateUI(); }
         }
 
-        // ================== АПГРЕЙДЕР ==================
         function computeChance() {
             if (!selectedSkin || !targetSkin) return 0;
             const myPrice = itemsDB[selectedSkin].price;
