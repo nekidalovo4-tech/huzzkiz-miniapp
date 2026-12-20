@@ -787,7 +787,7 @@
             "USP-S | Закрученный": { price: 90, img: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_usp_silencer_cu_usp_silencer_so_night_light_png.png" }
         };
         const itemsDB = {};
-        for (const [k, v] of Object.entries(baseItems)) itemsDB[k] = { price: v.price * 10, img: v.img };
+        for (const [k, v] of Object.entries(baseItems)) itemsDB[k] = { price: v.price * 100, img: v.img };
 
         function computePoolWeights(pool) {
             const sorted = [...pool].sort((a, b) => itemsDB[a].price - itemsDB[b].price);
