@@ -1215,6 +1215,7 @@ checkSeasonReset(); renderSeasonBar(); updateUI(); updateAfk(); setInterval(upda
 initRefLink(); initPush();
 if (musicOn) { const sw = document.getElementById('music-switch'); if (sw) sw.classList.add('on'); }
 document.addEventListener('click', () => { ensureAudio(); }, { once: false });
+console.log('INIT OK', typeof switchScreen);
 </script>
 </body>
 </html>
